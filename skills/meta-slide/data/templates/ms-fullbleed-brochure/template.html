@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Full-bleed Brochure — Deck Template</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="deck-stage.js"></script>
+<style>
+  :root{
+    --night:#05101F;
+    --ink:#0B2545;
+    --accent:#5EEAD4;
+    --accent-deep:#0F766E;
+    --text:#FFFFFF;
+    --text-2:#E2E8F0;
+    --text-3:#C7D2E0;
+    --muted:#9FB3C8;
+    --glass:rgba(255,255,255,.08);
+    --glass-line:rgba(255,255,255,.28);
+    --font-display:"Manrope", system-ui, sans-serif;
+    --font-body:"Manrope", system-ui, sans-serif;
+  }
+  html, body { margin:0; padding:0; background:#000; }
+  body { font-family:var(--font-body); color:var(--text); }
+
+  deck-stage > section{
+    width:1920px; height:1080px; position:relative; overflow:hidden; box-sizing:border-box;
+    background:var(--night) center/cover no-repeat; color:var(--text);
+  }
+  /* full-bleed photo + scrim — the photo is the page, text sits on the dark side */
+  .bg{ position:absolute; inset:0; background:center/cover no-repeat; }
+  .scrim{ position:absolute; inset:0; background:linear-gradient(90deg, rgba(5,16,31,.92) 0%, rgba(5,16,31,.72) 42%, rgba(5,16,31,.15) 100%); }
+  .scrim.full{ background:rgba(5,16,31,.78); }
+  .scrim.bottom{ background:linear-gradient(0deg, rgba(5,16,31,.95) 0%, rgba(5,16,31,.55) 55%, rgba(5,16,31,.1) 100%); }
+  .pad{ position:absolute; inset:96px 120px; display:flex; flex-direction:column; }
+
+  .eyebrow{ font-size:26px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); }
+  .headline{ font-family:var(--font-display); font-size:72px; font-weight:800; line-height:1.12; letter-spacing:-.03em; margin:24px 0 0; max-width:1180px; }
+  .headline strong, .hero strong{ color:var(--accent); }
+  .lede{ font-size:32px; line-height:1.5; color:var(--text-3); margin-top:28px; max-width:1000px; }
+  .src{ position:absolute; left:120px; bottom:48px; font-size:20px; color:var(--text-3); }
+  .folio{ position:absolute; right:120px; bottom:48px; font-size:20px; letter-spacing:.12em; color:var(--muted); }
+
+  /* 01 cover */
+  .hero{ font-family:var(--font-display); font-size:120px; font-weight:800; line-height:1.02; letter-spacing:-.045em; margin:28px 0 0; max-width:1300px; }
+  .cover-metric{ margin-top:auto; display:flex; gap:56px; align-items:flex-end; }
+  .cover-metric .n{ font-family:var(--font-display); font-size:168px; font-weight:800; line-height:.9; letter-spacing:-.05em; color:var(--accent); }
+  .cover-metric .d{ font-size:30px; line-height:1.45; color:var(--text-2); padding-bottom:18px; border-left:4px solid var(--accent); padding-left:28px; }
+
+  /* 02 divider */
+  .div-num{ font-family:var(--font-display); font-size:280px; font-weight:800; line-height:.85; letter-spacing:-.06em; color:var(--accent); }
+  .div-title{ font-family:var(--font-display); font-size:96px; font-weight:800; letter-spacing:-.04em; line-height:1.08; margin-top:40px; }
+  .div-sub{ font-size:34px; color:var(--text-3); margin-top:24px; line-height:1.5; }
+
+  /* glass cards */
+  .glass{ background:var(--glass); border:1px solid var(--glass-line); border-radius:20px; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); }
+  .glass.hl{ background:rgba(15,118,110,.55); border-color:var(--accent); }
+
+  /* 03 metrics */
+  .metrics{ margin-top:auto; display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  .metric{ padding:40px 44px; display:flex; flex-direction:column; gap:14px; }
+  .metric .k{ font-size:24px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .metric .n{ font-family:var(--font-display); font-size:96px; font-weight:800; letter-spacing:-.05em; line-height:1; }
+  .metric.hl .n{ color:var(--accent); }
+  .metric .d{ font-size:26px; line-height:1.45; color:var(--text-3); }
+
+  /* 04 magnify — the original stays visible (trust), a spotlight marks the cell, a zoom panel repeats it large.
+     Set per use: --src (image url), --iw/--ih (shown size of the original, px), --x/--y/--w/--h (spot in shown px), --s (zoom factor). */
+  .mag{ position:absolute; left:120px; top:300px; width:calc(var(--iw)*1px); height:calc(var(--ih)*1px); }
+  .mag .orig{ position:absolute; inset:0; background:var(--src) 0 0/100% 100% no-repeat; filter:grayscale(1) brightness(.45); border-radius:10px; box-shadow:0 18px 60px rgba(0,0,0,.55); }
+  .mag .spot{ position:absolute; left:calc(var(--x)*1px); top:calc(var(--y)*1px); width:calc(var(--w)*1px); height:calc(var(--h)*1px);
+    background:var(--src) calc(var(--x)*-1px) calc(var(--y)*-1px)/calc(var(--iw)*1px) calc(var(--ih)*1px) no-repeat;
+    outline:4px solid var(--accent); outline-offset:3px; border-radius:4px; box-shadow:0 0 0 9999px rgba(5,16,31,.25), 0 0 40px rgba(94,234,212,.6); }
+  .zoom{ position:absolute; right:120px; top:380px; width:calc(var(--w)*var(--s)*1px); height:calc(var(--h)*var(--s)*1px);
+    background:var(--src) calc(var(--x)*var(--s)*-1px) calc(var(--y)*var(--s)*-1px)/calc(var(--iw)*var(--s)*1px) calc(var(--ih)*var(--s)*1px) no-repeat;
+    border:6px solid var(--ink); outline:4px solid var(--accent); border-radius:12px; box-shadow:0 30px 80px rgba(0,0,0,.6); }
+  .zoom .tab{ position:absolute; left:-6px; top:-58px; background:var(--accent); color:var(--night); font-size:24px; font-weight:800; padding:10px 22px; border-radius:10px 10px 0 0; letter-spacing:.06em; }
+  .zoom-note{ position:absolute; right:120px; bottom:140px; width:760px; font-size:30px; line-height:1.5; color:var(--text-2); border-top:4px solid var(--accent); padding-top:22px; }
+  .zoom-note b{ color:var(--accent); }
+
+  /* 05 compare */
+  .cmp{ margin-top:56px; display:grid; grid-template-columns:1fr 1fr; gap:36px; flex:1; }
+  .cmp .col{ padding:48px 52px; display:flex; flex-direction:column; gap:22px; }
+  .cmp .hd{ font-size:30px; font-weight:800; letter-spacing:.06em; color:var(--muted); }
+  .cmp .hl .hd{ color:var(--accent); }
+  .cmp .big{ font-family:var(--font-display); font-size:64px; font-weight:800; letter-spacing:-.04em; line-height:1.1; }
+  .cmp .it{ font-size:28px; line-height:1.5; color:var(--text-3); padding-left:30px; position:relative; }
+  .cmp .it::before{ content:""; position:absolute; left:0; top:17px; width:12px; height:12px; border-radius:50%; background:var(--muted); }
+  .cmp .hl .it::before{ background:var(--accent); }
+
+  /* 06 quote / news */
+  .quotes{ margin-top:auto; display:grid; grid-template-columns:repeat(3,1fr); gap:32px; }
+  .q{ padding:36px 40px; border-left:6px solid var(--accent); display:flex; flex-direction:column; gap:16px; }
+  .q .no{ font-size:22px; letter-spacing:.1em; color:var(--muted); }
+  .q .t{ font-size:32px; font-weight:800; line-height:1.35; }
+  .q .p{ font-size:24px; line-height:1.5; color:var(--text-3); }
+
+  /* 07 steps */
+  .steps{ margin-top:auto; display:grid; grid-template-columns:repeat(4,1fr); gap:28px; }
+  .step{ padding:40px 36px 44px; display:flex; flex-direction:column; gap:16px; }
+  .step .no{ font-family:var(--font-display); font-size:72px; font-weight:800; line-height:1; letter-spacing:-.05em; color:var(--muted); }
+  .step.hl .no{ color:var(--accent); }
+  .step .t{ font-size:36px; font-weight:800; letter-spacing:-.02em; }
+  .step .d{ font-size:25px; line-height:1.5; color:var(--text-3); }
+
+  /* 08 summary + contact */
+  .sum{ margin-top:auto; display:flex; flex-direction:column; gap:30px; max-width:1300px; }
+  .sum div{ font-family:var(--font-display); font-weight:800; letter-spacing:-.035em; line-height:1.15; }
+  .sum .s1{ font-size:44px; color:var(--text-3); }
+  .sum .s2{ font-size:58px; color:var(--text-2); }
+  .sum .s3{ font-size:78px; }
+  .sum .s3 strong{ color:var(--accent); }
+  .contact{ position:absolute; right:120px; top:96px; padding:28px 36px; display:flex; flex-direction:column; gap:6px; }
+  .contact .k{ font-size:22px; letter-spacing:.1em; color:var(--muted); }
+  .contact .v{ font-size:34px; font-weight:800; }
+</style>
+</head>
+<body>
+<deck-stage>
+
+<!-- 01 cover: full-bleed photo, hero line, one key metric -->
+<section data-label="01 Cover">
+  <div class="bg" style="background-image:url(img/bg-cover.jpg)"></div><div class="scrim"></div>
+  <div class="pad">
+    <div class="eyebrow">Product Brochure · 2026</div>
+    <h1 class="hero">Income that <strong>outlives</strong> its owner</h1>
+    <div class="lede">A savings plan that pays a steady yearly income and passes the rest to the next generation.</div>
+    <div class="cover-metric"><div class="n">6~7%</div><div class="d">Yearly withdrawal rate<br>on total premiums paid</div></div>
+  </div>
+</section>
+
+<!-- 02 divider: same layout every time, only number and words change -->
+<section data-label="02 Divider">
+  <div class="bg" style="background-image:url(img/bg-divider.jpg)"></div><div class="scrim"></div>
+  <div class="pad" style="justify-content:center">
+    <div class="div-num">01</div>
+    <div class="div-title">Returns</div>
+    <div class="div-sub">How much comes back, and when</div>
+  </div>
+  <div class="folio">02</div>
+</section>
+
+<!-- 03 three big numbers on glass -->
+<section data-label="03 Metrics">
+  <div class="bg" style="background-image:url(img/bg-metric.jpg)"></div><div class="scrim bottom"></div>
+  <div class="pad">
+    <div class="eyebrow">Key figures</div>
+    <h2 class="headline">Pay in for five years, draw <strong>for life</strong></h2>
+    <div class="metrics">
+      <div class="metric glass"><div class="k">Pay</div><div class="n">5 yrs</div><div class="d">Premium paying term</div></div>
+      <div class="metric glass hl"><div class="k">Withdraw</div><div class="n">6~7%</div><div class="d">Each year from year ten</div></div>
+      <div class="metric glass"><div class="k">Pass on</div><div class="n">2 gen</div><div class="d">Change the insured, keep the policy</div></div>
+    </div>
+  </div>
+  <div class="src">Source: product illustration, page 12</div>
+</section>
+
+<!-- 04 magnify: keep the original table, spotlight the key cells, repeat them large -->
+<section data-label="04 Magnify table">
+  <div class="bg" style="background-image:url(img/bg-table.jpg)"></div><div class="scrim full"></div>
+  <div class="pad">
+    <div class="eyebrow">Original table</div>
+    <h2 class="headline" style="font-size:60px">The figures come <strong>straight from</strong> the insurer</h2>
+  </div>
+  <div class="mag" style="--src:url(img/sample-table.png);--iw:900;--ih:527;--x:600;--y:300;--w:300;--h:84">
+    <div class="orig"></div><div class="spot"></div>
+  </div>
+  <div class="zoom" style="--src:url(img/sample-table.png);--iw:900;--ih:527;--x:600;--y:300;--w:300;--h:84;--s:2.4">
+    <div class="tab">ZOOM</div>
+  </div>
+  <div class="zoom-note">Year 25 onward the yearly draw stays at <b>6.4~6.7%</b> of everything paid in.</div>
+  <div class="src">Source: product illustration table, page 24</div>
+</section>
+
+<!-- 05 two-sided compare on glass -->
+<section data-label="05 Compare">
+  <div class="bg" style="background-image:url(img/bg-quote.jpg)"></div><div class="scrim full"></div>
+  <div class="pad">
+    <div class="eyebrow">Compared</div>
+    <h2 class="headline">Same money, <strong>different</strong> tax path</h2>
+    <div class="cmp">
+      <div class="col glass"><div class="hd">Domestic deposit</div><div class="big">Taxed yearly</div><div class="it">Interest taxed when it is paid</div><div class="it">Single currency</div><div class="it">Ends with the account holder</div></div>
+      <div class="col glass hl"><div class="hd">Offshore savings plan</div><div class="big">Deferred</div><div class="it">Dividends stay inside the policy</div><div class="it">Paid in several currencies</div><div class="it">Insured can be changed</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 news / quotes as proof -->
+<section data-label="06 Quotes">
+  <div class="bg" style="background-image:url(img/bg-quote.jpg)"></div><div class="scrim bottom"></div>
+  <div class="pad">
+    <div class="eyebrow">In the news</div>
+    <h2 class="headline">Wealthy families <strong>already</strong> use it</h2>
+    <div class="quotes">
+      <div class="q glass"><div class="no">Daily paper · 2024</div><div class="t">Rich households move savings offshore</div><div class="p">Demand grows for dollar income plans.</div></div>
+      <div class="q glass"><div class="no">Business weekly · 2025</div><div class="t">Three generations on one policy</div><div class="p">Families pass the plan instead of cash.</div></div>
+      <div class="q glass"><div class="no">Economy desk · 2025</div><div class="t">Hong Kong plans gain ground</div><div class="p">No gift or estate duty at source.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 steps -->
+<section data-label="07 Steps">
+  <div class="bg" style="background-image:url(img/bg-metric.jpg)"></div><div class="scrim full"></div>
+  <div class="pad">
+    <div class="eyebrow">How it runs</div>
+    <h2 class="headline">Four steps from <strong>first premium</strong> to heir</h2>
+    <div class="steps">
+      <div class="step glass"><div class="no">01</div><div class="t">Pay</div><div class="d">Five yearly premiums</div></div>
+      <div class="step glass"><div class="no">02</div><div class="t">Grow</div><div class="d">Dividends build up</div></div>
+      <div class="step glass hl"><div class="no">03</div><div class="t">Draw</div><div class="d">Yearly income begins</div></div>
+      <div class="step glass"><div class="no">04</div><div class="t">Pass</div><div class="d">Next generation takes over</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 summary in three rising lines + contact card -->
+<section data-label="08 Summary">
+  <div class="bg" style="background-image:url(img/bg-summary.jpg)"></div><div class="scrim"></div>
+  <div class="contact glass"><div class="k">Contact</div><div class="v">Jane Doe · 000-0000-0000</div></div>
+  <div class="pad">
+    <div class="eyebrow">Summary</div>
+    <div class="sum">
+      <div class="s1">Pay for five years</div>
+      <div class="s2">Draw a steady yearly income</div>
+      <div class="s3">Pass the rest <strong>to the next generation</strong></div>
+    </div>
+  </div>
+</section>
+
+</deck-stage>
+</body>
+</html>

@@ -1178,6 +1178,16 @@
   "sheet": "monochrome/shots/sheet.png",
   "detail": []
  },
+ "ms-fullbleed-brochure": {
+  "shots": 8,
+  "fallback_slides": [],
+  "fallback_fonts": [],
+  "overflow_slides": [],
+  "overflow_kinds": [],
+  "note": null,
+  "sheet": "ms-fullbleed-brochure/shots/sheet.png",
+  "detail": []
+ },
  "neo-grid-bold": {
   "shots": 12,
   "fallback_slides": [],

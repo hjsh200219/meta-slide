@@ -10898,6 +10898,69 @@
   "accents": 0,
   "slide_total": 16
  },
+ "ms-fullbleed-brochure": {
+  "hash": "4f6fc577a590",
+  "layouts": [
+   {
+    "i": 0,
+    "label": "01 Cover",
+    "layout": "cover",
+    "conf": 0.99,
+    "text": "PRODUCT BROCHURE · 2026 Income that outlives its owner A savings plan that pays a steady yearly income and passes the rest to the next generation. 6~7% Yearly w"
+   },
+   {
+    "i": 1,
+    "label": "02 Divider",
+    "layout": "divider",
+    "conf": 0.99,
+    "text": "01 Returns How much comes back, and when 02"
+   },
+   {
+    "i": 2,
+    "label": "03 Metrics",
+    "layout": "number",
+    "conf": 0.52,
+    "text": "KEY FIGURES Pay in for five years, draw for life PAY 5 yrs Premium paying term WITHDRAW 6~7% Each year from year ten PASS ON 2 gen Change the insured, keep the "
+   },
+   {
+    "i": 3,
+    "label": "04 Magnify table",
+    "layout": "table",
+    "conf": 0.89,
+    "text": "ORIGINAL TABLE The figures come straight from the insurer ZOOM Year 25 onward the yearly draw stays at 6.4~6.7% of everything paid in. Source: product illustrat"
+   },
+   {
+    "i": 4,
+    "label": "05 Compare",
+    "layout": "compare",
+    "conf": 0.97,
+    "text": "COMPARED Same money, different tax path Domestic deposit Taxed yearly Interest taxed when it is paid Single currency Ends with the account holder Offshore savin"
+   },
+   {
+    "i": 5,
+    "label": "06 Quotes",
+    "layout": "points",
+    "conf": 0.51,
+    "text": "IN THE NEWS Wealthy families already use it Daily paper · 2024 Rich households move savings offshore Demand grows for dollar income plans. Business weekly · 202"
+   },
+   {
+    "i": 6,
+    "label": "07 Steps",
+    "layout": "diagram",
+    "conf": 0.87,
+    "text": "HOW IT RUNS Four steps from first premium to heir 01 Pay Five yearly premiums 02 Grow Dividends build up 03 Draw Yearly income begins 04 Pass Next generation ta"
+   },
+   {
+    "i": 7,
+    "label": "08 Summary",
+    "layout": "closing",
+    "conf": 0.47,
+    "text": "Contact Jane Doe · 000-0000-0000 SUMMARY Pay for five years Draw a steady yearly income Pass the rest to the next generation"
+   }
+  ],
+  "accents": 4,
+  "slide_total": 8
+ },
  "neo-grid-bold": {
   "hash": "4a82b2c6689c",
   "layouts": [

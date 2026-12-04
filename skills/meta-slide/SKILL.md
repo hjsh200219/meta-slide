@@ -1,6 +1,6 @@
 ---
 name: meta-slide
-description: 발표 자료(슬라이드·PPT·덱)를 만들 때, 사내 「전략적 Presentation 기법」 원칙(프리젠터 의도 → 간지로 구도 → 1 slide 1 idea 헤드라인 → 도식화 → 요약, 단색+포인트, 자간, 굴림·바탕 금지)대로 개요를 점검하고, 원고(스크립트)가 있으면 Jev 가 ⓪ 시놉시스 전략 50종(컨설팅·광고·애플 키노트·투자 피치·보고·제안·교육·명연설·세미나 …) 중 맞는 장 구성을 골라 그 구성대로 개요를 쓰고, Jev 가 ① 인터넷 MIT 템플릿 230종 중 내용에 맞는 덱 템플릿 → ② 장마다 인포그래픽으로 보여 줄지 → ③ AntV 인포그래픽 265종 중 맞는 것 → ④ 색 체계 161종(또는 템플릿 원래 색) → ⑤ 한글 제목·본문 서체를 고르고, 덱을 만들어 장마다 캡처·자동 검사(넘침·대체 서체·자간)까지 한다. 트리거 — "/meta-slide", "meta-slide", "메타 슬라이드", "슬라이드 만들어", "발표 자료 만들어", "PPT 만들어", "피피티", "덱 만들어", "deck", "slides", "프레젠테이션", "발표 슬라이드", "키노트", "제안서 슬라이드", "강의 자료", "원고로 슬라이드", "스크립트로 슬라이드", "대본으로 슬라이드", "시놉시스", "장 구성", "슬라이드 템플릿", "발표 템플릿", "인포그래픽".
+description: 발표 자료(슬라이드·PPT·덱)를 만들 때, 사내 「전략적 Presentation 기법」 원칙(프리젠터 의도 → 간지로 구도 → 1 slide 1 idea 헤드라인 → 도식화 → 요약, 단색+포인트, 자간, 굴림·바탕 금지)대로 개요를 점검하고, 원고(스크립트)가 있으면 Jev 가 ⓪ 시놉시스 전략 50종(컨설팅·광고·애플 키노트·투자 피치·보고·제안·교육·명연설·세미나 …) 중 맞는 장 구성을 골라 그 구성대로 개요를 쓰고, Jev 가 ① MIT 템플릿 231종(인터넷 230 + 자체 브로셔 1) 중 내용에 맞는 덱 템플릿 → ② 장마다 인포그래픽으로 보여 줄지 → ③ AntV 인포그래픽 265종 중 맞는 것 → ④ 색 체계 161종(또는 템플릿 원래 색) → ⑤ 한글 제목·본문 서체를 고르고, 덱을 만들어 장마다 캡처·자동 검사(넘침·대체 서체·자간)까지 한다. 트리거 — "/meta-slide", "meta-slide", "메타 슬라이드", "슬라이드 만들어", "발표 자료 만들어", "PPT 만들어", "피피티", "덱 만들어", "deck", "slides", "프레젠테이션", "발표 슬라이드", "키노트", "제안서 슬라이드", "강의 자료", "원고로 슬라이드", "스크립트로 슬라이드", "대본으로 슬라이드", "시놉시스", "장 구성", "슬라이드 템플릿", "발표 템플릿", "인포그래픽".
 ---
 
 # meta-slide
@@ -10,7 +10,7 @@ description: 발표 자료(슬라이드·PPT·덱)를 만들 때, 사내 「전�
 | 무엇 | 어디 | 출처·라이선스 |
 |---|---|---|
 | 시놉시스 전략 | `data/synopses/<slug>.json` 50종(컨설팅·광고·키노트·투자·보고·제안·교육·학술·스토리·카피 공식·속도형·명연설·세미나) — 장 구성(비트)·헤드라인 문체·장 규칙·점검 기준·어울리는 덱·같은 주제 예시 | 공개 방법론·연설 분석을 요약해 새로 씀 — 전략마다 `source_ko`·`inspired_by` |
-| 덱 템플릿 | `data/templates/<slug>/`(인터넷 230종) · 표지 썸네일 `data/thumbs/` | 저장소마다 MIT — 접두어 있는 196종은 각 폴더 `LICENSE`·`template.json` 의 `source`, 접두어 없는 beautiful-html-templates 34종은 `data/templates/LICENSE`·`SOURCE.md` 한 벌 |
+| 덱 템플릿 | `data/templates/<slug>/`(인터넷 230종 + 자체 `ms-` 1종) · 표지 썸네일 `data/thumbs/` | 저장소마다 MIT — 접두어 있는 196종은 각 폴더 `LICENSE`·`template.json` 의 `source`, 접두어 없는 beautiful-html-templates 34종은 `data/templates/LICENSE`·`SOURCE.md` 한 벌 · 자체 `ms-fullbleed-brochure` 는 폴더 `LICENSE`(MIT) |
 | 장 레이아웃 색인 | `data/index.json` | `build_index.py`(장마다 Jev 로 레이아웃 16종 표시) |
 | 인포그래픽 | `data/infographics/`(런타임 `infographic.min.js` · 목록 `catalog.json` 276종 중 쓸 수 있는 265종 · 예시 `examples.json`) | AntV Infographic 0.2.20 (MIT) · 아이콘 Tabler 3.49.0 (MIT) |
 | 직접 그린 도식 | `data/diagrams/`(AntV 에 없는 10계열 — 벤·폭포·꺾은선·기울기·레이더·트리맵·간트·레이어·피시본·히트맵: 유형 문서 `types/` · 영문 원본 예시 `examples/` · 수치 검증 `verify/` 3종) | cathrynlavery/diagram-design `7a12007` (MIT) · `SOURCE.md` |
@@ -39,7 +39,7 @@ Windows 는 `python3` 대신 `python`(또는 `py`)으로 부른다. 경로·인�
 
 ### `/meta-slide` 를 인자 없이 — 로컬 갤러리
 
-- `python3 $S` 를 **백그라운드로** 실행하고(서버가 계속 떠 있어야 한다) 찍힌 주소를 알린다. `http://127.0.0.1:8766/` — 탭 다섯: 시놉시스 50(장 구성·규칙·같은 주제 예시) · 템플릿 230(표지 썸네일·바탕·출처·장 구성 거르기, 누르면 장 구성·색·원본 서체·「한글 서체 적용해 열기」·「원본 열기」·만들기 명령) · 인포그래픽 265(한글 예시로 실제 렌더) · 색 체계 161 · 한글 서체 17. 끄기 Ctrl-C · `--port` · `--no-open`.
+- `python3 $S` 를 **백그라운드로** 실행하고(서버가 계속 떠 있어야 한다) 찍힌 주소를 알린다. `http://127.0.0.1:8766/` — 탭 다섯: 시놉시스 50(장 구성·규칙·같은 주제 예시) · 템플릿 231(표지 썸네일·바탕·출처·장 구성 거르기, 누르면 장 구성·색·원본 서체·「한글 서체 적용해 열기」·「원본 열기」·만들기 명령) · 인포그래픽 265(한글 예시로 실제 렌더) · 색 체계 161 · 한글 서체 17. 끄기 Ctrl-C · `--port` · `--no-open`.
 - 페이지는 매번 `~/.cache/meta-slide/gallery/` 에 다시 만든다. 「한글 서체 적용해 열기」는 처음 누를 때 `new`(기본 서체 Pretendard)로 `~/.cache/meta-slide/preview/<id>/` 를 만든다.
 - **`--local`**(사용자가 SSH 로 이 컴퓨터에 붙어 쓸 때 — 「내 PC 에서」·「로컬로」): `python3 $S --local` 을 백그라운드로 띄우면 127.0.0.1 과 이 컴퓨터의 Tailscale 주소에 함께 연다. **같은 Tailscale 계정 기기만** 들어오고(다른 사람 기기 403, Host 머리글 검사), 2시간 요청이 없으면 스스로 꺼진다. 출력 끝의 `LOCAL_URL=` 을 사용자 PC 크롬에서 연다 — claude-in-chrome `navigate(LOCAL_URL)`. 여러 브라우저가 붙어 있으면 `LOCAL_BROWSER=`(짝지은 PC 크롬 deviceId)로 `select_browser` 한 뒤 연다. 그 브라우저가 연결돼 있지 않으면 **다른 브라우저에 열지 말고** `LOCAL_URL` 을 링크로 답한다(이 컴퓨터의 브라우저에 열면 사용자가 못 본다). 포트를 다른 프로그램이 쓰면 다음 포트로 옮겨 그 주소를 찍는다. Tailscale 이 없으면 `--local` 은 열리지 않는다(오류 문구 그대로 알린다).
 
@@ -102,6 +102,7 @@ Windows 는 `python3` 대신 `python`(또는 `py`)으로 부른다. 경로·인�
 ## 템플릿·자원 추가
 
 - 인터넷 템플릿: `template.html` + `template.json`(slug·name·tagline·mood·occasion·tone·formality·density·scheme·palette·typography·best_for·avoid_for·source) + 원본 `LICENSE` 를 `data/templates/<접두어>-<slug>/` 에 넣고 `python3 build_index.py <slug>` → `python3 qa_templates.py <slug>`(한글 견본 글로 캡처해 대체 서체·넘침이 0 인지). 16:9·5장 이상·키보드 → 로 넘어감·원격 스크립트 없음·중국어 서체 없음. AGPL 등 사내 재배포가 곤란한 라이선스는 넣지 않는다(op7418/guizang-ppt-skill AGPL-3.0 제외).
+- **자체 템플릿 `ms-fullbleed-brochure`**(2026-12-04 사용자 「보험 상품 브로셔 스타일을 meta-slide 에 추가」 — 홍콩 저축보험 브로셔 덱에서 뽑음): 장마다 전면 사진(`img/bg-*.jpg`) + 남색 덮개 + 흰 글 + 청록 포인트 + 유리 카드. 상품 판매·보험·투자 제안처럼 **신뢰가 중요한 고객용 브로셔**에 쓴다. 사진은 상품에 맞게 `gpt-image` 로 글자 없는 배경을 만들어 `img/` 의 같은 이름으로 바꾼다(글자가 든 생성 이미지는 잔상이 남으니 쓰지 않는다). 원본 표 확대(04장 `.mag` + `.zoom`)는 **원본 표 이미지를 그대로 두고** 흑백으로 어둡게 깐 뒤 핵심 칸만 컬러 스포트라이트 + 오른쪽 확대 패널로 다시 보여 준다 — PIL 없이 CSS 변수 `--src`(이미지)·`--iw/--ih`(보이는 원본 크기 px)·`--x/--y/--w/--h`(강조 칸)·`--s`(배율)만 바꾼다. 확대 패널은 헤드라인과 겹치지 않게 `top` 을 맞춘다. 사내 원칙 PDF 의 디자인을 옮긴 것이 아니므로 아래 「사내 템플릿은 두지 않는다」에 걸리지 않는다.
 - 사내 템플릿은 두지 않는다. 원칙 자료(사내 Keynote PDF)의 바탕·색·서체·장식을 템플릿으로 옮기지 않는다(2026-10-22 사용자 지시 — 그렇게 만든 `cheil-dark-point` 를 뺐다).
 - 인포그래픽: AntV 판을 올리면 `build_infographics.py <antv package> <tabler package>` → `qa_infographics.py`(한글 예시로 전부 렌더해 영문 고정 문구·실패 표시).
 - 직접 그린 도식: diagram-design 판을 올리면 `build_diagrams.py <저장소>`(계열 목록·`verify-waterfall.py` 패치는 그 파일의 `DIAGRAMS`·`PATCHES`). AntV 에 이미 있는 계열(사분면·순환·피라미드·깔때기·타임라인)은 넣지 않는다.

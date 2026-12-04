@@ -67,7 +67,7 @@ python3 skills/meta-slide/setup.py --force    # 새 키로 바꾸기 · --forget
 | 고르는 것 | 후보 | 어떻게 |
 |---|---|---|
 | ⓪ 시놉시스 전략 | 50종 — 컨설팅·광고·키노트·투자·보고·제안·교육·학술·스토리·카피 공식·속도형·명연설·세미나 | Jev choice — 원고의 목적·청중·재료·형식으로. 장 구성(비트)·헤드라인 문체·점검 기준이 정해진다 |
-| ① 덱 템플릿 | 230종 — 인터넷 MIT | Jev choice — 많으면 묶음 예선 → 결승 |
+| ① 덱 템플릿 | 231종 — 인터넷 MIT 230 + 자체 브로셔 1 | Jev choice — 많으면 묶음 예선 → 결승 |
 | ② 인포그래픽으로 보여 줄지 | 장마다 | Jev noul 0.6 이상 · 표지·간지·한 문장·요약은 제외 |
 | ③ 인포그래픽 | AntV Infographic 265종(276종 중 한글 렌더 검사 통과분) + 직접 그린 도식 10계열(AntV 에 없는 벤·폭포·꺾은선·기울기·레이더·트리맵·간트·레이어·피시본·히트맵) | Jev choice — 계열 → 모양. 직접 그린 도식은 Claude 가 `diagram` 규약대로 SVG 로 그린다 |
 | ④ 색 체계 | 161종 + 템플릿 원래 색 | Jev choice — 템플릿과 같은 바탕 밝기, 대비 기준 통과분만 |
@@ -78,7 +78,7 @@ python3 skills/meta-slide/setup.py --force    # 새 키로 바꾸기 · --forget
 ## 로컬 갤러리
 
 - `http://127.0.0.1:8766/` 에 띄우고 브라우저를 엽니다. 끄기 `Ctrl-C` · 다른 포트 `--port 9000` · 브라우저 안 열기 `--no-open`.
-- 탭 다섯: **시놉시스 50**(전략마다 장 구성·헤드라인 문체·규칙·같은 주제 예시 개요, 계열·이름·연설가로 거르기) · **템플릿 230**(표지 썸네일 · 바탕·출처·장 구성으로 거르기 · 누르면 장 구성·색·원본 서체·만들기 명령, 「한글 서체 적용해 열기」·「원본 열기」) · **인포그래픽 265**(한글 예시로 실제 렌더) · **색 체계 161** · **한글 서체 17**.
+- 탭 다섯: **시놉시스 50**(전략마다 장 구성·헤드라인 문체·규칙·같은 주제 예시 개요, 계열·이름·연설가로 거르기) · **템플릿 231**(표지 썸네일 · 바탕·출처·장 구성으로 거르기 · 누르면 장 구성·색·원본 서체·만들기 명령, 「한글 서체 적용해 열기」·「원본 열기」) · **인포그래픽 265**(한글 예시로 실제 렌더) · **색 체계 161** · **한글 서체 17**.
 - 실행할 때마다 `~/.cache/meta-slide/gallery/` 에 새로 만듭니다. 「한글 서체 적용해 열기」는 처음 누를 때 `~/.cache/meta-slide/preview/<id>/` 를 만듭니다.
 - **`--local`**: 원격 컴퓨터에 SSH 로 붙어 쓰는 경우, 그 컴퓨터의 Tailscale 주소(`http://<컴퓨터>.<tailnet>.ts.net:8766/`)에도 띄워 내 PC 브라우저에서 엽니다.
   - 들어올 수 있는 것은 **같은 Tailscale 계정의 기기**(내 PC·폰)뿐입니다. 같은 tailnet 의 다른 사람 기기는 403 입니다.
@@ -121,7 +121,7 @@ python3 skills/meta-slide/setup.py --force    # 새 키로 바꾸기 · --forget
 
 | 자원 | 출처 | 라이선스 |
 |---|---|---|
-| 덱 템플릿 230종 | codesstar/next-slide 57 · lewislulu/html-ppt-skill 50 · zarazhangrui/beautiful-html-templates 34 · Akxan/ppt-agent-skill 26 · alchaincyf/huashu-design 23 · zarazhangrui/frontend-slides 12 · archlizheng/frontend-slides-editable 11 · vigorX777/ppt-svg-generator 5 · hugohe3/ppt-master 4 · open-slide/open-slide 3 · edu-ai-builders/visual-cognition-slides 2 · FeeiCN/slide-writer 1 · nicobailon/visual-explainer 1 · WayneZhon/KingDee-PPT-Skill 1(벤토 구성만, 브랜드 표기 없음) | MIT |
+| 덱 템플릿 230종(+ 자체 `ms-fullbleed-brochure` MIT 1) | codesstar/next-slide 57 · lewislulu/html-ppt-skill 50 · zarazhangrui/beautiful-html-templates 34 · Akxan/ppt-agent-skill 26 · alchaincyf/huashu-design 23 · zarazhangrui/frontend-slides 12 · archlizheng/frontend-slides-editable 11 · vigorX777/ppt-svg-generator 5 · hugohe3/ppt-master 4 · open-slide/open-slide 3 · edu-ai-builders/visual-cognition-slides 2 · FeeiCN/slide-writer 1 · nicobailon/visual-explainer 1 · WayneZhon/KingDee-PPT-Skill 1(벤토 구성만, 브랜드 표기 없음) | MIT |
 | 인포그래픽 | antvis/Infographic 0.2.20 | MIT |
 | 아이콘 | tabler/tabler-icons 3.49.0 | MIT |
 | 도식 배치 문법·수치 검증 10계열 | cathrynlavery/diagram-design `7a12007`(스킬 2.6) — `data/diagrams/SOURCE.md` | MIT |

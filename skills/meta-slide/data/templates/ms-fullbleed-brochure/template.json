@@ -1,0 +1,34 @@
+{
+  "slug": "ms-fullbleed-brochure",
+  "name": "Full-bleed Brochure",
+  "tagline": "Product brochure: every page is a full-bleed night photo under a navy scrim, white type, teal accent, glass cards and a magnifier that keeps the original table visible while zooming the key cells.",
+  "mood": ["premium", "trustworthy", "cinematic", "financial"],
+  "occasion": ["financial product brochure", "insurance or investment proposal", "private banking pitch", "real estate offering", "premium service sales deck"],
+  "tone": ["persuasive", "confident", "evidence-led"],
+  "formality": "high",
+  "density": "medium",
+  "scheme": "dark",
+  "palette": {
+    "bg": "#05101F",
+    "ink": "#0B2545",
+    "text": "#FFFFFF",
+    "accent": "#5EEAD4",
+    "accent_deep": "#0F766E",
+    "muted": "#9FB3C8",
+    "description": "Full-bleed photography darkened by a deep navy scrim, white text, one teal accent, translucent glass cards."
+  },
+  "typography": {
+    "display": "Manrope",
+    "body": "Manrope",
+    "style": "Heavy tight display headlines over a clean geometric body."
+  },
+  "best_for": "Selling a product to a client where trust matters: show the provider's original tables (spotlight + zoom panel), one big headline number, news as social proof, and a contact card at the end. Swap img/bg-*.jpg for photos that fit the product (e.g. generated with gpt-image).",
+  "avoid_for": "Internal technical reviews or data-heavy reports that need a plain light background and many charts.",
+  "slide_count": 8,
+  "navigation": "deck-stage runtime (arrow keys, space, PgUp/PgDn, Home/End)",
+  "source": {
+    "repo": "meta-slide (own work)",
+    "path": "derived from the 2026-12-04 Hong Kong savings-plan brochure deck; backgrounds generated with GPT Image",
+    "license": "MIT"
+  }
+}
