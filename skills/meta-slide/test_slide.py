@@ -305,6 +305,10 @@ class Shots(unittest.TestCase):
         self.assertIn("ig-tight", slide.CHECK_JS)
         self.assertIn("foreignObject", slide.CHECK_JS)
 
+    def test_text_overlap_check(self):
+        # 12-08 이헬스 덱 — 스타일이 빠진 비교 장의 글이 헤드라인 위에 통째로 겹쳤는데 「문제 없음」이었다
+        self.assertIn("text-overlap", slide.CHECK_JS)
+
     def test_table_header_centered(self):
         # 2026-12-08 사용자 「테이블 타이틀은 중앙 정렬」 — 템플릿·덱의 `.tb th{text-align:left}` 같은 클래스 선택자보다 이겨야 한다
         self.assertRegex(slide.META_CSS, r"(?m)^th\s*\{[^}]*text-align:\s*center\s*!important")

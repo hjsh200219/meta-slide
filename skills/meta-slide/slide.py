@@ -1540,6 +1540,17 @@ CHECK_JS = r"""() => {
     if (lab) continue;
     if (bo++ < 3) out.push({kind: 'box-overlap', text: x.t.slice(0, 40)}); break;
   }
+  // 글끼리 겹침 — 서로 포함하지 않는 두 본문 글의 실제 글자 영역이 작은 쪽의 30% 넘게 겹침(12-08 이헬스 덱: 스타일이 빠진 비교 장 글이 헤드라인 위에 겹쳤는데 통과)
+  // 글자 영역은 서체의 위아래 여백(줄 머리·꼬리)까지 잡혀 큰 숫자 바로 아래 설명 줄과 «겹친» 것으로 보인다 — 글자 크기의 20%씩 깎아 글자 몸통만 잰다
+  const tr = texts.filter(x => parseFloat(getComputedStyle(x.el).fontSize) < 100).map(x => {
+    const rg = document.createRange(); rg.selectNodeContents(x.el); const r0 = rg.getBoundingClientRect(), f = (parseFloat(getComputedStyle(x.el).fontSize) || 16) * 0.2;
+    return {...x, g: {left: r0.left, right: r0.right, top: r0.top + f, bottom: r0.bottom - f, width: r0.width, height: Math.max(0, r0.height - 2 * f)}}; });
+  let to = 0;
+  for (let i = 0; i < tr.length && to < 3; i++) for (let j = i + 1; j < tr.length; j++) {
+    const a = tr[i], c = tr[j]; if (a.el.contains(c.el) || c.el.contains(a.el)) continue;
+    const w = Math.min(a.g.right, c.g.right) - Math.max(a.g.left, c.g.left), h = Math.min(a.g.bottom, c.g.bottom) - Math.max(a.g.top, c.g.top);
+    if (w > 2 && h > 2 && w * h > 0.3 * Math.min(a.g.width * a.g.height, c.g.width * c.g.height)) { out.push({kind: 'text-overlap', text: a.t.slice(0, 20) + ' ↔ ' + c.t.slice(0, 20)}); to++; break; }
+  }
   // 인포그래픽 가독성 — 가장 작은 글자(화면 px)·글끼리 겹침·칸을 넘친 글. 세로로 길거나 항목이 많은 모양은 장에서 작게 그려진다(10-22 AX 덱)
   for (const ig of document.querySelectorAll('.ms-ig')) {
     if (ig.checkVisibility && !ig.checkVisibility({opacityProperty: true, visibilityProperty: true})) continue;  // deck-stage 는 모든 장을 겹쳐 두고 숨긴다(10-23 AX 덱 — 숨은 장의 인포그래픽이 모든 장에 잡힘)
