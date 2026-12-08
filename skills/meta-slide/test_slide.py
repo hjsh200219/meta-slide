@@ -300,6 +300,11 @@ class Shots(unittest.TestCase):
         self.assertIn("appendix", slide.LAYOUT_SIG_JS)
         self.assertIn("TABLE", slide.LAYOUT_SIG_JS)
 
+    def test_ig_tight_check(self):
+        # 12-08 이헬스 덱 — AntV 좌우 비교 알약 칸에서 글이 두 줄로 꺾여 칸 폭을 꽉 채우고 둥근 테두리에 걸렸는데 ig-overlap 이 못 잡았다
+        self.assertIn("ig-tight", slide.CHECK_JS)
+        self.assertIn("foreignObject", slide.CHECK_JS)
+
     def test_table_header_centered(self):
         # 2026-12-08 사용자 「테이블 타이틀은 중앙 정렬」 — 템플릿·덱의 `.tb th{text-align:left}` 같은 클래스 선택자보다 이겨야 한다
         self.assertRegex(slide.META_CSS, r"(?m)^th\s*\{[^}]*text-align:\s*center\s*!important")

@@ -1550,7 +1550,10 @@ CHECK_JS = r"""() => {
     // <title>·<desc>·<defs> 안 글은 그려지지 않는다 — 직접 그린 도식의 접근성 글이 「작은 글자」로 잡히지 않게
     const rs = [...svg.querySelectorAll('*')].filter(e => e.children.length === 0 && e.textContent.trim() && !e.closest('title, desc, defs, metadata')).map(e => {
       const rg = document.createRange(); rg.selectNodeContents(e); const b = rg.getBoundingClientRect(), bb = e.getBoundingClientRect();
-      return {px: parseFloat(getComputedStyle(e).fontSize) * sc, b, spill: bb.height > 0 && b.height > bb.height + 3}; });
+      // 칸(foreignObject)에 든 글이 두 줄 이상 꺾인 채 칸 폭을 꽉 채우면 둥근 테두리·칸 끝에 걸린다(12-08 이헬스 덱 AntV 좌우 비교 알약 칸)
+      const fo = e.closest('foreignObject'), fb = fo && fo.getBoundingClientRect(), lh = parseFloat(getComputedStyle(e).fontSize) || 16;
+      const tight = !!(fb && fb.width > 0 && b.height > lh * 1.6 && b.width >= fb.width - 6);
+      return {px: parseFloat(getComputedStyle(e).fontSize) * sc, b, spill: bb.height > 0 && b.height > bb.height + 3, tight}; });
     if (!rs.length) continue;
     const minpx = Math.min(...rs.map(x => x.px));
     if (minpx < IG_MIN_PX) out.push({kind: 'ig-small', text: `${name} 가장 작은 글자 ${Math.round(minpx)}px`});
@@ -1560,6 +1563,8 @@ CHECK_JS = r"""() => {
       if (w > 2 && h > 2 && w * h > 0.15 * Math.min(a.width * a.height, c.width * c.height)) over++;
     }
     if (over) out.push({kind: 'ig-overlap', text: `${name} 겹치거나 넘친 글 ${over}곳`});
+    const tight = rs.filter(x => x.tight).length;
+    if (tight) out.push({kind: 'ig-tight', text: `${name} 칸을 꽉 채워 꺾인 글 ${tight}곳 — 글을 줄이거나 칸이 넓은 모양으로`});
   }
   return {issues: out, ko};
 }""".replace("IG_MIN_PX", "20")  # 1920 캔버스 기준 — 발표 화면에서 읽히는 하한
