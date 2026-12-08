@@ -1643,7 +1643,11 @@ LAYOUT_SIG_JS = r"""() => {
     if (!box || box.right <= 1 || box.left >= W - 1 || box.bottom <= 1 || box.top >= H - 1) continue;
     const m = s.textContent.match(/infographic\s+([a-z-]+)/); if (m) units.add('ig:' + m[1]);
   }
-  return {sig: [...units].sort().join(' | '), img, text};
+  // 표가 주인공인 장(보이는 TABLE 이 화면 25% 이상인데 인포그래픽·도식이 없음) · 부록 장(data-ms-appendix) — 12-08 사용자 「테이블로만 되어 있어서 이해하기 힘들어」
+  const hasIg = vis.some(([el]) => el.classList && el.classList.contains('ms-ig'));
+  const table = vis.some(([el, r]) => el.tagName === 'TABLE' && r.width * r.height > 0.25 * A) && !hasIg ? 1 : 0;
+  const appendix = vis.some(([el]) => el.closest('[data-ms-appendix]')) ? 1 : 0;
+  return {sig: [...units].sort().join(' | '), img, text, table, appendix};
 }"""
 
 
@@ -1651,9 +1655,15 @@ def layout_repeats(sigs, min_n=4):
     """같은 틀이 min_n 장 이상이면 [(틀, [장 번호])]. 큰 실제 화면 장·글이 적은 장(표지·간지·한 문장)은 셈에서 뺀다."""
     groups = {}
     for n, s in sigs:
-        if s.get("sig") and not s.get("img") and s.get("text", 0) >= 120:
+        if s.get("sig") and not s.get("img") and not s.get("appendix") and s.get("text", 0) >= 120:
             groups.setdefault(s["sig"], []).append(n)
     return sorted(((k, v) for k, v in groups.items() if len(v) >= min_n), key=lambda x: -len(x[1]))
+
+
+def table_heavy(sigs, min_n=2):
+    """부록이 아닌 장 가운데 표가 주인공인 장이 min_n 장 이상이면 그 장 번호들. 비교·현황은 인포그래픽으로, 상세 표는 부록으로."""
+    hit = [n for n, s in sigs if s.get("table") and not s.get("appendix")]
+    return hit if len(hit) >= min_n else []
 
 
 def shots(deck, out_dir=None, pdf=False, wait_ms=700, ko_sample=False):
@@ -1751,6 +1761,7 @@ def shots(deck, out_dir=None, pdf=False, wait_ms=700, ko_sample=False):
                 report["pdf"] = pdf_path
         b.close()
     report["layout_repeats"] = [{"layout": k, "slides": v} for k, v in layout_repeats(sigs)]
+    report["table_heavy"] = table_heavy(sigs)
     report["sheet"] = contact_sheet(report["shots"], os.path.join(out_dir, "sheet.png"))
     return report
 
@@ -1780,6 +1791,9 @@ def cmd_shots(argv):
     for rp in r.get("layout_repeats", []):
         bad += 1
         print(f"  틀 반복 {len(rp['slides'])}장({', '.join(map(str, rp['slides']))}): {rp['layout'][:90]} — 장마다 내용 구조(퍼짐·주고받음·갈림·비중·순환·계단·비교)에 맞는 ig·diagram 계열로 바꾼다")
+    if r.get("table_heavy"):
+        bad += 1
+        print(f"  표 위주 {len(r['table_heavy'])}장({', '.join(map(str, r['table_heavy']))}): 표만으로는 한눈에 안 읽힌다 — 겹침은 벤, 단계별 기능은 레인×단계 기능 지도, 두 대상은 좌우 비교, 선택지는 2축 지도로 그리고 상세 표는 부록 장(<section data-ms-appendix>)으로 옮긴다")
     print("자동 검사: " + ("문제 없음" if not bad else f"{bad}건 문제") + " — 그래도 sheet.png 를 눈으로 본다(강약·도식·자간)")
 
 

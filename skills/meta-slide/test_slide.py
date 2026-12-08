@@ -285,6 +285,21 @@ class Shots(unittest.TestCase):
         self.assertIn("title, desc", slide.CHECK_JS)  # 그려지지 않는 접근성 글은 글자 크기 검사에서 뺀다
         self.assertIn(".ms-ig[data-ms-diagram] svg", slide.META_CSS)  # 도식 SVG 에 덱 서체
 
+    def test_layout_repeats_skips_appendix(self):
+        # 부록(상세 표 모음)은 같은 틀이 되풀이되는 게 정상 — 본문 장만 센다
+        t = {"sig": "table>tr@col", "img": 0, "text": 300}
+        sigs = [(n, dict(t, appendix=1)) for n in (10, 11, 12, 13)]
+        self.assertEqual(slide.layout_repeats(sigs), [])
+        self.assertEqual(len(slide.layout_repeats([(n, t) for n in (1, 2, 3, 4)])), 1)
+
+    def test_table_heavy(self):
+        # 2026-12-08 사용자 「테이블로만 되어 있어서 이해하기 힘들어」 — 본문에 표가 주인공인 장이 2장 이상이면 알린다
+        body = [(3, {"table": 1}), (5, {"table": 1}), (7, {"table": 0})]
+        self.assertEqual(slide.table_heavy(body), [3, 5])
+        self.assertEqual(slide.table_heavy([(3, {"table": 1}), (9, {"table": 1, "appendix": 1})]), [])
+        self.assertIn("appendix", slide.LAYOUT_SIG_JS)
+        self.assertIn("TABLE", slide.LAYOUT_SIG_JS)
+
     def test_table_header_centered(self):
         # 2026-12-08 사용자 「테이블 타이틀은 중앙 정렬」 — 템플릿·덱의 `.tb th{text-align:left}` 같은 클래스 선택자보다 이겨야 한다
         self.assertRegex(slide.META_CSS, r"(?m)^th\s*\{[^}]*text-align:\s*center\s*!important")
