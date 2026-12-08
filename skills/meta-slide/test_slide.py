@@ -316,6 +316,11 @@ class Shots(unittest.TestCase):
         hit = [i["slide"] for i in slide.check_outline(meta, sec, sl) if i["code"] == "sentence-headline"]
         self.assertEqual(hit, [1, 4, 8])
 
+    def test_default_tracking_95(self):
+        # 2026-12-08 사용자 「자간은 95%」 → 「모든 덱 기본값으로」 — 템플릿 클래스 · JS 인라인 보정보다 이겨야 한다(SVG 글자 포함)
+        self.assertRegex(slide.META_CSS, r"letter-spacing:\s*-0\.05em\s*!important")
+        self.assertNotIn("'tracking'", slide.META_JS)  # CSS 가 이기므로 넓은 자간 JS 보정은 지운다
+
     def test_table_header_centered(self):
         # 2026-12-08 사용자 「테이블 타이틀은 중앙 정렬」 — 템플릿·덱의 `.tb th{text-align:left}` 같은 클래스 선택자보다 이겨야 한다
         self.assertRegex(slide.META_CSS, r"(?m)^th\s*\{[^}]*text-align:\s*center\s*!important")

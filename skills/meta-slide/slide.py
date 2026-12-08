@@ -919,9 +919,10 @@ body, body * { word-break: keep-all; overflow-wrap: break-word; line-break: stri
 .ms-ig foreignObject * { word-break: keep-all !important; }  /* AntV 가 글 칸에 break-all 을 박아 단어 중간에서 끊는다 */
 button, input, select, textarea { font-family: inherit; }  /* 양식 요소는 서체를 물려받지 않는다(브라우저 기본 서체 → 한글이 시스템 서체로) */
 th { text-align: center !important; }  /* 표 머리칸(열 제목)은 가운데 — 2026-12-08 사용자 지시. 템플릿의 클래스 선택자(.tb th 등)보다 이기도록 !important */
+body *:not(code):not(pre):not(kbd):not(samp) { letter-spacing: -0.05em !important; }  /* 자간 95%% — 2026-12-08 사용자 지시(모든 덱 기본값). 템플릿 클래스·SVG 글자 모두 */
 """
 
-META_JS = r"""/* meta-slide — 한글이 든 글자 요소의 넓은 자간·좁은 줄간격을 고친다(영문용 값이 한글에서 «없어 보이는» 문제). */
+META_JS = r"""/* meta-slide — 한글이 든 글자 요소의 좁은 줄간격을 고친다(영문용 값이 한글에서 «없어 보이는» 문제). 자간은 meta-slide.css 가 95% 로 고정한다. */
 (function () {
   var HANGUL = /[가-힣]/;
   function ownText(el) { var s = ''; for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3) s += n.nodeValue; return s; }
@@ -931,8 +932,6 @@ META_JS = r"""/* meta-slide — 한글이 든 글자 요소의 넓은 자간·�
       var el = els[i];
       if (!HANGUL.test(ownText(el))) continue;
       var cs = getComputedStyle(el), fs = parseFloat(cs.fontSize) || 16;
-      var ls = cs.letterSpacing === 'normal' ? 0 : parseFloat(cs.letterSpacing);
-      if (ls > fs * 0.06) { el.style.letterSpacing = '0.01em'; el.setAttribute('data-ms-fix', 'tracking'); }
       var lh = cs.lineHeight === 'normal' ? fs * 1.2 : parseFloat(cs.lineHeight);
       if (lh < fs * 1.12 && el.getBoundingClientRect().height > lh * 1.5) { el.style.lineHeight = '1.18'; el.setAttribute('data-ms-fix', 'leading'); }
       // 고정폭 서체가 먼저인 한글 글(꼬리말·라벨): 띄어쓰기가 고정폭(0.6em)이라 낱말 사이가 벌어진다 — 한글 본문 서체를 앞에 세운다

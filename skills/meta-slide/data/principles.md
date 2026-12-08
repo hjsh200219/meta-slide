@@ -55,5 +55,5 @@
 | 간지로 구도 · 1 slide 1 idea · 헤드라인만 읽어 스토리 · 마지막 요약 · 표→그래프 | `slide.py outline` 점검 |
 | 한 장 한 메시지 · 헤드라인이 메시지인가(라벨이 아닌가) | `slide.py outline --jev` (Jev noul — 외부 전송) |
 | 단색 + 포인트 · 굴림/바탕 금지 · 서체 짝 | `slide.py pick` (Jev 가 템플릿·서체 선택, 서체 목록에 굴림·바탕 없음) |
-| 자간(넓은 자간 줄이기) · 한글 줄간격 · 단어 중간 줄바꿈 금지 | `slide.py new` 가 넣는 `meta-slide.css`·`meta-slide.js` |
+| 자간(기본 95%) · 한글 줄간격 · 단어 중간 줄바꿈 금지 | `slide.py new` 가 넣는 `meta-slide.css`·`meta-slide.js` |
 | 넘침·대체 서체·화면 점검 | `slide.py shots` (Playwright 캡처 + 자동 검사) |
