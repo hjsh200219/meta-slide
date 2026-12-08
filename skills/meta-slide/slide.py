@@ -918,6 +918,7 @@ deck-stage { font-family: %(deck)s; }
 body, body * { word-break: keep-all; overflow-wrap: break-word; line-break: strict; }
 .ms-ig foreignObject * { word-break: keep-all !important; }  /* AntV 가 글 칸에 break-all 을 박아 단어 중간에서 끊는다 */
 button, input, select, textarea { font-family: inherit; }  /* 양식 요소는 서체를 물려받지 않는다(브라우저 기본 서체 → 한글이 시스템 서체로) */
+th { text-align: center !important; }  /* 표 머리칸(열 제목)은 가운데 — 2026-12-08 사용자 지시. 템플릿의 클래스 선택자(.tb th 등)보다 이기도록 !important */
 """
 
 META_JS = r"""/* meta-slide — 한글이 든 글자 요소의 넓은 자간·좁은 줄간격을 고친다(영문용 값이 한글에서 «없어 보이는» 문제). */

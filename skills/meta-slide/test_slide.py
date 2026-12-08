@@ -285,6 +285,10 @@ class Shots(unittest.TestCase):
         self.assertIn("title, desc", slide.CHECK_JS)  # 그려지지 않는 접근성 글은 글자 크기 검사에서 뺀다
         self.assertIn(".ms-ig[data-ms-diagram] svg", slide.META_CSS)  # 도식 SVG 에 덱 서체
 
+    def test_table_header_centered(self):
+        # 2026-12-08 사용자 「테이블 타이틀은 중앙 정렬」 — 템플릿·덱의 `.tb th{text-align:left}` 같은 클래스 선택자보다 이겨야 한다
+        self.assertRegex(slide.META_CSS, r"(?m)^th\s*\{[^}]*text-align:\s*center\s*!important")
+
     def test_layout_repeats(self):
         flow = {"sig": "div.fl>div.nd", "img": 0, "text": 200}
         sigs = [(n, flow) for n in (3, 5, 7, 9)] + [(4, {"sig": "div.fl>div.nd", "img": 1, "text": 200}),  # 큰 실제 화면 장은 뺀다
