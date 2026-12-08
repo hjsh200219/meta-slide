@@ -9,7 +9,7 @@
   "avoid_for_ko": "이미 출시된 것의 보고, 감성 캠페인",
   "signals_ko": "출시·고객·보도자료·자주 묻는 질문·「거꾸로」",
   "audience_ko": "경영진·제품 조직",
-  "headline_style": "보도자료 문장 그대로 — 고객이 얻는 것을 현재형으로",
+  "headline_style": "보도자료 제목처럼 — 고객이 얻는 것을 명사형으로(「처방전이 들어오는 순간 부족한 약 주문」)",
   "beats": [
     {
       "id": "headline",
@@ -96,5 +96,5 @@
     "style_ko": "신문·문서형 흰 바탕·단정한 세리프 제목"
   },
   "source_ko": "Colin Bryar·Bill Carr 『Working Backwards』(2021) — 아마존 PR/FAQ",
-  "example": "---\ntitle: 2027년 3월, 오토오더 처방 연동 출시\npresenter: 제품팀 · 처방 연동 기획 승인\naudience: 경영진\nsynopsis: pr-faq\n---\n# 보도자료\n## 오토오더, 처방전이 들어오는 순간 부족한 약을 주문한다 {statement}\n## 약사는 처방을 받고서야 재고가 없는 것을 안다 {statement}\n## 처방 접수와 함께 재고를 확인해 즉시 주문 {image}\n# FAQ\n## 고객 질문: 비용·도매 범위·끄는 법 {points}\n## 내부 질문: 개인정보·도매 비용·성공 지표 결품 30% 감소 {points}"
+  "example": "---\ntitle: 2027년 3월, 오토오더 처방 연동 출시\npresenter: 제품팀 · 처방 연동 기획 승인\naudience: 경영진\nsynopsis: pr-faq\n---\n# 보도자료\n## 오토오더, 처방전이 들어오는 순간 부족한 약 주문 {statement}\n## 처방을 받고서야 재고 부족을 아는 약사 {statement}\n## 처방 접수와 함께 재고를 확인해 즉시 주문 {image}\n# FAQ\n## 고객 질문: 비용·도매 범위·끄는 법 {points}\n## 내부 질문: 개인정보·도매 비용·성공 지표 결품 30% 감소 {points}"
 }

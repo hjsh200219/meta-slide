@@ -9,7 +9,7 @@
   "avoid_for_ko": "단순 정보 공유, 기술 상세",
   "signals_ko": "필요합니다·제안합니다·상상해 보세요·함께해 주십시오",
   "audience_ko": "구성원·시민·위원회",
-  "headline_style": "단계의 역할이 드러나는 문장 — 시각화 장은 「~라고 상상해 보세요」",
+  "headline_style": "단계의 역할이 드러나는 명사형 구 — 시각화 장은 「~한 다음 겨울」",
   "beats": [
     {
       "id": "attention",
@@ -81,5 +81,5 @@
     "style_ko": "단정하고 신뢰감 있는 바탕·사진과 도식"
   },
   "source_ko": "Alan H. Monroe 의 동기화 단계(Monroe's Motivated Sequence, 1930년대 퍼듀 대학)",
-  "example": "---\ntitle: 지역 약국 공동 발주를 시작하자\npresenter: 약사회 · 공동 발주 참여를 설득\naudience: 지역 약사회 회원\nsynopsis: monroe-sequence\n---\n# 주의\n## 지난겨울, 우리 구 약국 절반이 해열제를 못 구했다 {image}\n# 필요\n## 혼자 주문하는 약국은 품귀 때 늘 뒤로 밀린다 {chart}\n# 만족\n## 공동 발주는 수요를 모아 도매에 먼저 알린다 {diagram}\n# 시각화\n## 함께하면 다음 겨울은 다르다 {compare}\n# 행동\n## 이달 말까지 참여 신청서를 내 달라 {closing}"
+  "example": "---\ntitle: 지역 약국 공동 발주를 시작하자\npresenter: 약사회 · 공동 발주 참여를 설득\naudience: 지역 약사회 회원\nsynopsis: monroe-sequence\n---\n# 주의\n## 지난겨울, 해열제를 못 구한 우리 구 약국 절반 {image}\n# 필요\n## 혼자 주문하는 약국은 품귀 때 늘 뒷순위 {chart}\n# 만족\n## 공동 발주 — 수요를 모아 도매에 먼저 알림 {diagram}\n# 시각화\n## 함께하면 달라질 다음 겨울 {compare}\n# 행동\n## 이달 말까지 참여 신청서를 내 달라 {closing}"
 }

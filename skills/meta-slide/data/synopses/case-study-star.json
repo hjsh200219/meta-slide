@@ -9,7 +9,7 @@
   "avoid_for_ko": "여러 사례 나열, 미래 계획 위주 발표",
   "signals_ko": "사례·프로젝트·우리가 한 일·결과·성과·배운 점",
   "audience_ko": "잠재 고객·심사위원·채용 면접관",
-  "headline_style": "결과가 들어간 문장 — 「석 달 만에 결품을 절반으로 줄였다」",
+  "headline_style": "결과가 들어간 명사형 구 — 「석 달 만에 결품 절반」",
   "beats": [
     {
       "id": "situation",
@@ -82,5 +82,5 @@
     "style_ko": "사진과 숫자가 잘 보이는 매거진형"
   },
   "source_ko": "STAR(Situation·Task·Action·Result) 사례 기술 방식",
-  "example": "---\ntitle: ○○체인 결품 절반 사례\npresenter: 고객 성공팀 · 사례 발표\naudience: 잠재 고객 체인\nsynopsis: case-study-star\n---\n# 상황\n## 40개 지점 체인, 독감 철마다 결품이 쏟아졌다 {statement}\n## 목표: 석 달 안에 결품률 8% → 4% {number}\n# 행동\n## 지점 연결 → 2주 학습 → 본부 기준 반영 {diagram}\n# 결과\n## 결품률 3.9%, 목표를 넘었다 {chart}"
+  "example": "---\ntitle: ○○체인 결품 절반 사례\npresenter: 고객 성공팀 · 사례 발표\naudience: 잠재 고객 체인\nsynopsis: case-study-star\n---\n# 상황\n## 40개 지점 체인, 독감 철마다 쏟아진 결품 {statement}\n## 목표: 석 달 안에 결품률 8% → 4% {number}\n# 행동\n## 지점 연결 → 2주 학습 → 본부 기준 반영 {diagram}\n# 결과\n## 결품률 3.9%, 목표 초과 {chart}"
 }

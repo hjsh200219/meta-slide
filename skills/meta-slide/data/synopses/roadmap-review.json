@@ -9,7 +9,7 @@
   "avoid_for_ko": "단발 이슈 보고, 감성 캠페인",
   "signals_ko": "로드맵·분기별·테마·우선순위·출시 예정·의존성",
   "audience_ko": "구성원·영업·파트너·고객",
-  "headline_style": "테마가 주는 결과 — 「약국이 재고를 보지 않아도 되게」",
+  "headline_style": "테마가 주는 결과 — 「약국이 재고를 보지 않아도 되는 상태」",
   "beats": [
     {
       "id": "vision",
@@ -96,5 +96,5 @@
     "style_ko": "단정한 바탕·로드맵 격자·테마 색 구분"
   },
   "source_ko": "제품 관리 관행 — Now·Next·Later 로드맵(Janna Bastow, ProdPad)",
-  "example": "---\ntitle: 2027 오토오더 로드맵\npresenter: 제품팀 · 내년 방향 공유\naudience: 전사\nsynopsis: roadmap-review\n---\n# 방향\n## 약국이 재고를 보지 않아도 되는 한 해 {statement}\n## 예측 · 연동 · 자동 승인 세 줄기 {diagram}\n# 로드맵\n## 지금: 도매 5곳 연동을 끝낸다 {points}\n## 다음: 독감 철 예측을 넣는다 {points}\n# 요청\n## 영업팀은 도매 계약 일정을 1월까지 알려 달라 {closing}"
+  "example": "---\ntitle: 2027 오토오더 로드맵\npresenter: 제품팀 · 내년 방향 공유\naudience: 전사\nsynopsis: roadmap-review\n---\n# 방향\n## 약국이 재고를 보지 않아도 되는 한 해 {statement}\n## 예측 · 연동 · 자동 승인 세 줄기 {diagram}\n# 로드맵\n## 지금: 도매 5곳 연동 완료 {points}\n## 다음: 독감 철 예측 추가 {points}\n# 요청\n## 영업팀은 도매 계약 일정을 1월까지 알려 달라 {closing}"
 }

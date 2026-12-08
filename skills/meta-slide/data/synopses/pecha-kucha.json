@@ -9,7 +9,7 @@
   "avoid_for_ko": "질문을 받으며 깊이 논의할 회의, 장 수를 늘려야 하는 상세 자료",
   "signals_ko": "6분 40초·5분·20장·자동 넘김·공유회",
   "audience_ko": "행사 청중·사내 구성원",
-  "headline_style": "장마다 사진 하나 + 짧은 한 구절 — 20초에 말할 수 있는 양",
+  "headline_style": "장마다 사진 하나 + 짧은 명사구 — 20초에 말할 수 있는 양",
   "beats": [
     {
       "id": "open",
@@ -65,5 +65,5 @@
     "style_ko": "사진이 화면 가득·짧은 글 한 줄"
   },
   "source_ko": "Astrid Klein·Mark Dytham 의 PechaKucha(2003, 도쿄, 20×20초) · Ignite(2006, 20×15초)",
-  "example": "---\ntitle: 약국의 하루, 20장\npresenter: 약사 · 자동 발주 전후의 하루를 보여 준다\naudience: 사내 공유회\nsynopsis: pecha-kucha\n---\n# 열기\n## 약국의 하루를 20장으로 {image}\n# 본론\n## 아침 9시, 문을 연다 {image}\n## 밤 10시, 아직 발주 중 {image}\n## 이제 발주는 밤사이 끝난다 {image}\n# 닫기\n## 남은 40분은 손님의 것 {summary}"
+  "example": "---\ntitle: 약국의 하루, 20장\npresenter: 약사 · 자동 발주 전후의 하루를 보여 준다\naudience: 사내 공유회\nsynopsis: pecha-kucha\n---\n# 열기\n## 약국의 하루를 20장으로 {image}\n# 본론\n## 아침 9시, 개점 {image}\n## 밤 10시, 아직 발주 중 {image}\n## 이제 발주는 밤사이 완료 {image}\n# 닫기\n## 남은 40분은 손님의 것 {summary}"
 }

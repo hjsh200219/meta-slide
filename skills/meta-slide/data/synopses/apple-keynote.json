@@ -10,7 +10,7 @@
   "avoid_for_ko": "인쇄해 돌려 읽는 보고서, 수치 표를 검토하는 회의, 세부 근거를 남겨야 하는 자료",
   "signals_ko": "출시·발표·「소개합니다」·처음으로·경험·데모·가격·「그리고 하나 더」",
   "audience_ko": "대규모 청중·고객·언론·전 직원",
-  "headline_style": "한글 20자 이내. 명사·숫자 중심의 짧은 문장, 형용사 하나로 끝나도 된다",
+  "headline_style": "한글 20자 이내. 명사·숫자 중심의 짧은 구 — 「알아서 주문」「잊어도 되는 발주」",
   "beats": [
     {
       "id": "hook",
@@ -116,5 +116,5 @@
     "style_ko": "검은(또는 흰) 무지 바탕·거대한 글자·화면 가득한 사진·장식 없음"
   },
   "source_ko": "Carmine Gallo 『The Presentation Secrets of Steve Jobs』(3의 법칙·한 줄 헤드라인·악당과 영웅) · Apple 키노트 관행",
-  "example": "---\ntitle: 오토오더\npresenter: 제품 총괄 · 「발주를 잊어도 된다」 한 문장을 기억하게 한다\naudience: 약사 고객·언론\nsynopsis: apple-keynote\n---\n# 왜\n## 밤 10시, 아직 발주 중 {image}\n## 발주는 너무 오래 걸린다 {statement}\n# 무엇\n## 오토오더 {image}\n## 알아서 센다 {statement}\n## 알아서 주문한다 {statement}\n## 알아서 알려 준다 {statement}\n# 얼마나\n## 하루 40분 → 5분 {number}\n## 발주를 잊어도 된다 {summary}"
+  "example": "---\ntitle: 오토오더\npresenter: 제품 총괄 · 「발주를 잊어도 된다」 한 문장을 기억하게 한다\naudience: 약사 고객·언론\nsynopsis: apple-keynote\n---\n# 왜\n## 밤 10시, 아직 발주 중 {image}\n## 너무 오래 걸리는 발주 {statement}\n# 무엇\n## 오토오더 {image}\n## 알아서 세기 {statement}\n## 알아서 주문 {statement}\n## 알아서 알림 {statement}\n# 얼마나\n## 하루 40분 → 5분 {number}\n## 잊어도 되는 발주 {summary}"
 }

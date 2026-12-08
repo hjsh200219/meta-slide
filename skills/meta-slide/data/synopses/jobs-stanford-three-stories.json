@@ -10,7 +10,7 @@
   "avoid_for_ko": "데이터 보고, 판매 제안",
   "signals_ko": "「제 이야기 세 가지」·인생·실패·배움·「돌이켜 보면」",
   "audience_ko": "졸업생·구성원·일반 청중",
-  "headline_style": "이야기마다 교훈 한 문장 — 「점들은 뒤돌아볼 때만 이어진다」",
+  "headline_style": "이야기마다 교훈 한 구절, 명사형으로 — 「뒤돌아볼 때만 이어지는 점들」",
   "beats": [
     {
       "id": "promise",
@@ -82,5 +82,5 @@
     "style_ko": "어두운 바탕·사진 한 장·한 문장"
   },
   "source_ko": "Steve Jobs 2005 스탠퍼드 졸업 연설 「Stay Hungry, Stay Foolish」 — 점 잇기·사랑과 상실·죽음의 세 이야기",
-  "example": "---\ntitle: 세 번의 밤\npresenter: 창업자 · 창립 10주년 연설\naudience: 전 직원\nsynopsis: jobs-stanford-three-stories\n---\n# 약속\n## 오늘 세 번의 밤 이야기를 하겠다 {agenda}\n# 세 이야기\n## 첫 밤: 혼자 재고를 세던 약국 — 불편은 기회였다 {image}\n## 둘째 밤: 서버가 멈춘 밤 — 고객이 우리를 지켰다 {image}\n## 셋째 밤: 문을 닫을 뻔한 밤 — 끝까지 남은 이유 {image}\n# 닫기\n## 약국의 밤을 짧게. 우리의 밤은 길어도 {summary}"
+  "example": "---\ntitle: 세 번의 밤\npresenter: 창업자 · 창립 10주년 연설\naudience: 전 직원\nsynopsis: jobs-stanford-three-stories\n---\n# 약속\n## 오늘의 이야기, 세 번의 밤 {agenda}\n# 세 이야기\n## 첫 밤: 혼자 재고를 세던 약국 — 기회가 된 불편 {image}\n## 둘째 밤: 서버가 멈춘 밤 — 우리를 지킨 고객 {image}\n## 셋째 밤: 문을 닫을 뻔한 밤 — 끝까지 남은 이유 {image}\n# 닫기\n## 약국의 밤을 짧게. 우리의 밤은 길어도 {summary}"
 }

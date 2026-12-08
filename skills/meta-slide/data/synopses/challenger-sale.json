@@ -9,7 +9,7 @@
   "avoid_for_ko": "고객이 이미 구매를 정한 실무 협의, 내부 보고",
   "signals_ko": "사실은·대부분 ~라고 생각하지만·숨은 비용·새로운 방식",
   "audience_ko": "고객사 의사결정자",
-  "headline_style": "통념과 다른 주장 — 「결품의 원인은 수요가 아니라 발주 주기다」",
+  "headline_style": "통념과 다른 주장을 명사형으로 — 「결품의 원인은 수요가 아닌 발주 주기」",
   "beats": [
     {
       "id": "warmer",
@@ -89,5 +89,5 @@
     "style_ko": "단정한 기업형·대비 강한 한 문장 장"
   },
   "source_ko": "Matthew Dixon·Brent Adamson 『The Challenger Sale』(2011) — 통찰 판매 6단계",
-  "example": "---\ntitle: 결품은 수요가 아니라 주기의 문제다\npresenter: 영업팀 · 체인 본부의 통념을 바꾼다\naudience: 체인 본부 임원\nsynopsis: challenger-sale\n---\n# 통념\n## 독감 철 결품을 다들 수요 탓으로 본다 {statement}\n## 사실 결품의 70%는 주 1회 발주 주기에서 생긴다 {statement}\n# 비용\n## 주기 때문에 생긴 결품이 연 4억 원이다 {chart}\n# 새로운 방법\n## 주기가 아니라 재고가 떨어지는 순간에 주문한다 {diagram}\n## 오토오더는 그 순간을 매일 계산한다 {image}"
+  "example": "---\ntitle: 결품은 수요가 아니라 주기의 문제다\npresenter: 영업팀 · 체인 본부의 통념을 바꾼다\naudience: 체인 본부 임원\nsynopsis: challenger-sale\n---\n# 통념\n## 독감 철 결품, 다들 수요 탓으로 봄 {statement}\n## 사실 결품의 70%는 주 1회 발주 주기에서 발생 {statement}\n# 비용\n## 주기 때문에 생긴 결품 연 4억 원 {chart}\n# 새로운 방법\n## 주기가 아닌 재고가 떨어지는 순간에 주문 {diagram}\n## 오토오더가 매일 계산하는 그 순간 {image}"
 }

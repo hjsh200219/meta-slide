@@ -10,7 +10,7 @@
   "avoid_for_ko": "데이터 보고, 판매 제안",
   "signals_ko": "제 이야기·그때·깨달았습니다·여러분도·15분",
   "audience_ko": "일반 청중·구성원",
-  "headline_style": "청중에게 말 걸듯 — 「여러분의 저녁은 몇 시에 시작되나요?」",
+  "headline_style": "청중에게 말 걸듯, 끝은 명사형 — 「여러분의 저녁이 시작되는 시각」",
   "beats": [
     {
       "id": "scene",
@@ -82,5 +82,5 @@
     "style_ko": "따뜻한 사진·큰 한글 제목"
   },
   "source_ko": "CBS 「세상을 바꾸는 시간, 15분」(2011~) 강연 형식",
-  "example": "---\ntitle: 저녁이 있는 약국\npresenter: 약사 · 사내 초청 강연\naudience: 구성원\nsynopsis: sebasi-15\n---\n# 나\n## 개업 첫해, 저는 매일 밤 11시에 퇴근했습니다 {image}\n## 아이 학예회를 세 번 놓쳤습니다 {statement}\n# 깨달음\n## 내가 붙잡고 있던 건 일이 아니라 불안이었다 {statement}\n## 발주를 맡긴 뒤 하루 40분이 생겼다 {number}\n# 당신\n## 여러분이 내려놓을 40분은 무엇입니까 {summary}"
+  "example": "---\ntitle: 저녁이 있는 약국\npresenter: 약사 · 사내 초청 강연\naudience: 구성원\nsynopsis: sebasi-15\n---\n# 나\n## 개업 첫해, 매일 밤 11시 퇴근 {image}\n## 세 번 놓친 아이 학예회 {statement}\n# 깨달음\n## 내가 붙잡고 있던 것은 일이 아닌 불안 {statement}\n## 발주를 맡긴 뒤 생긴 하루 40분 {number}\n# 당신\n## 여러분이 내려놓을 40분 {summary}"
 }

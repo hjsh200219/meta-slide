@@ -10,7 +10,7 @@
   "avoid_for_ko": "감성 출시 행사, 지표가 없는 이야기",
   "signals_ko": "지표·대시보드·추이·전환율·코호트·분석해 보니·인사이트",
   "audience_ko": "의사결정자·실무 리더",
-  "headline_style": "그래프가 말하는 것을 문장으로 — 「재구매는 둘째 주에 무너진다」",
+  "headline_style": "그래프가 말하는 것을 명사형으로 — 「둘째 주에 무너지는 재구매」",
   "beats": [
     {
       "id": "big-idea",
@@ -82,5 +82,5 @@
     "style_ko": "흰 바탕·회색 그래프에 강조 한 색·장식 없음"
   },
   "source_ko": "Cole Nussbaumer Knaflic 『Storytelling with Data』(2015) — Big Idea·3분 이야기",
-  "example": "---\ntitle: 재구매는 둘째 주에 무너진다\npresenter: 데이터팀 · 2주 차 알림을 넣자\naudience: 제품 리더\nsynopsis: data-story\n---\n# 큰 생각\n## 2주 차에 알림을 넣으면 재구매를 지킬 수 있다 {statement}\n# 근거\n## 첫 주 재구매는 다른 서비스와 같다 {chart}\n## 둘째 주에 절반이 떠난다 {chart}\n# 의미\n## 둘째 주 이탈이 매출 손실의 60%다 {number}\n## 다음 달부터 2주 차 재고 알림을 시험하자 {closing}"
+  "example": "---\ntitle: 재구매는 둘째 주에 무너진다\npresenter: 데이터팀 · 2주 차 알림을 넣자\naudience: 제품 리더\nsynopsis: data-story\n---\n# 큰 생각\n## 2주 차 알림으로 재구매 유지 가능 {statement}\n# 근거\n## 첫 주 재구매는 다른 서비스와 같은 수준 {chart}\n## 둘째 주에 절반 이탈 {chart}\n# 의미\n## 둘째 주 이탈이 매출 손실의 60%다 {number}\n## 다음 달부터 2주 차 재고 알림을 시험하자 {closing}"
 }

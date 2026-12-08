@@ -10,7 +10,7 @@
   "avoid_for_ko": "자료가 많은 보고, 긴 교육",
   "signals_ko": "기념·주년·창립·추모·「돌아보면」·「앞으로」",
   "audience_ko": "기념식 참석자",
-  "headline_style": "시점마다 한 문장 — 「10년 전 우리는 약국 세 곳에서 시작했다」",
+  "headline_style": "시점마다 한 구절, 명사형으로 — 「10년 전, 약국 세 곳에서 시작」",
   "beats": [
     {
       "id": "past",
@@ -65,5 +65,5 @@
     "style_ko": "무지 바탕·세리프 제목·사진 한 장"
   },
   "source_ko": "Abraham Lincoln 1863 게티즈버그 연설 — 과거·현재·미래의 세 시점 구성",
-  "example": "---\ntitle: 10년\npresenter: 대표 · 창립 10주년 인사말\naudience: 전 직원·가족\nsynopsis: gettysburg-three-times\n---\n# 과거\n## 10년 전, 약국 세 곳에서 시작했다 {image}\n# 현재\n## 오늘 3천 곳의 밤이 짧아졌다 {statement}\n# 미래\n## 남은 약국의 밤을 우리가 이어서 줄인다 {summary}"
+  "example": "---\ntitle: 10년\npresenter: 대표 · 창립 10주년 인사말\naudience: 전 직원·가족\nsynopsis: gettysburg-three-times\n---\n# 과거\n## 10년 전, 약국 세 곳에서 시작 {image}\n# 현재\n## 오늘, 밤이 짧아진 3천 곳 {statement}\n# 미래\n## 남은 약국의 밤도 이어서 단축 {summary}"
 }

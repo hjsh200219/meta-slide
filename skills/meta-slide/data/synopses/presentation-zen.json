@@ -10,7 +10,7 @@
   "avoid_for_ko": "인쇄해 읽는 자료(→ 따로 문서를 만든다), 표 검토 회의",
   "signals_ko": "단순하게·핵심·이야기·사진·여백",
   "audience_ko": "일반 청중·구성원",
-  "headline_style": "엘리베이터 테스트를 통과한 한 문장 — 장마다 그 문장의 한 조각",
+  "headline_style": "엘리베이터 테스트를 통과한 한 구절 — 장마다 그 구절의 한 조각, 명사형으로",
   "beats": [
     {
       "id": "core",
@@ -74,5 +74,5 @@
     "style_ko": "여백 넓은 무지 바탕·화면 가득한 사진·가는 글자"
   },
   "source_ko": "Garr Reynolds 『Presentation Zen』(2008) — 절제·단순·자연, 엘리베이터 테스트, 슬라이드와 배포 자료 분리",
-  "example": "---\ntitle: 약국의 저녁\npresenter: 브랜드팀 · 브랜드 방향 공유\naudience: 전사\nsynopsis: presentation-zen\n---\n# 핵심\n## 우리는 약국에 저녁을 돌려준다 {statement}\n# 이야기\n## 밤 10시, 불 켜진 약국 {image}\n## 계산대 위 주문서 더미 {image}\n## 하루 40분 {number}\n## 저녁 8시, 불 끈 약국 {image}\n# 닫기\n## 약국에 저녁을 {summary}"
+  "example": "---\ntitle: 약국의 저녁\npresenter: 브랜드팀 · 브랜드 방향 공유\naudience: 전사\nsynopsis: presentation-zen\n---\n# 핵심\n## 약국에 돌려주는 저녁 {statement}\n# 이야기\n## 밤 10시, 불 켜진 약국 {image}\n## 계산대 위 주문서 더미 {image}\n## 하루 40분 {number}\n## 저녁 8시, 불 끈 약국 {image}\n# 닫기\n## 약국에 저녁을 {summary}"
 }

@@ -10,7 +10,7 @@
   "avoid_for_ko": "짧은 수치 보고, 사실 전달 위주의 교육, 상세 제안서",
   "signals_ko": "변화·전환·「우리는」·함께·미래·「지금까지는 / 앞으로는」·결심",
   "audience_ko": "구성원 전체·파트너·커뮤니티",
-  "headline_style": "대비가 있는 문장 — 「지금은 ~, 앞으로는 ~」. 청중을 주어로",
+  "headline_style": "대비가 있는 명사형 구 — 「지금은 ~, 앞으로는 ~」. 청중을 중심에",
   "beats": [
     {
       "id": "what-is",
@@ -92,5 +92,5 @@
     "style_ko": "감정을 담는 큰 사진·대비되는 두 색·여백"
   },
   "source_ko": "Nancy Duarte 『Resonate』(2010) 스파크라인 — What is / What could be · 행동 요청 · New bliss",
-  "example": "---\ntitle: 발주 없는 약국으로\npresenter: 운영본부장 · 전 지점이 자동 발주로 옮기도록 마음을 움직인다\naudience: 직영 약국 약사 전원\nsynopsis: duarte-sparkline\n---\n# 지금\n## 지금 우리는 문 닫고 한 시간을 발주에 쓴다 {statement}\n## 앞으로는 그 시간에 단골의 약을 챙긴다 {statement}\n# 넘어가는 길\n## 지금은 감으로, 앞으로는 판매 기록으로 주문한다 {compare}\n## 「처음엔 못 믿었는데, 2주 만에 손을 뗐어요」 {quote}\n## 바꾸지 않으면 한 해 240시간을 잃는다 {number}\n# 함께\n## 다음 달 1일, 각 지점이 한 품목부터 맡긴다 {statement}\n## 저녁 8시, 불 끄고 나가는 약국 {image}"
+  "example": "---\ntitle: 발주 없는 약국으로\npresenter: 운영본부장 · 전 지점이 자동 발주로 옮기도록 마음을 움직인다\naudience: 직영 약국 약사 전원\nsynopsis: duarte-sparkline\n---\n# 지금\n## 지금은 문 닫고 한 시간을 발주에 씀 {statement}\n## 앞으로는 그 시간에 단골의 약 챙김 {statement}\n# 넘어가는 길\n## 지금은 감으로, 앞으로는 판매 기록으로 주문 {compare}\n## 「처음엔 못 믿었는데, 2주 만에 손을 뗐어요」 {quote}\n## 바꾸지 않으면 한 해 240시간 손실 {number}\n# 함께\n## 다음 달 1일, 지점마다 한 품목부터 맡기기 {statement}\n## 저녁 8시, 불 끄고 나가는 약국 {image}"
 }

@@ -10,7 +10,7 @@
   "avoid_for_ko": "제품 기능 소개, 분석 보고",
   "signals_ko": "저는·우리는·지금·함께·선택·「왜 이 일을 하는가」",
   "audience_ko": "동료·지지자·커뮤니티",
-  "headline_style": "나·우리·지금 단계의 한 문장 — 「저는 약국집 아들이었습니다」",
+  "headline_style": "나·우리·지금 단계마다 한 구절, 명사형으로 — 「약국집 아들 — 아버지의 밤」",
   "beats": [
     {
       "id": "self",
@@ -83,5 +83,5 @@
     "style_ko": "사진·인물 중심·따뜻한 색"
   },
   "source_ko": "Marshall Ganz 「Public Narrative: Self, Us, Now」(하버드 케네디스쿨)",
-  "example": "---\ntitle: 우리가 약국을 지키는 이유\npresenter: 약사 출신 팀장 · 약사 자문단을 꾸린다\naudience: 약사 자문단 후보\nsynopsis: ganz-public-narrative\n---\n# 나\n## 저는 약국집 아들이었습니다 — 아버지의 밤을 봤습니다 {image}\n# 우리\n## 여기 있는 모두가 그 밤을 압니다 {statement}\n# 지금\n## 동네 약국이 버티느냐가 올해 결정됩니다 {statement}\n## 이미 300곳이 밤을 되찾았습니다 {number}\n## 오늘 자문단에 이름을 올려 주십시오 {closing}"
+  "example": "---\ntitle: 우리가 약국을 지키는 이유\npresenter: 약사 출신 팀장 · 약사 자문단을 꾸린다\naudience: 약사 자문단 후보\nsynopsis: ganz-public-narrative\n---\n# 나\n## 약국집 아들 — 아버지의 밤을 본 기억 {image}\n# 우리\n## 여기 있는 모두가 아는 그 밤 {statement}\n# 지금\n## 올해 갈리는 동네 약국의 생존 {statement}\n## 이미 밤을 되찾은 300곳 {number}\n## 오늘 자문단에 이름을 올려 주십시오 {closing}"
 }

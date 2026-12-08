@@ -10,7 +10,7 @@
   "avoid_for_ko": "보고·제안·판매·교육 매뉴얼",
   "signals_ko": "「제가 ~했을 때」·이야기·깨달음·「우리 모두」·「질문 하나」·「생각해 보면」",
   "audience_ko": "일반 청중·구성원 전체",
-  "headline_style": "질문이나 짧은 깨달음 문장. 화면 글은 최소 — 사진과 한 문장",
+  "headline_style": "짧은 깨달음을 명사형으로. 화면 글은 최소 — 사진과 한 구절",
   "beats": [
     {
       "id": "story-hook",
@@ -91,5 +91,5 @@
     "style_ko": "어두운 무대 바탕·큰 사진·한 문장·여백"
   },
   "source_ko": "Chris Anderson 『TED Talks: The Official TED Guide to Public Speaking』(2016) — 하나의 아이디어·관통선",
-  "example": "---\ntitle: 잊어도 되는 일\npresenter: 약사 출신 창업자 · 「잊어도 되는 일을 만들어야 사람이 남는다」\naudience: 약사 컨퍼런스 청중\nsynopsis: ted-big-idea\n---\n# 이야기\n## 개업 첫해, 저는 매일 밤 재고를 셌습니다 {image}\n## 좋은 도구는 일을 잊게 해 준다 {statement}\n# 아이디어\n## 약사 한 명이 한 해 240시간을 센다 {number}\n## 냉장고는 우리에게 얼음을 잊게 했다 {statement}\n## 「그래도 내 눈으로 봐야 안심된다」 {compare}\n# 닫기\n## 무엇을 잊어도 되게 만들 것인가 {summary}"
+  "example": "---\ntitle: 잊어도 되는 일\npresenter: 약사 출신 창업자 · 「잊어도 되는 일을 만들어야 사람이 남는다」\naudience: 약사 컨퍼런스 청중\nsynopsis: ted-big-idea\n---\n# 이야기\n## 개업 첫해, 매일 밤 재고 세기 {image}\n## 좋은 도구는 일을 잊게 해 주는 것 {statement}\n# 아이디어\n## 약사 한 명이 한 해 세는 240시간 {number}\n## 우리에게 얼음을 잊게 한 냉장고 {statement}\n## 「그래도 내 눈으로 봐야 안심된다」 {compare}\n# 닫기\n## 무엇을 잊어도 되게 만들 것인가 {summary}"
 }

@@ -9,7 +9,7 @@
   "avoid_for_ko": "판매·홍보 발표, 성과 자랑",
   "signals_ko": "장애·사고·타임라인·영향·근본 원인·재발 방지·조치 항목",
   "audience_ko": "엔지니어링 조직·경영진·고객 담당",
-  "headline_style": "사실과 숫자 — 「10월 3일 2시간 동안 발주 1,240건이 멈췄다」",
+  "headline_style": "사실과 숫자 — 「10월 3일 2시간 동안 발주 1,240건 중단」",
   "beats": [
     {
       "id": "summary",
@@ -89,5 +89,5 @@
     "style_ko": "차분한 문서형·타임라인과 표"
   },
   "source_ko": "Google SRE 『Site Reliability Engineering』(2016) 「Postmortem Culture」 — 비난 없는 사후 검토",
-  "example": "---\ntitle: 10월 3일 발주 중단 회고\npresenter: 플랫폼팀 · 원인과 재발 방지를 공유\naudience: 개발·운영 전체\nsynopsis: postmortem\n---\n# 무슨 일\n## 10월 3일 14:10~16:05, 자동 발주 1,240건이 멈췄다 {summary}\n## 약국 310곳의 당일 입고가 하루 늦었다 {number}\n## 14:10 감지 → 14:40 원인 파악 → 16:05 복구 {timeline}\n# 원인\n## 도매 API 인증서 만료를 알릴 장치가 없었다 {diagram}\n# 조치\n## 만료 30일 전 알림 등 조치 4건, 11월까지 {table}"
+  "example": "---\ntitle: 10월 3일 발주 중단 회고\npresenter: 플랫폼팀 · 원인과 재발 방지를 공유\naudience: 개발·운영 전체\nsynopsis: postmortem\n---\n# 무슨 일\n## 10월 3일 14:10~16:05, 자동 발주 1,240건 중단 {summary}\n## 약국 310곳 당일 입고 하루 지연 {number}\n## 14:10 감지 → 14:40 원인 파악 → 16:05 복구 {timeline}\n# 원인\n## 도매 API 인증서 만료 알림 장치 부재 {diagram}\n# 조치\n## 만료 30일 전 알림 등 조치 4건, 11월까지 {table}"
 }

@@ -9,7 +9,7 @@
   "avoid_for_ko": "중립적 정보 공유·교육·학술",
   "signals_ko": "불편·고민·「~하신 적 있죠?」·해결·지금",
   "audience_ko": "잠재 고객·내부 의사결정자",
-  "headline_style": "청중이 겪는 문제를 그 사람의 말로 — 질문형도 좋다",
+  "headline_style": "청중이 겪는 문제를 그 사람의 말로, 명사형으로 — 「오늘도 반복된 「그 약 없어요」」",
   "beats": [
     {
       "id": "problem",
@@ -82,5 +82,5 @@
     "style_ko": "대비가 강한 바탕·큰 숫자·포인트 한 색"
   },
   "source_ko": "카피라이팅 공식 PAS(Problem·Agitate·Solve)",
-  "example": "---\ntitle: 결품, 이제 그만\npresenter: 영업팀 · 약국에 자동 발주를 판다\naudience: 약국 약사\nsynopsis: pas\n---\n# 문제\n## 오늘도 「그 약 없어요」라고 말하셨나요? {statement}\n## 결품 한 번에 단골 한 명이 다른 약국으로 간다 {number}\n# 해결\n## 오토오더는 떨어지기 전에 주문한다 {image}\n## 「석 달째 결품 0건」 {quote}\n## 이번 주 무료 시범을 시작하세요 {closing}"
+  "example": "---\ntitle: 결품, 이제 그만\npresenter: 영업팀 · 약국에 자동 발주를 판다\naudience: 약국 약사\nsynopsis: pas\n---\n# 문제\n## 오늘도 반복된 「그 약 없어요」 {statement}\n## 결품 한 번에 단골 한 명 이탈 {number}\n# 해결\n## 떨어지기 전에 주문하는 오토오더 {image}\n## 「석 달째 결품 0건」 {quote}\n## 이번 주 무료 시범 시작 {closing}"
 }

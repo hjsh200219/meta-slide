@@ -10,7 +10,7 @@
   "avoid_for_ko": "감성 캠페인, 짧은 축사",
   "signals_ko": "세미나·기술·연구·우리가 보인 것·기여·질문",
   "audience_ko": "엔지니어·연구자·학생",
-  "headline_style": "약속과 기여를 말하는 문장 — 「오늘 끝나면 결품 예측을 직접 고칠 수 있다」",
+  "headline_style": "약속과 기여를 명사형으로 — 「오늘 끝나면 결품 예측 직접 수정 가능」",
   "beats": [
     {
       "id": "empowerment-promise",
@@ -92,5 +92,5 @@
     "style_ko": "흰 바탕·도식 중심·장식 없음"
   },
   "source_ko": "Patrick Winston 「How to Speak」(MIT OpenCourseWare) — 약속으로 시작·순환·울타리·근접 오류·기여 장",
-  "example": "---\ntitle: 결품 예측 고치기\npresenter: 데이터 엔지니어 · 사내 기술 세미나\naudience: 개발자\nsynopsis: winston-how-to-speak\n---\n# 약속\n## 오늘 끝나면 결품 예측을 직접 고칠 수 있다 {statement}\n# 본론\n## 예측 = 평소 판매 + 계절 + 행사 {diagram}\n## 같은 식을 독감 철에 대 보면 {diagram}\n## 수요 예측과 다르다 — 우리는 「떨어지는 날」을 맞힌다 {compare}\n# 닫기\n## 기여: 세 항목 식 · 독감 철 보정 · 떨어지는 날 지표 {summary}"
+  "example": "---\ntitle: 결품 예측 고치기\npresenter: 데이터 엔지니어 · 사내 기술 세미나\naudience: 개발자\nsynopsis: winston-how-to-speak\n---\n# 약속\n## 오늘 끝나면 결품 예측 직접 수정 가능 {statement}\n# 본론\n## 예측 = 평소 판매 + 계절 + 행사 {diagram}\n## 같은 식을 독감 철에 대 보면 {diagram}\n## 수요 예측과 다른 점 — 「떨어지는 날」 예측 {compare}\n# 닫기\n## 기여: 세 항목 식 · 독감 철 보정 · 떨어지는 날 지표 {summary}"
 }

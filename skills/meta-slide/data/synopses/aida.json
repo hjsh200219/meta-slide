@@ -9,7 +9,7 @@
   "avoid_for_ko": "의사결정 보고·교육·학술",
   "signals_ko": "놀라운·새로운·혜택·한정·지금 신청",
   "audience_ko": "잠재 고객·일반 청중",
-  "headline_style": "단계마다 다른 톤 — 주목은 놀라움, 욕구는 혜택, 행동은 명령형",
+  "headline_style": "단계마다 다른 톤 — 주목은 놀라움, 욕구는 혜택, 행동은 명사형 요청(「무료 시범 신청」)",
   "beats": [
     {
       "id": "attention",
@@ -75,5 +75,5 @@
     "style_ko": "포스터형·큰 사진·강한 포인트 색"
   },
   "source_ko": "E. St. Elmo Lewis 의 AIDA 모형(1898)",
-  "example": "---\ntitle: 발주 0분\npresenter: 마케팅팀 · 박람회 부스 발표\naudience: 박람회 방문 약사\nsynopsis: aida\n---\n# 주목\n## 발주에 쓰는 시간, 0분 {image}\n# 흥미\n## 판매 기록이 다음 주문을 만든다 {diagram}\n# 욕구\n## 저녁 8시 퇴근 {image}\n# 행동\n## 박람회 기간 신청하면 석 달 무료 {closing}"
+  "example": "---\ntitle: 발주 0분\npresenter: 마케팅팀 · 박람회 부스 발표\naudience: 박람회 방문 약사\nsynopsis: aida\n---\n# 주목\n## 발주에 쓰는 시간, 0분 {image}\n# 흥미\n## 판매 기록이 만드는 다음 주문 {diagram}\n# 욕구\n## 저녁 8시 퇴근 {image}\n# 행동\n## 박람회 기간 신청하면 석 달 무료 {closing}"
 }

@@ -9,7 +9,7 @@
   "avoid_for_ko": "결론부터 들어야 하는 경영 보고, 상세 제안서",
   "signals_ko": "그런데·사실은·뜻밖에·돌아보면·결국",
   "audience_ko": "일반 청중·구성원",
-  "headline_style": "단계마다 한 문장 — 전(轉) 장은 짧고 강하게",
+  "headline_style": "단계마다 한 구절, 명사형으로 — 전(轉) 장은 짧고 강하게(「결품 한 건 = 단골 한 명」)",
   "beats": [
     {
       "id": "ki",
@@ -74,5 +74,5 @@
     "style_ko": "차분한 동양적 여백·명조 계열 제목"
   },
   "source_ko": "한시 절구의 구성법 기승전결(起承轉結)",
-  "example": "---\ntitle: 재고는 숫자가 아니다\npresenter: 약사 출신 기획자 · 재고를 보는 관점을 바꾼다\naudience: 사내 세미나\nsynopsis: kishotenketsu\n---\n# 기\n## 약국의 밤은 재고를 세는 시간이다 {statement}\n# 승\n## 우리는 재고를 숫자로만 관리해 왔다 {points}\n# 전\n## 그런데 결품 한 건은 단골 한 명이었다 {statement}\n# 결\n## 재고 관리는 손님 관리다 {summary}"
+  "example": "---\ntitle: 재고는 숫자가 아니다\npresenter: 약사 출신 기획자 · 재고를 보는 관점을 바꾼다\naudience: 사내 세미나\nsynopsis: kishotenketsu\n---\n# 기\n## 약국의 밤 = 재고를 세는 시간 {statement}\n# 승\n## 숫자로만 관리해 온 재고 {points}\n# 전\n## 그런데 결품 한 건 = 단골 한 명 {statement}\n# 결\n## 재고 관리 = 손님 관리 {summary}"
 }

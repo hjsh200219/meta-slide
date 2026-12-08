@@ -10,7 +10,7 @@
   "avoid_for_ko": "긴 IR 자료(→ 투자 유치 피치), 사내 보고",
   "signals_ko": "2분·데모데이·성장률·「우리는 ~를 만든다」·투자자",
   "audience_ko": "투자자·심사위원",
-  "headline_style": "아주 쉬운 말 — 「우리는 약국이 알아서 주문하게 만든다」",
+  "headline_style": "아주 쉬운 말 — 「약국이 알아서 주문하게 하는 서비스」",
   "beats": [
     {
       "id": "what",
@@ -88,5 +88,5 @@
     "style_ko": "아주 단순한 바탕·거대한 숫자"
   },
   "source_ko": "Y Combinator 데모데이 형식 · Michael Seibel 「How to pitch your company」(YC 블로그)",
-  "example": "---\ntitle: 오토오더\npresenter: 대표 · 데모데이 2분 피치\naudience: 투자자\nsynopsis: yc-demo-day\n---\n# 무엇\n## 우리는 약국이 알아서 주문하게 만든다 {statement}\n# 증거\n## 넉 달 만에 월 매출 4배 {number}\n## 약국 판매 기록이 도매 데이터보다 2주 빠르다 {statement}\n# 요청\n## 약국 프로그램을 10년 만든 팀 {team}\n## 50억 원 — 기억할 것: 약국 판매 기록 {closing}"
+  "example": "---\ntitle: 오토오더\npresenter: 대표 · 데모데이 2분 피치\naudience: 투자자\nsynopsis: yc-demo-day\n---\n# 무엇\n## 약국이 알아서 주문하게 하는 서비스 {statement}\n# 증거\n## 넉 달 만에 월 매출 4배 {number}\n## 도매 데이터보다 2주 빠른 약국 판매 기록 {statement}\n# 요청\n## 약국 프로그램을 10년 만든 팀 {team}\n## 50억 원 — 기억할 것: 약국 판매 기록 {closing}"
 }

@@ -74,5 +74,5 @@
     "style_ko": "어두운 바탕·큰 사진·같은 자리의 반복 구절"
   },
   "source_ko": "Martin Luther King Jr. 1963 워싱턴 행진 연설 — Nancy Duarte 『Resonate』의 분석 사례",
-  "example": "---\ntitle: 모든 약국의 저녁\npresenter: 대표 · 비전 선포식\naudience: 전 직원과 파트너\nsynopsis: mlk-refrain-vision\n---\n# 현실\n## 약사는 아직 밤마다 숫자를 센다 {statement}\n# 꿈\n## 언젠가 모든 약국이 8시에 불을 끄는 날 {image}\n## 언젠가 「그 약 없어요」가 사라지는 날 {image}\n## 언젠가 약사가 숫자 대신 사람을 보는 날 {image}\n# 함께\n## 그날을 우리가 만든다 {summary}"
+  "example": "---\ntitle: 모든 약국의 저녁\npresenter: 대표 · 비전 선포식\naudience: 전 직원과 파트너\nsynopsis: mlk-refrain-vision\n---\n# 현실\n## 아직 밤마다 숫자를 세는 약사 {statement}\n# 꿈\n## 언젠가 모든 약국이 8시에 불을 끄는 날 {image}\n## 언젠가 「그 약 없어요」가 사라지는 날 {image}\n## 언젠가 약사가 숫자 대신 사람을 보는 날 {image}\n# 함께\n## 그날은 우리 손으로 {summary}"
 }

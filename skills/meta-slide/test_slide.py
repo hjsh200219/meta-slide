@@ -309,6 +309,13 @@ class Shots(unittest.TestCase):
         # 12-08 이헬스 덱 — 스타일이 빠진 비교 장의 글이 헤드라인 위에 통째로 겹쳤는데 「문제 없음」이었다
         self.assertIn("text-overlap", slide.CHECK_JS)
 
+    def test_sentence_headline(self):
+        # 2026-12-08 사용자 「슬라이드 타이틀은 ~~~다 등 문장이 아니라, ~~개, --몰림 등으로 끝나야지」
+        md = "---\ntitle: t\npresenter: p\n---\n# a\n## 결품률이 절반이 됐다\n## 결품률 절반으로 감소\n## 고유 기능 9개\n## 연장을 요청합니다\n## “세상을 바꾸자는 겁니다” {quote}\n## 「그래도 내 눈으로 봐야 안심된다」\n## 여러분의 80%가 고른 답 「줄었다」\n## 반론 「자율이 낫다」는 틀렸다\n"
+        meta, sec, sl = slide.parse_outline(md)
+        hit = [i["slide"] for i in slide.check_outline(meta, sec, sl) if i["code"] == "sentence-headline"]
+        self.assertEqual(hit, [1, 4, 8])
+
     def test_table_header_centered(self):
         # 2026-12-08 사용자 「테이블 타이틀은 중앙 정렬」 — 템플릿·덱의 `.tb th{text-align:left}` 같은 클래스 선택자보다 이겨야 한다
         self.assertRegex(slide.META_CSS, r"(?m)^th\s*\{[^}]*text-align:\s*center\s*!important")

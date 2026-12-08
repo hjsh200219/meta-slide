@@ -10,7 +10,7 @@
   "avoid_for_ko": "기능 비교·가격 협상·상세 기술 설명",
   "signals_ko": "왜·믿습니다·미션·비전·우리가 존재하는 이유",
   "audience_ko": "구성원·지원자·고객·파트너",
-  "headline_style": "믿음을 말하는 문장 — 「우리는 ~라고 믿는다」",
+  "headline_style": "믿음을 명사형으로 — 「약사는 약 앞에 있어야 한다는 믿음」",
   "beats": [
     {
       "id": "why",
@@ -83,5 +83,5 @@
     "style_ko": "큰 한 문장·여백·브랜드 색 한 가지"
   },
   "source_ko": "Simon Sinek 『Start with Why』(2009) 골든 서클",
-  "example": "---\ntitle: 우리가 발주를 없애는 이유\npresenter: 대표 · 채용 설명회에서 회사의 이유를 전한다\naudience: 지원자\nsynopsis: golden-circle\n---\n# 왜\n## 약사는 약 앞에 있어야 한다고 믿는다 {statement}\n# 어떻게\n## 반복되는 일은 전부 기계에 맡긴다 {diagram}\n# 무엇\n## 그래서 오토오더를 만들었다 {image}\n## 「발주를 잊은 지 석 달」 {quote}\n## 약사를 약 앞으로 돌려보낼 동료를 찾는다 {closing}"
+  "example": "---\ntitle: 우리가 발주를 없애는 이유\npresenter: 대표 · 채용 설명회에서 회사의 이유를 전한다\naudience: 지원자\nsynopsis: golden-circle\n---\n# 왜\n## 약사는 약 앞에 있어야 한다는 믿음 {statement}\n# 어떻게\n## 반복되는 일은 전부 기계에 {diagram}\n# 무엇\n## 그래서 만든 오토오더 {image}\n## 「발주를 잊은 지 석 달」 {quote}\n## 약사를 약 앞으로 돌려보낼 동료 모집 {closing}"
 }

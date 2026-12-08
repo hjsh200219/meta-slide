@@ -9,7 +9,7 @@
   "avoid_for_ko": "제품이 아직 없는 기획, 수치 보고",
   "signals_ko": "시연·데모·직접 보여 드리면·화면·클릭",
   "audience_ko": "고객 실무자·평가자",
-  "headline_style": "화면이 보여 주는 결과 — 「처방이 들어오자 주문이 이미 끝나 있다」",
+  "headline_style": "화면이 보여 주는 결과 — 「처방이 들어오자 이미 끝나 있는 주문」",
   "beats": [
     {
       "id": "situation",
@@ -82,5 +82,5 @@
     "style_ko": "화면 캡처가 돋보이는 단색 바탕"
   },
   "source_ko": "Peter Cohan 『Great Demo!』 — 「Do the Last Thing First」",
-  "example": "---\ntitle: 오토오더 시연\npresenter: 솔루션 엔지니어 · 체인 실무자 데모\naudience: 체인 구매 담당\nsynopsis: product-demo\n---\n# 왜\n## 지점은 처방을 받고서야 재고가 없는 것을 안다 {statement}\n# 보기\n## 아침 9시, 오늘 주문이 이미 끝나 있다 {image}\n## 추천 수량을 고치고 승인하면 끝 {image}\n# 가치\n## 지점당 하루 35분 {number}\n## 다음 주 두 지점 시범 {closing}"
+  "example": "---\ntitle: 오토오더 시연\npresenter: 솔루션 엔지니어 · 체인 실무자 데모\naudience: 체인 구매 담당\nsynopsis: product-demo\n---\n# 왜\n## 처방을 받고서야 재고 부족을 아는 지점 {statement}\n# 보기\n## 아침 9시, 이미 끝나 있는 오늘 주문 {image}\n## 추천 수량을 고치고 승인하면 끝 {image}\n# 가치\n## 지점당 하루 35분 {number}\n## 다음 주 두 지점 시범 {closing}"
 }

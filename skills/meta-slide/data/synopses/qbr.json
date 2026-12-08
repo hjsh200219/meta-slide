@@ -9,7 +9,7 @@
   "avoid_for_ko": "단발 제안, 출시 행사",
   "signals_ko": "분기·목표 대비·달성률·하이라이트·로우라이트·다음 분기",
   "audience_ko": "경영진·이사회·고객사 책임자",
-  "headline_style": "달성률과 결론 — 「매출은 목표의 104%, 신규 약국은 82%에 그쳤다」",
+  "headline_style": "달성률과 결론 — 「매출 목표의 104%, 신규 약국은 82%」",
   "beats": [
     {
       "id": "scorecard",
@@ -90,5 +90,5 @@
     "style_ko": "흰 바탕·지표 카드·그래프"
   },
   "source_ko": "분기 사업 리뷰(QBR) 관행 — 하이라이트·로우라이트·다음 분기 계획",
-  "example": "---\ntitle: 3분기 사업 리뷰\npresenter: 사업본부 · 분기 성과와 4분기 계획 승인\naudience: 경영진\nsynopsis: qbr\n---\n# 성과\n## 매출 104%, 신규 약국 82% — 확산이 숙제다 {number}\n## 체인 두 곳 계약이 매출을 끌었다 {points}\n## 개인 약국 영업이 인력 부족으로 늦었다 {points}\n# 다음\n## 4분기는 개인 약국 400곳에 집중한다 {timeline}\n## 영업 인력 3명 충원을 요청한다 {closing}"
+  "example": "---\ntitle: 3분기 사업 리뷰\npresenter: 사업본부 · 분기 성과와 4분기 계획 승인\naudience: 경영진\nsynopsis: qbr\n---\n# 성과\n## 매출 104%, 신규 약국 82% — 숙제는 확산 {number}\n## 매출을 끈 체인 두 곳 계약 {points}\n## 인력 부족으로 늦어진 개인 약국 영업 {points}\n# 다음\n## 4분기는 개인 약국 400곳에 집중 {timeline}\n## 영업 인력 3명 충원 요청 {closing}"
 }

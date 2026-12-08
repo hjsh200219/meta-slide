@@ -10,7 +10,7 @@
   "avoid_for_ko": "단순 공유, 감성 캠페인",
   "signals_ko": "주장합니다·반대 의견·그러나·따라서·근거",
   "audience_ko": "의사결정 위원회·반대 의견이 있는 청중",
-  "headline_style": "주장과 근거가 드러나는 문장",
+  "headline_style": "주장과 근거가 드러나는 명사형 구",
   "beats": [
     {
       "id": "exordium",
@@ -91,5 +91,5 @@
     "style_ko": "고전적 세리프·단정한 흰 바탕"
   },
   "source_ko": "Cicero 『De Inventione』의 배열(서론·진술·논점·논증·반박·결론) · Aristotle 『수사학』 에토스·파토스·로고스",
-  "example": "---\ntitle: 공동 발주를 의무로 하자\npresenter: 약사회 정책위원 · 반대가 있는 안건 설득\naudience: 약사회 이사회\nsynopsis: classical-rhetoric\n---\n# 서론\n## 저도 공동 발주를 반대했던 약사입니다 {statement}\n# 진술\n## 지난겨울 회원 약국 절반이 해열제를 못 구했다 {points}\n# 논증\n## 공동 발주 시범 지역은 결품이 40% 적었다 {chart}\n## 「자율이 낫다」는 반론 — 자율 참여율은 12%였다 {compare}\n# 결론\n## 다음 겨울 회원 약국을 위해 의무화를 의결해 달라 {summary}"
+  "example": "---\ntitle: 공동 발주를 의무로 하자\npresenter: 약사회 정책위원 · 반대가 있는 안건 설득\naudience: 약사회 이사회\nsynopsis: classical-rhetoric\n---\n# 서론\n## 저도 공동 발주를 반대했던 약사 {statement}\n# 진술\n## 지난겨울 해열제를 못 구한 회원 약국 절반 {points}\n# 논증\n## 공동 발주 시범 지역 결품 40% 적음 {chart}\n## 「자율이 낫다」는 반론 — 자율 참여율은 12% {compare}\n# 결론\n## 다음 겨울 회원 약국을 위해 의무화를 의결해 달라 {summary}"
 }

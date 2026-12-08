@@ -10,7 +10,7 @@
   "avoid_for_ko": "긴 분석 보고, 여러 주제 발표",
   "signals_ko": "제가 겪은 일·그래서 부탁드립니다·그러면 ~하실 수 있습니다",
   "audience_ko": "동료·구성원",
-  "headline_style": "사건은 장면, 행동은 동사, 이익은 청중의 말",
+  "headline_style": "사건은 장면, 행동은 동작 명사, 이익은 청중의 말 — 끝은 명사형",
   "beats": [
     {
       "id": "incident",
@@ -65,5 +65,5 @@
     "style_ko": "사진 한 장·큰 글자"
   },
   "source_ko": "Dale Carnegie 『The Quick and Easy Way to Effective Speaking』 매직 포뮬러(Incident·Action·Benefit)",
-  "example": "---\ntitle: 안전 재고 하나만\npresenter: 고객지원팀 · 월례 회의 3분 발언\naudience: 영업·지원 전원\nsynopsis: carnegie-magic-formula\n---\n# 사건\n## 지난주 한 약사님이 독감 환자 열 명을 돌려보냈다 {image}\n# 행동\n## 방문하는 약국마다 안전 재고 하나만 확인해 달라 {statement}\n# 이익\n## 그러면 다음 주 해지 전화가 줄어든다 {summary}"
+  "example": "---\ntitle: 안전 재고 하나만\npresenter: 고객지원팀 · 월례 회의 3분 발언\naudience: 영업·지원 전원\nsynopsis: carnegie-magic-formula\n---\n# 사건\n## 지난주 한 약사님이 돌려보낸 독감 환자 열 명 {image}\n# 행동\n## 방문하는 약국마다 안전 재고 하나만 확인해 달라 {statement}\n# 이익\n## 그러면 다음 주 해지 전화 감소 {summary}"
 }

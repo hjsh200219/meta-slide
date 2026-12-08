@@ -10,7 +10,7 @@
   "avoid_for_ko": "자료로 돌려 읽을 보고서, 즉흥 발표",
   "signals_ko": "주장·「여러분」·반복되는 구절·인용·대비",
   "audience_ko": "강연 청중",
-  "headline_style": "말의 한 구절을 그대로 — 한두 단어 또는 짧은 인용",
+  "headline_style": "말의 한 구절을 그대로 — 한두 단어 또는 짧은 명사구",
   "beats": [
     {
       "id": "claim",
@@ -75,5 +75,5 @@
     "style_ko": "단색 바탕·큰 글자·인용과 사진이 번갈아"
   },
   "source_ko": "Lawrence Lessig 의 「Free Culture」 강연(2002~)에서 알려진 고속 슬라이드 방식",
-  "example": "---\ntitle: 발주는 사람의 일이 아니다\npresenter: 대표 · 자동화가 약사의 일을 되찾아 준다고 설득\naudience: 약사 컨퍼런스\nsynopsis: lessig-method\n---\n# 주장\n## 발주는 사람의 일이 아니다 {statement}\n# 증거\n## 「어젯밤에도 11시까지」 {quote}\n## 하루 40분 {number}\n## 한 해 240시간 {number}\n## 발주는 사람의 일이 아니다 {statement}\n# 결론\n## 이제 기계에 맡기자 {summary}"
+  "example": "---\ntitle: 발주는 사람의 일이 아니다\npresenter: 대표 · 자동화가 약사의 일을 되찾아 준다고 설득\naudience: 약사 컨퍼런스\nsynopsis: lessig-method\n---\n# 주장\n## 사람의 일이 아닌 발주 {statement}\n# 증거\n## 「어젯밤에도 11시까지」 {quote}\n## 하루 40분 {number}\n## 한 해 240시간 {number}\n## 사람의 일이 아닌 발주 {statement}\n# 결론\n## 이제 기계에 맡기자 {summary}"
 }

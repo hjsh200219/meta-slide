@@ -1186,6 +1186,10 @@ def parse_outline(text):
     return meta, sections, slides
 
 
+# 헤드라인 끝 — 서술형(~다·~요·~까·~죠) 금지, 명사형(~개·~몰림·~필요)으로 끝낸다(2026-12-08 사용자 지시)
+SENTENCE_END = re.compile(r"[가-힣](다|요|까|죠)[.!?…]*[」』\"'”’)]*$")
+
+
 def check_outline(meta, sections, slides, synopsis=None):
     """synopsis(전략 dict)가 있으면 그 전략의 기준(헤드라인·근거·본문 길이, 요약 위치, 사진 비중)으로 본다."""
     issues = []
@@ -1203,6 +1207,9 @@ def check_outline(meta, sections, slides, synopsis=None):
         if not h:
             add("error", "no-headline", "헤드라인이 비었습니다", s["n"])
             continue
+        h_core = re.sub(r"[「“\"][^」”\"]*[」”\"][.!?]*\s*$", "", h).strip()  # 끝에 붙은 인용 원문(「줄었다」)은 인용이라 그 앞 말로 본다
+        if s["tag"] != "quote" and h_core and SENTENCE_END.search(h_core) and not re.search(r"(바다|캐나다|판다|아이다)[.!?]*$", h_core):
+            add("warn", "sentence-headline", "헤드라인이 서술형(~다·~요)으로 끝납니다 — 명사형으로 끝낸다: ~개·~몰림·~필요·~감소(2026-12-08 사용자 지시)", s["n"])
         if len(h) > k["max_headline_chars"]:
             add("warn", "long-headline", f"헤드라인 {len(h)}자(기준 {k['max_headline_chars']}자{by}) — 두 줄을 넘기면 핵심 줄만 크게, 세 줄이면 점층(p190~191)", s["n"])
         bullets = [b for b in s["body"] if re.match(r"^([-*•]|\d+[.)])\s", b)]
@@ -1259,7 +1266,7 @@ def jev_slide_checks(slides, meta, layouts_avail=None, template=None, synopsis=N
         beat_opts["none"] = "어느 단계에도 해당하지 않는 장(표지·덧붙임)"
 
     heads = [x["headline"] for x in slides]
-    head_instr = "헤드라인이 「현황」「배경」 같은 주제 이름표가 아니라, 듣는 사람이 가져갈 결론·주장을 문장으로 말하는가?"
+    head_instr = "헤드라인이 「현황」「배경」 같은 주제 이름표가 아니라, 듣는 사람이 가져갈 결론·주장을 담았는가? 결론은 명사형 끝맺음(「고유 기능 9개」「처방·조제에 몰림」「연장 필요」)으로 쓰는 것이 정상이다."
     if synopsis:  # 전략마다 헤드라인 문체가 다르다(키노트의 장면·숫자 한 마디, 피치의 숫자 결론 …)
         head_instr += f" 이 덱의 헤드라인 문체 규칙: {synopsis['headline_style']} — 이 규칙에 맞는 짧은 장면·숫자·질문 헤드라인은 예."
 
@@ -1390,7 +1397,7 @@ def cmd_outline(argv):
             caption_beat = syn and (j.get("beat_confidence") or 0) >= BEAT_MIN and \
                 {x["id"]: x["layout"] for x in syn["beats"]}.get(j.get("beat")) in ("image", "divider")  # 장면·제품명·컨셉 장 — 전략상 이름이 곧 메시지
             if j["message_headline"] is not None and j["message_headline"] < 0.5 and not caption_beat:
-                issues.append({"level": "warn", "code": "label-headline", "msg": f"헤드라인이 이름표처럼 보입니다(Jev {j['message_headline']:.2f}) — 결론을 문장으로", "slide": j["n"]})
+                issues.append({"level": "warn", "code": "label-headline", "msg": f"헤드라인이 이름표처럼 보입니다(Jev {j['message_headline']:.2f}) — 결론을 명사형 구로(~개·~몰림·~필요)", "slide": j["n"]})
         if syn:
             issues += beat_issues(syn, judged)
     mapping = map_layouts(slides, tpl, judged) if tpl else None

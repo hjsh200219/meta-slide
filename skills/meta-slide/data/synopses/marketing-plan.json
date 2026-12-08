@@ -9,7 +9,7 @@
   "avoid_for_ko": "짧은 보고, 감성 캠페인 PT(→ 광고 대행사 PT)",
   "signals_ko": "3C·SWOT·타깃·포지셔닝·STP·4P·마케팅 믹스",
   "audience_ko": "마케팅 책임자·경영진",
-  "headline_style": "분석 장도 결론 문장 — 「경쟁사는 체인에 강하고 개인 약국은 비어 있다」",
+  "headline_style": "분석 장도 결론을 명사형으로 — 「경쟁사는 체인에 강함 · 개인 약국은 빈자리」",
   "beats": [
     {
       "id": "situation",
@@ -99,5 +99,5 @@
     "style_ko": "단정한 기업형·사분면·도식"
   },
   "source_ko": "Kenichi Ohmae 3C · SWOT · Philip Kotler STP · E. Jerome McCarthy 4P",
-  "example": "---\ntitle: 2027 개인 약국 마케팅 계획\npresenter: 마케팅팀 · 개인 약국 시장 진입 계획\naudience: 마케팅 본부장\nsynopsis: marketing-plan\n---\n# 분석\n## 경쟁사는 체인에 강하고 개인 약국은 비어 있다 {points}\n# 전략\n## 하루 처방 100건 이하 동네 약국을 「밤이 짧아지는 도구」로 잡는다 {diagram}\n## 신규 개인 약국 1,200곳 {number}\n# 실행\n## 무료 석 달 · 약사회 제휴 · 커뮤니티 후기 {diagram}\n## 상반기 3억 원, 2월 개시 {timeline}"
+  "example": "---\ntitle: 2027 개인 약국 마케팅 계획\npresenter: 마케팅팀 · 개인 약국 시장 진입 계획\naudience: 마케팅 본부장\nsynopsis: marketing-plan\n---\n# 분석\n## 경쟁사는 체인에 강함 · 개인 약국은 빈자리 {points}\n# 전략\n## 하루 처방 100건 이하 동네 약국 공략 — 「밤이 짧아지는 도구」 {diagram}\n## 신규 개인 약국 1,200곳 {number}\n# 실행\n## 무료 석 달 · 약사회 제휴 · 커뮤니티 후기 {diagram}\n## 상반기 3억 원, 2월 개시 {timeline}"
 }

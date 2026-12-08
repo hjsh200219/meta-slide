@@ -10,7 +10,7 @@
   "avoid_for_ko": "데이터가 없는 이야기, 짧은 결정 보고",
   "signals_ko": "다들 ~라고 생각하지만·실제 데이터는·퀴즈·추이·국가·인구",
   "audience_ko": "일반 청중·임원·기자",
-  "headline_style": "통념과 사실의 대비 — 「우리는 개인 약국이 줄고 있다고 믿는다. 실제로는 늘었다」",
+  "headline_style": "통념과 사실의 대비 — 「줄고 있다는 믿음 · 실제로는 11% 증가」",
   "beats": [
     {
       "id": "quiz",
@@ -83,5 +83,5 @@
     "style_ko": "어두운 바탕 위 밝은 데이터 점·큰 축 라벨"
   },
   "source_ko": "Hans Rosling TED 2006 「The best stats you've ever seen」 · 『Factfulness』(2018) 청중 퀴즈",
-  "example": "---\ntitle: 개인 약국은 사라지고 있을까\npresenter: 데이터팀 · 시장에 대한 오해를 바로잡는다\naudience: 전사 세미나\nsynopsis: rosling-myth-buster\n---\n# 통념\n## 퀴즈: 지난 10년 동네 약국 수는? {statement}\n## 여러분의 80%가 「줄었다」를 골랐다 {number}\n# 사실\n## 실제로는 11% 늘었다 {chart}\n## 줄어든 것은 약국이 아니라 약사의 시간이다 {chart}\n# 관점\n## 우리의 시장은 약국 수가 아니라 약사의 시간이다 {summary}"
+  "example": "---\ntitle: 개인 약국은 사라지고 있을까\npresenter: 데이터팀 · 시장에 대한 오해를 바로잡는다\naudience: 전사 세미나\nsynopsis: rosling-myth-buster\n---\n# 통념\n## 퀴즈: 지난 10년 동네 약국 수는? {statement}\n## 여러분의 80%가 고른 답 「줄었다」 {number}\n# 사실\n## 실제로는 11% 증가 {chart}\n## 줄어든 것은 약국이 아닌 약사의 시간 {chart}\n# 관점\n## 우리의 시장은 약국 수가 아닌 약사의 시간 {summary}"
 }

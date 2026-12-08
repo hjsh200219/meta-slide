@@ -9,7 +9,7 @@
   "avoid_for_ko": "설득·판매, 결정 보고",
   "signals_ko": "왜 알아야 하나·개념·방법·응용·이렇게도 쓸 수 있다",
   "audience_ko": "실무자·수강생",
-  "headline_style": "네 질문에 대한 답 문장",
+  "headline_style": "네 질문에 대한 답을 명사형 구로",
   "beats": [
     {
       "id": "why",
@@ -79,5 +79,5 @@
     "style_ko": "밝고 친근한 교육형"
   },
   "source_ko": "Bernice McCarthy 의 4MAT 학습 모형(1980)",
-  "example": "---\ntitle: 안전 재고 바로 쓰기\npresenter: 고객지원팀 · 기능 교육\naudience: 도입 약국\nsynopsis: four-mat\n---\n# 왜\n## 안전 재고만 맞춰도 결품의 절반이 사라진다 {statement}\n# 무엇\n## 안전 재고 = 평소 판매 + 들쑥날쑥한 만큼의 여유 {diagram}\n# 어떻게\n## 품목 화면에서 세 번 눌러 바꾼다 {points}\n# 만약에\n## 독감 철에는 여유를 두 배로 {statement}"
+  "example": "---\ntitle: 안전 재고 바로 쓰기\npresenter: 고객지원팀 · 기능 교육\naudience: 도입 약국\nsynopsis: four-mat\n---\n# 왜\n## 안전 재고만 맞춰도 결품 절반 감소 {statement}\n# 무엇\n## 안전 재고 = 평소 판매 + 들쑥날쑥한 만큼의 여유 {diagram}\n# 어떻게\n## 품목 화면에서 세 번 눌러 변경 {points}\n# 만약에\n## 독감 철에는 여유를 두 배로 {statement}"
 }
