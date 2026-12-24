@@ -404,6 +404,14 @@ class Shots(unittest.TestCase):
         # 12-08 이헬스 덱 — 스타일이 빠진 비교 장의 글이 헤드라인 위에 통째로 겹쳤는데 「문제 없음」이었다
         self.assertIn("text-overlap", slide.CHECK_JS)
 
+    def test_title_rule(self):
+        # 2026-12-23 사용자 「목차와 본문 사이 줄은 없애. 왜 항상 이게 생기지?」 — 템플릿 장식이라 매번 따라왔다
+        self.assertIn("title-rule", slide.CHECK_JS)
+        css = _read(os.path.join(slide.DATA, "templates", "hd-institutional-swiss", "template.html"))
+        for sel in (".top", ".st>div"):  # 전폭으로 이어지는 줄만 — 열마다 끊긴 포인트 선은 템플릿 디자인
+            body = css.split("\n" + sel + "{", 1)[1].split("}", 1)[0]
+            self.assertNotRegex(body, r"border-(top|bottom):\s*\d", sel)
+
     def test_sentence_headline(self):
         # 2026-12-08 사용자 「슬라이드 타이틀은 ~~~다 등 문장이 아니라, ~~개, --몰림 등으로 끝나야지」
         md = "---\ntitle: t\npresenter: p\n---\n# a\n## 결품률이 절반이 됐다\n## 결품률 절반으로 감소\n## 고유 기능 9개\n## 연장을 요청합니다\n## “세상을 바꾸자는 겁니다” {quote}\n## 「그래도 내 눈으로 봐야 안심된다」\n## 여러분의 80%가 고른 답 「줄었다」\n## 반론 「자율이 낫다」는 틀렸다\n"

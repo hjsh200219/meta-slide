@@ -1618,6 +1618,22 @@ CHECK_JS = r"""() => {
     if ((!HANGUL.test(t) && core.length <= 3) || core.length <= 2 || getComputedStyle(el).position === 'fixed') continue;  // 장 번호·화살표 같은 장식 글
     texts.push({el, r, t});
   }
+  // 제목과 본문 사이를 가르는 전폭 가로줄 — 템플릿 장식이라 덱마다 따라온다(2026-12-23 사용자 「목차와 본문 사이 줄은 없애」)
+  const size = x => parseFloat(getComputedStyle(x.el).fontSize) || 0;
+  const heads = texts.filter(x => x.r.top < H * 0.4 && size(x) >= 36);
+  if (heads.length) {
+    const top = heads.reduce((a, x) => size(x) > size(a) ? x : a);
+    for (const el of document.querySelectorAll('body *')) {
+      if (el.closest('svg, table, script, style, template, .ms-ig')) continue;
+      if (el.checkVisibility && !el.checkVisibility({opacityProperty: true, visibilityProperty: true})) continue;
+      const r = el.getBoundingClientRect(); if (r.width < W * 0.6 || r.right <= 1 || r.left >= W - 1) continue;
+      const cs = getComputedStyle(el), on = s => cs['border' + s + 'Style'] !== 'none' && parseFloat(cs['border' + s + 'Width']) >= 0.5;
+      if (on('Left') || on('Right')) continue;  // 테두리 두른 판은 줄이 아니다
+      const bg = cs.backgroundColor.match(/[\d.]+/g), bar = r.height > 0 && r.height <= 6 && ((bg && (bg.length < 4 || parseFloat(bg[3]) > 0.05)) || cs.backgroundImage !== 'none');
+      const ys = [...(on('Bottom') ? [r.bottom] : []), ...(on('Top') ? [r.top] : []), ...(bar ? [r.top] : [])];
+      if (ys.some(y => y >= top.r.bottom - 2 && y <= top.r.bottom + H * 0.14)) { out.push({kind: 'title-rule', text: top.t.slice(0, 40)}); break; }
+    }
+  }
   let bo = 0;
   for (const x of texts) for (const b of boxes) {
     if (b.el.contains(x.el) || x.el.contains(b.el)) continue;
