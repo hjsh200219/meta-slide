@@ -408,9 +408,10 @@ function viewIg() {
 
 function viewColors() {
   $('#main').innerHTML = tools(`<input id="cq" type="search" placeholder="이름·설명 검색" value="${esc(state.cq || '')}">
-    <select id="cs">${opts([['light', '밝은 바탕'], ['dark', '어두운 바탕']], state.cs, '바탕 전체')}</select>`) + '<div class="grid" id="grid"></div>';
+    <select id="cs">${opts([['light', '밝은 바탕'], ['dark', '어두운 바탕']], state.cs, '바탕 전체')}</select>
+    <select id="cm">${opts([['base', '색 체계'], ...[...new Map(D.colors.filter(c => c.mood).map(c => [c.mood, '색 조합 · ' + c.notes]))]], state.cm, '종류 전체')}</select>`) + '<div class="grid" id="grid"></div>';
   const draw = () => {
-    const list = D.colors.filter(c => match(state.cq, c.id, c.name, c.notes) && (!state.cs || c.scheme === state.cs));
+    const list = D.colors.filter(c => match(state.cq, c.id, c.name, c.notes) && (!state.cs || c.scheme === state.cs) && (!state.cm || (c.mood || 'base') === state.cm));
     $('#count').textContent = `${list.length} / ${D.colors.length}종`;
     $('#grid').innerHTML = list.map(c => `<div class="color"><div class="cprev" style="background:${esc(c.bg)};color:${esc(c.fg)}">
       <div class="t">한 장에 한 생각</div><div style="color:${esc(c.muted_fg || c.fg)};font-size:13px">강약으로 말하고 포인트는 하나만</div>
@@ -419,7 +420,7 @@ function viewColors() {
       <span style="background:${esc(c.accent)};color:${esc(c.on_accent || '#fff')}">강조</span></div></div>
       <div class="body"><div class="name">${esc(c.name)}</div><div class="meta">${esc(c.notes || '')}</div><div><code>--color ${esc(c.id)}</code></div></div></div>`).join('') || '<p class="empty">맞는 색 체계가 없습니다.</p>';
   };
-  ['cq', 'cs'].forEach(id => $('#' + id).addEventListener('input', e => { state[id] = e.target.value; save(); draw(); }));
+  ['cq', 'cs', 'cm'].forEach(id => $('#' + id).addEventListener('input', e => { state[id] = e.target.value; save(); draw(); }));
   draw();
 }
 

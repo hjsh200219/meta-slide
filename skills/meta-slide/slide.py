@@ -20,6 +20,7 @@
 원칙 정본은 data/principles.md. Jev 로는 브리프·개요 글만 나간다(api.typesafe.ai). --no-jev 는 키가 없거나 사용자가 Jev 없이 하라고 할 때만.
 표준 라이브러리만 쓴다. shots 만 Playwright(python) 와 Pillow 가 필요하다.
 """
+import hashlib
 import json
 import os
 import pathlib
@@ -234,7 +235,8 @@ KEEP_COLOR = "template"  # 템플릿 원래 색 유지
 
 
 def load_colors():
-    return json.loads(_read(COLORS_PATH))["systems"]
+    """색 체계 161종 + 색 조합 637종(`mix-` · mood 키가 있다)."""
+    return {**json.loads(_read(COLORS_PATH))["systems"], **load_mixes()}
 
 
 def _rgb(h):
@@ -263,6 +265,72 @@ def hue_word(h):
         if deg < lim:
             return w
     return "빨강"
+
+
+MIXES_PATH = os.path.join(DATA, "color_mixes.json")
+MIX_MOOD = {  # Jev 가 색 체계와 함께 보는 분위기 보기 — 고르면 그 분위기 안에서 한 번 더 고른다
+    "blue": "남색·파랑 바탕에 밝은 글자. 법률·금융·의료·공공·B2B 처럼 신뢰가 먼저인 발표",
+    "ink": "크림·흰색 같은 밝은 바탕에 짙은 글자와 포인트 한 색. 읽을 글이 많은 보고·교육·회사 소개",
+    "deep": "짙은 초록·버건디·갈색 같은 깊은 바탕에 크림 글자. 고급 브랜드·문화·부동산·식음료",
+    "black": "검정 바탕에 선명한 포인트 한 색. 기술 제품·신제품 공개·개발자 행사",
+    "soft": "파스텔·연한 바탕. 뷰티·생활·육아·콘텐츠",
+    "vivid": "빨강·주황·노랑·보라처럼 센 색이 바탕을 덮는다. 행사·캠페인·광고",
+    "mid": "올리브·청록·흙색 같은 차분한 중간 톤. 공예·카페·자연·지역",
+}
+
+
+def _toward(c, bg, need):
+    """바탕에 묻히는 색을 색상은 두고 명도만 옮겨 대비 need 이상으로. 이미 넘으면 그대로."""
+    if contrast(c, bg) >= need:
+        return c
+    end = max(("#000000", "#FFFFFF"), key=lambda e: contrast(e, bg))
+    return next(m for m in (_mix(c, end, i / 20) for i in range(1, 21)) if contrast(m, bg) >= need or m == end)
+
+
+def mix_system(m):
+    """바탕·보조·강조 2~3색 → 색 체계 역할 13개. 바탕·보조·강조는 원래 값이고 나머지는 거기서 섞어 만든다."""
+    bg, sub = m["colors"][:2]
+    acc = m["colors"][2] if len(m["colors"]) > 2 else sub
+    on = lambda c: next((x for x in ("#FFFFFF", "#111111") if contrast(x, c) >= 4.5), "#000000")
+    fg = next((c for c in (sub, "#FFFFFF", "#111111") if contrast(c, bg) >= 7), on(bg))
+    dark = rel_lum(bg) < 0.2
+    primary, card = _toward(acc, bg, 3), _mix(bg, "#FFFFFF", 0.07 if dark else 0.55)
+    return {"name": m["name"], "scheme": "dark" if dark else "light", "primary": primary, "on_primary": on(primary), "secondary": sub,
+            "on_secondary": on(sub), "accent": acc, "on_accent": on(acc), "bg": bg, "fg": fg, "card": card, "card_fg": fg,
+            "muted": _mix(bg, fg, 0.08), "muted_fg": _toward(_mix(fg, bg, 0.35), bg, 4.5), "border": _mix(bg, fg, 0.18),
+            "mood": m["mood"], "words": m["words"], "colors": m["colors"], "pick": m["pick"]}
+
+
+def load_mixes():
+    d = json.loads(_read(MIXES_PATH))
+    return {m["id"]: {**mix_system(m), "notes": d["moods"][m["mood"]]} for m in d["mixes"]}
+
+
+def pick_mix(jev, state, mood, options, seed, n=3):
+    """분위기 하나 안에서 색 조합 고르기 — ([id, …] 어울리는 순서로 n개, 오류). 바탕·강조 색 이름이 같은 조합은 한 보기로 묶어
+    Jev 에 묻고, 묶음마다 골라 둔 것(pick)을 먼저, 개요 글로 정해지는 순서로 하나씩 쓴다(같은 개요면 같은 색)."""
+    groups = {}
+    for k, c in options.items():
+        if c.get("mood") == mood:
+            groups.setdefault(" · ".join([f"{c['words'][0]} 바탕", f"{c['words'][2]} 강조" if len(c["words"]) > 2 else "강조색 없음(두 색)"]), []).append(k)
+    num = int(hashlib.sha256(seed.encode("utf-8")).hexdigest(), 16)
+    names, err = sorted(groups, key=lambda g: hashlib.sha256((seed + g).encode("utf-8")).hexdigest()), None
+    if len(names) > 1:
+        try:
+            crit = {f"c{i}": g for i, g in enumerate(names[:200])}
+            ans = jev.ask(state, {"mix": jev.choice("이 발표 자료의 주제·청중·분위기에 가장 맞는 바탕색과 강조색 조합을 하나 고른다.", crit)}, timeout_s=60)
+            top = jev.choice_of(ans, "mix")[0]
+            if top not in crit:
+                raise ValueError("보기에 없는 답")
+            probs = ans["mix"].get("probabilities") or {}
+            names = [crit[c] for c in sorted(crit, key=lambda c: (c != top, -(probs.get(c) or 0)))]
+        except Exception as e:
+            err = f"mix: {type(e).__name__}: {str(e)[:160]}"
+    out = []
+    for g in names[:n]:
+        ks = [k for k in groups[g] if options[k]["pick"]] or groups[g]
+        out.append(ks[num % len(ks)])
+    return out, err
 
 
 def color_desc(c):
@@ -708,7 +776,7 @@ def pick(text, scheme=None, template_id=None, exclude=(), title_font=None, body_
     cands = {k: t for k, t in templates.items() if k not in exclude and (not scheme or t.get("scheme") in (scheme, "mixed"))}
     if not cands:
         raise SystemExit("조건에 맞는 템플릿이 없습니다(--scheme·--exclude 확인)")
-    res = {"how": None, "template": None, "template_confidence": None, "candidates": [], "color": None, "color_how": None,
+    res = {"how": None, "template": None, "template_confidence": None, "candidates": [], "color": None, "color_how": None, "color_suggestions": [],
            "title_font": None, "body_font": None, "font_how": None, "jev_error": None, "synopsis": syn["slug"] if syn else None}
     hit = series_hit(series, load_history(history_path)) if series else None
     jev = None
@@ -765,9 +833,14 @@ def pick(text, scheme=None, template_id=None, exclude=(), title_font=None, body_
                  "template_typography": f"제목 {typo.get('display', '')} · 본문 {typo.get('body', '')} · {typo.get('style', '')}"}
         if not color:
             opts = {KEEP_COLOR: f"템플릿 원래 색 유지 — {(tpl.get('palette') or {}).get('description', '')}"[:300]}
-            opts.update({k: color_desc(c) for k, c in c_opts.items()})
+            opts.update({k: color_desc(c) for k, c in c_opts.items() if not c.get("mood")})
+            opts.update({f"mix:{m}": f"{next(c['notes'] for c in c_opts.values() if c.get('mood') == m)} — {MIX_MOOD[m]}"
+                         for m in MIX_MOOD if any(c.get("mood") == m for c in c_opts.values())})
             q["color"] = jev.choice("이 발표 자료에 맞는 색 체계를 하나 고른다. 발표 주제의 업종·분야와 분위기에 맞고, 흑백 위에 포인트 한 색으로 강조하기 좋은 것. "
-                                    "템플릿 원래 색이 주제와 잘 맞으면 원래 색 유지를 고른다.", dict(list(opts.items())[:250]))
+                                    "템플릿 원래 색이 주제와 잘 맞으면 원래 색 유지를 고른다.", opts)
+            moods = {m: d for m, d in MIX_MOOD.items() if f"mix:{m}" in opts}
+            if len(moods) > 1:  # 원래 색을 유지하더라도 어울리는 색 조합을 함께 보여 준다
+                q["mood"] = jev.choice("이 발표 자료의 업종·청중·분위기에 가장 맞는 배색 분위기를 하나 고른다.", moods)
         if not title_font:
             q["title"] = jev.choice("이 발표 자료의 한글 제목 서체를 하나 고른다. 브리프의 분위기와 고른 템플릿의 영문 서체 성격(세리프·산세리프·손글씨·굵기)에 어울리는 것.",
                                     {k: f"{f['name']} — {f['desc']}" for k, f in t_opts.items()})
@@ -779,8 +852,19 @@ def pick(text, scheme=None, template_id=None, exclude=(), title_font=None, body_
                 ans = jev.ask(state, q, timeout_s=60)
                 if "color" in q:
                     cc, ccf = jev.choice_of(ans, "color")
-                    if cc == KEEP_COLOR or cc in colors:
-                        res.update(color=cc, color_how="jev", color_confidence=round(ccf, 3))
+                    if (cc or "").startswith("mix:") and cc in q["color"]["criteria"]:
+                        mood = cc[4:]
+                    else:
+                        mood = jev.choice_of(ans, "mood")[0] if "mood" in q else None
+                        if cc == KEEP_COLOR or cc in colors:
+                            res.update(color=cc, color_how="jev", color_confidence=round(ccf, 3))
+                    if mood in MIX_MOOD:
+                        mids, err = pick_mix(jev, state, mood, c_opts, text)
+                        if not res["color"]:
+                            res.update(color=mids[0], color_how="jev-mood" if err else "jev", color_confidence=round(ccf, 3))
+                        res["color_suggestions"] = [{"id": k, "name": colors[k]["name"], "colors": colors[k]["colors"]} for k in mids if k != res["color"]]
+                        if err:
+                            res["jev_error"] = f"{res['jev_error'] or ''} {err}".strip()
                 if "title" in q or "body" in q:
                     tf, tc = jev.choice_of(ans, "title") if "title" in q else (title_font, 1.0)
                     bf, bc = jev.choice_of(ans, "body") if "body" in q else (body_font, 1.0)
@@ -793,7 +877,7 @@ def pick(text, scheme=None, template_id=None, exclude=(), title_font=None, body_
     if not res["title_font"]:
         res.update(title_font=title_font or DEFAULT_FONTS[0], body_font=body_font or DEFAULT_FONTS[1],
                    font_how="user" if (title_font and body_font) else "default")
-    if color and res["color_how"] == "jev":
+    if color and res["color_how"] in ("jev", "jev-mood"):
         res["color_how"] = "user"
     res["template_name"] = tpl["name"]
     res["scheme"] = tpl.get("scheme")
@@ -826,6 +910,8 @@ def cmd_pick(argv):
     cname = "템플릿 원래 색" if r["color"] == KEEP_COLOR else f"{r['color']} ({r.get('color_name')})"
     cconf = f" 확신 {r['color_confidence']}" if r.get("color_confidence") is not None else ""
     print(f"색 체계: {cname} — 경로 {r['color_how']}{cconf}")
+    if r["color_suggestions"]:
+        print("어울리는 색 조합(--color): " + " / ".join(f"{s['id']} {s['name']} {' '.join(s['colors'])}" for s in r["color_suggestions"]))
     print(f"서체: 제목 {fonts[r['title_font']]['name']} · 본문 {fonts[r['body_font']]['name']} — 경로 {r['font_how']}")
     if r.get("jev_error"):
         print(f"Jev 실패로 기본값 사용: {r['jev_error']}", file=sys.stderr)
@@ -1850,9 +1936,14 @@ def cmd_layouts(argv):
 
 
 def cmd_colors(argv):
-    scheme = opt(argv, "--scheme")
-    for k, c in load_colors().items():
-        if scheme and c["scheme"] != scheme:
+    scheme, mood = opt(argv, "--scheme"), opt(argv, "--mood")
+    if mood and mood not in MIX_MOOD:
+        raise SystemExit(f"없는 분위기: {mood} ({' · '.join(MIX_MOOD)})")
+    colors = load_colors()
+    if not mood:
+        print(f"색 조합 {sum(1 for c in colors.values() if c.get('mood'))}종은 --mood {'|'.join(MIX_MOOD)} 로 본다", file=sys.stderr)
+    for k, c in colors.items():
+        if scheme and c["scheme"] != scheme or c.get("mood") != mood:
             continue
         print(f"{k:34s} {c['scheme']:5s} 주 {c['primary']} 강조 {c['accent']} 바탕 {c['bg']} 글자 {c['fg']} 대비 {contrast(c['fg'], c['bg']):.1f}")
 

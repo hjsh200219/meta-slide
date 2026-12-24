@@ -137,6 +137,101 @@ class Colors(unittest.TestCase):
         self.assertRegex(out, r"rgba\(\d+, \d+, \d+, 0\.5\)")  # 투명도 유지
 
 
+class FakeJev:
+    """정해 둔 답을 돌려주고 받은 질문을 남긴다."""
+    def __init__(self, first, fail_second=False):
+        self.first, self.fail_second, self.asked = first, fail_second, []
+
+    choice = staticmethod(lambda ins, crit: {"type": "choice", "instructions": ins, "criteria": crit})
+
+    def ask(self, state, q, timeout_s=60):
+        self.asked.append(q)
+        if "mix" in q:
+            if self.fail_second:
+                raise RuntimeError("시험용 실패")
+            ks = list(q["mix"]["criteria"])
+            return {"mix": {"choice": ks[2], "confidence": 0.5, "probabilities": {ks[0]: 0.2, ks[1]: 0.3, ks[2]: 0.5}}}
+        return {k: {"choice": self.first if k == "color" else "deep" if k == "mood" else list(v["criteria"])[0], "confidence": 0.9} for k, v in q.items()}
+
+    @staticmethod
+    def choice_of(ans, k):
+        return ans[k]["choice"], ans[k]["confidence"]
+
+
+class ColorMixes(unittest.TestCase):
+    ROLES = ("primary", "on_primary", "secondary", "on_secondary", "accent", "on_accent", "bg", "fg", "card", "card_fg", "muted", "muted_fg", "border")
+
+    def pick(self, first, tpl="broadside", **kw):
+        fake, real = FakeJev(first, **kw), slide.load_jev
+        slide.load_jev = lambda: fake
+        try:
+            return slide.pick("신약 임상 결과 투자 설명", template_id=tpl), fake
+        finally:
+            slide.load_jev = real
+
+    def test_all_mixes_loaded_and_originals_untouched(self):
+        cs, base = slide.load_colors(), json.loads(_read(slide.COLORS_PATH))["systems"]
+        mixes = {k: c for k, c in cs.items() if c.get("mood")}
+        self.assertEqual((len(base), len(mixes), len(cs)), (161, 637, 798))
+        self.assertTrue(all(cs[k] == v for k, v in base.items()))       # 이력에 남은 id 가 같은 색을 가리킨다
+        self.assertTrue(all(k.startswith("mix-") for k in mixes))
+        self.assertEqual(sum(c["pick"] for c in mixes.values()), 48)
+
+    def test_mix_roles(self):
+        for k, c in slide.load_mixes().items():
+            for r in self.ROLES:
+                self.assertRegex(c[r], r"^#[0-9A-F]{6}$", (k, r))
+            self.assertEqual(c["bg"], c["colors"][0], k)
+            self.assertEqual(c["scheme"], "dark" if slide.rel_lum(c["bg"]) < 0.2 else "light", k)
+            self.assertGreaterEqual(slide.contrast(c["primary"], c["bg"]), 3, k)      # 바탕에 묻힌 강조색은 같은 색상으로 명도만 옮긴다
+            for on, face in (("on_primary", "primary"), ("on_secondary", "secondary"), ("on_accent", "accent")):
+                self.assertGreaterEqual(slide.contrast(c[on], c[face]), 4.5, (k, on))
+
+    def test_same_gate_for_auto_pick(self):
+        for scheme in ("light", "dark"):
+            opts = {k: c for k, c in slide.color_options({"scheme": scheme}).items() if c.get("mood")}
+            self.assertGreater(len(opts), 100)
+            self.assertTrue(all(c["scheme"] == scheme and slide.contrast(c["fg"], c["bg"]) >= 7 for c in opts.values()))
+
+    def test_jev_sees_moods_first_then_distinct_mixes(self):
+        r, fake = self.pick("mix:blue")
+        first = fake.asked[0]["color"]["criteria"]
+        self.assertLessEqual(len(first), 250)                           # Jev 보기 상한 — 넘으면 뒤쪽이 말없이 빠진다
+        self.assertIn(slide.KEEP_COLOR, first)
+        self.assertIn("mix:blue", first)
+        self.assertFalse([k for k in first if k.startswith("mix-")])    # 637종을 한꺼번에 보이지 않는다
+        second = fake.asked[1]["mix"]["criteria"]
+        self.assertEqual(len(set(second.values())), len(second))        # 설명이 같은 보기는 Jev 가 가를 수 없다
+        self.assertTrue(r["color"].startswith("mix-blue-"))
+        self.assertEqual((r["color_how"], r["jev_error"]), ("jev", None))
+        self.assertEqual(self.pick("mix:blue")[0]["color"], r["color"])  # 같은 개요면 같은 색
+
+    def test_second_question_failure_keeps_mood(self):
+        r, _ = self.pick("mix:deep", fail_second=True)
+        self.assertTrue(r["color"].startswith("mix-deep-"))
+        self.assertEqual(r["color_how"], "jev-mood")
+        self.assertIn("시험용 실패", r["jev_error"])
+
+    def test_keep_or_system_still_suggests_three_mixes(self):
+        """실측(12-24): Jev 는 12번 중 12번 템플릿 원래 색을 골랐다 — 기본값은 두고 어울리는 조합을 함께 보여 준다."""
+        for first in (slide.KEEP_COLOR, "financial-dashboard"):
+            r, fake = self.pick(first)
+            self.assertEqual((r["color"], r["color_how"], len(fake.asked)), (first, "jev", 2))
+            sug = r["color_suggestions"]
+            self.assertEqual(len(sug), 3)
+            self.assertEqual(len({s["id"] for s in sug}), 3)
+            self.assertTrue(all(s["id"].startswith("mix-deep-") and s["name"] for s in sug))
+
+    def test_no_question_when_color_given(self):
+        fake, real = FakeJev("x"), slide.load_jev
+        slide.load_jev = lambda: fake
+        try:
+            r = slide.pick("글", template_id="broadside", color="mix-blue-001")
+        finally:
+            slide.load_jev = real
+        self.assertEqual((r["color"], r["color_how"], r["color_suggestions"], len(fake.asked)), ("mix-blue-001", "user", [], 1))
+
+
 class Assets(unittest.TestCase):
     def test_templates_have_license_and_meta(self):
         ts = slide.load_templates()
