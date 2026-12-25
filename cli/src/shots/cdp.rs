@@ -11,7 +11,7 @@ use std::{
     env, fs, io,
     net::{Ipv4Addr, TcpStream},
     path::{Path, PathBuf},
-    process::{Child, Command, Stdio},
+    process::{Child, Stdio},
     thread,
     time::{Duration, Instant},
 };
@@ -67,11 +67,11 @@ pub struct Browser {
 fn executable() -> Result<PathBuf> {
     if let Some(p) = env::var_os("META_SLIDE_BROWSER") {
         let p = PathBuf::from(p);
-        if p.is_file() {
+        if p.is_absolute() && p.is_file() {
             return Ok(p);
         }
         bail!(
-            "META_SLIDE_BROWSER에 지정한 브라우저가 없습니다. Chrome·Edge·Chromium 실행 파일 경로를 확인하세요."
+            "META_SLIDE_BROWSER에 지정한 브라우저가 없습니다. Chrome·Edge·Chromium 실행 파일의 절대 경로를 확인하세요."
         );
     }
     let mut candidates: Vec<PathBuf> = vec![];
@@ -98,22 +98,20 @@ fn executable() -> Result<PathBuf> {
             }
         }
     }
-    if let Some(paths) = env::var_os("PATH") {
-        for dir in env::split_paths(&paths) {
-            for name in [
-                "google-chrome",
-                "google-chrome-stable",
-                "chromium",
-                "chromium-browser",
-                "microsoft-edge",
-                "chrome.exe",
-                "msedge.exe",
-            ] {
-                candidates.push(dir.join(name));
-            }
+    for dir in meta_common::process::search_path() {
+        for name in [
+            "google-chrome",
+            "google-chrome-stable",
+            "chromium",
+            "chromium-browser",
+            "microsoft-edge",
+            "chrome.exe",
+            "msedge.exe",
+        ] {
+            candidates.push(dir.join(name));
         }
     }
-    candidates.into_iter().find(|p|p.is_file()).context("캡처할 브라우저가 없습니다. Chrome·Edge·Chromium 중 하나를 설치한 뒤 shots를 다시 실행하세요. 실행 파일은 META_SLIDE_BROWSER로 지정할 수 있습니다.")
+    candidates.into_iter().find(|p|p.is_absolute() && p.is_file()).context("캡처할 브라우저가 없습니다. Chrome·Edge·Chromium 중 하나를 설치한 뒤 shots를 다시 실행하세요. 실행 파일은 META_SLIDE_BROWSER로 지정할 수 있습니다.")
 }
 fn endpoint(s: &str) -> Result<(u16, &str)> {
     let mut lines = s.lines();
@@ -139,7 +137,8 @@ impl Browser {
         let profile = tempfile::Builder::new()
             .prefix("meta-slide-browser-")
             .tempdir()?;
-        let mut cmd = Command::new(exe);
+        let mut cmd = meta_common::process::command(exe)?;
+        cmd.current_dir(profile.path());
         cmd.args([
             "--headless=new",
             "--remote-debugging-port=0",
@@ -369,11 +368,12 @@ fn terminate(child: &mut Child) {
         }
         #[cfg(windows)]
         {
-            let _ = Command::new("taskkill")
-                .args(["/PID", &child.id().to_string(), "/T", "/F"])
-                .stdout(Stdio::null())
-                .stderr(Stdio::null())
-                .status();
+            let _ = meta_common::process::command("taskkill").and_then(|mut cmd| {
+                cmd.args(["/PID", &child.id().to_string(), "/T", "/F"])
+                    .stdout(Stdio::null())
+                    .stderr(Stdio::null())
+                    .status()
+            });
         }
         let start = Instant::now();
         while matches!(child.try_wait(), Ok(None)) && start.elapsed() < Duration::from_secs(2) {

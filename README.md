@@ -40,7 +40,7 @@ claude plugin install meta-slide@meta-slide
 | Bash 3.2 이상, curl, tar, shasum 또는 sha256sum | 첫 실행과 새 버전 설치 | Windows에서는 Git Bash와 unzip을 사용합니다 |
 | git(공개 repo라 GitHub 로그인·협업자 권한 불필요) | 설치 | `git ls-remote https://github.com/hjsh200219/meta-slide.git` 로 확인 |
 | Jev(TypeSafe) API 키 | `pick`·`outline --jev`(Jev 가 고르기) | `--no-jev` 로 기본값만 — [키 저장](#처음-한-번--jev-키-저장) |
-| Chrome, Edge 또는 Chromium | `shots`와 화면 QA | 브라우저를 설치하거나 `META_SLIDE_BROWSER`에 실행 파일 경로를 지정하세요 |
+| Chrome, Edge 또는 Chromium | `shots`와 화면 QA | 브라우저를 설치하거나 `META_SLIDE_BROWSER`에 실행 파일의 절대 경로를 지정하세요 |
 | Rust stable과 빌드 도구 | 릴리스를 내려받을 수 없을 때만 | [rustup](https://rustup.rs)으로 설치하세요 |
 | Tailscale | `--local`(SSH 로 붙은 내 PC 에서 갤러리 보기) | `--local` 만 안 됨 |
 
@@ -68,7 +68,7 @@ bin/meta-slide setup --force    # 새 키로 바꾸기 · --forget 지우기
 ```
 
 - 저장 위치: macOS 키체인(서비스 `typesafe-jev`) · Windows 자격 증명 관리자(`typesafe-jev/JEV_API_KEY`) · 그 밖 `~/.config/typesafe-jev/key`(0600).
-- 읽는 순서: 환경변수 `JEV_API_KEY` → 위 저장소 → `~/workspace/.env`.
+- 키는 환경변수 `JEV_API_KEY` → 위 저장소 → 설치 폴더의 `skills/.env` → `~/workspace/.env` 순서로 읽습니다. 명령을 실행한 폴더에서 설정 파일을 찾지 않습니다.
 - **meta-motion 과 같은 저장소**라 한 번 저장하면 두 플러그인 모두 씁니다. meta-slide 는 Jev 키만 씁니다(Fish Audio 키는 meta-motion 내레이션용이라 여기서는 묻지 않습니다).
 - 키는 채팅에 붙여 넣지 마세요. Claude 가 실행하면 OS 입력 창이 뜹니다. SSH 로 붙어 있으면 창이 원격 화면에 뜨므로 그 SSH 터미널에서 직접 실행하세요.
 - 키 발급: https://typesafe.ai (사내는 관리자에게 받습니다).
@@ -154,6 +154,8 @@ bin/meta-slide setup --force    # 새 키로 바꾸기 · --forget 지우기
 - 실존 브랜드 이름이 붙었던 6종은 중립 이름으로 바꿨습니다(`renamed_from`).
 
 ## 시험·자료 다시 만들기
+
+`dev qa_templates`는 기본적으로 `~/.cache/meta-slide/qa`에 결과를 저장합니다. macOS와 Linux에서는 이 폴더를 소유자만 읽고 쓸 수 있습니다(0700). `META_SLIDE_QA_DIR`로 위치를 바꿀 수 있습니다. 출력 폴더나 덱 안에 심볼릭 링크가 있으면 작업을 중단합니다.
 
 [명령별 이식 표와 차등 시험 기록](docs/rust-port.md)에서 이전 판과의 비교 방법과 결과를 확인할 수 있습니다. 아래 자료 생성 명령은 플러그인 폴더의 자료를 갱신합니다.
 

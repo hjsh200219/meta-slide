@@ -4,12 +4,27 @@ set -euo pipefail
 unset CDPATH
 umask 077
 fail_launcher() { printf 'meta-slide: %s\n' "$1" >&2; exit 1; }
+caller=$(pwd -P)
+# Filter before running even dirname/readlink. Empty and relative entries resolve in the caller.
+remaining=${PATH:-}:
+safe_path=
+while [[ -n "$remaining" ]]; do
+    dir=${remaining%%:*}
+    remaining=${remaining#*:}
+    if [[ "$dir" == /* && -d "$dir" && ! "$dir" -ef "$caller" ]]; then
+        safe_path=${safe_path:+$safe_path:}$dir
+    fi
+done
+[[ -n "$safe_path" ]] || fail_launcher 'PATH에서 현재 폴더 이외의 절대 경로를 찾지 못했습니다.'
+export PATH="$safe_path"
+export NoDefaultCurrentDirectoryInExePath=1
 script=$0
 while [[ -L "$script" ]]; do
     link=$(readlink "$script")
     case "$link" in /*) script=$link ;; *) script=$(dirname "$script")/$link ;; esac
 done
 root=$(cd -P "$(dirname "$script")/.." && pwd)
+cd "$root"
 export META_SLIDE_ROOT="$root" META_PLUGIN_ROOT="$root"
 version=$(sed -nE 's/.*"version"[[:space:]]*:[[:space:]]*"([0-9]+\.[0-9]+\.[0-9]+)".*/\1/p' "$root/.claude-plugin/plugin.json")
 [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || fail_launcher 'plugin.json의 버전을 확인하세요.'
@@ -23,8 +38,13 @@ case "$(uname -s)/$(uname -m)" in
     *) fail_launcher 'macOS arm64·x64, Windows x64(Git Bash), Linux x64에서 실행하세요.' ;;
 esac
 cache=${XDG_CACHE_HOME:-"$HOME/.cache"}/meta-slide/bin/$version/$target
+case "$cache" in /*|[a-zA-Z]:[\\/]*) ;; *) fail_launcher '캐시는 절대 경로로 설정하세요.' ;; esac
 binary=$cache/$exe
-if [[ -x "$binary" ]]; then exec "$binary" "$@"; fi
+run_slide() {
+    cd "$caller"
+    exec "$binary" "$@"
+}
+if [[ -x "$binary" ]]; then run_slide "$@"; fi
 mkdir -p "$cache" || fail_launcher "캐시 폴더를 만들 수 없습니다. $cache 쓰기 권한을 확인하세요."
 tmp=$(mktemp -d "$cache/.install.XXXXXXXX") || fail_launcher '임시 폴더를 만들 수 없습니다.'
 trap 'rm -rf "$tmp"' EXIT
@@ -65,4 +85,4 @@ chmod 700 "$tmp/$exe"
 mv -f "$tmp/$exe" "$binary"
 rm -rf "$tmp"
 trap - EXIT
-exec "$binary" "$@"
+run_slide "$@"

@@ -85,11 +85,24 @@ pub(super) fn diagrams(args: &[String]) -> Result<()> {
     if !skill.join("references").is_dir() {
         bail!("diagram-design 저장소 루트가 아닙니다: {}", src.display())
     }
-    let commit = std::process::Command::new("git")
-        .arg("-C")
-        .arg(&src)
-        .args(["rev-parse", "HEAD"])
-        .output()
+    let commit = meta_common::process::command("git")
+        .and_then(|mut git| {
+            git.arg("--no-pager")
+                .arg("--git-dir")
+                .arg(src.join(".git"))
+                .arg("--work-tree")
+                .arg(&src)
+                .args([
+                    "-c",
+                    "core.fsmonitor=false",
+                    "-c",
+                    "core.hooksPath=",
+                    "rev-parse",
+                    "--verify",
+                    "HEAD",
+                ])
+                .output()
+        })
         .ok()
         .filter(|o| o.status.success())
         .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_owned())

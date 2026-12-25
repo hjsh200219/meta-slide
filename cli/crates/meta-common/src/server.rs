@@ -141,10 +141,9 @@ pub fn tailscale_status() -> Value {
         PathBuf::from("/Applications/Tailscale.app/Contents/MacOS/Tailscale"),
         PathBuf::from(program_files).join("Tailscale/tailscale.exe"),
     ] {
-        if let Ok(bytes) = output(
-            Command::new(program).args(["status", "--json"]),
-            Duration::from_secs(10),
-        ) && let Ok(status) = serde_json::from_slice(&bytes)
+        if let Ok(mut cmd) = crate::process::command(program)
+            && let Ok(bytes) = output(cmd.args(["status", "--json"]), Duration::from_secs(10))
+            && let Ok(status) = serde_json::from_slice(&bytes)
         {
             return status;
         }
@@ -196,12 +195,17 @@ fn read_pid(pidfile: &Path) -> Option<u32> {
 }
 fn listeners(port: u16) -> Option<Vec<u32>> {
     #[cfg(windows)]
-    let bytes = output(Command::new("powershell.exe").args(["-NoProfile", "-Command", &format!("(Get-NetTCPConnection -State Listen -LocalPort {port} -ErrorAction SilentlyContinue).OwningProcess | Select-Object -Unique")]), Duration::from_secs(30)).ok()?;
+    let bytes = output(crate::process::command("powershell.exe").ok()?.args(["-NoProfile", "-Command", &format!("(Get-NetTCPConnection -State Listen -LocalPort {port} -ErrorAction SilentlyContinue).OwningProcess | Select-Object -Unique")]), Duration::from_secs(30)).ok()?;
     #[cfg(not(windows))]
     let bytes = {
         // lsof exits 1 when the port is free. Binding below remains the source of truth.
         output(
-            Command::new("lsof").args(["-nP", "-t", &format!("-iTCP:{port}"), "-sTCP:LISTEN"]),
+            crate::process::command("lsof").ok()?.args([
+                "-nP",
+                "-t",
+                &format!("-iTCP:{port}"),
+                "-sTCP:LISTEN",
+            ]),
             Duration::from_secs(30),
         )
         .ok()?
@@ -222,8 +226,11 @@ fn is_ours(pid: u32, markers: &[String]) -> bool {
     }
     #[cfg(not(windows))]
     {
+        let Ok(mut ps) = crate::process::command("ps") else {
+            return false;
+        };
         output(
-            Command::new("ps").args(["-p", &pid.to_string(), "-o", "command="]),
+            ps.args(["-p", &pid.to_string(), "-o", "command="]),
             Duration::from_secs(5),
         )
         .ok()
@@ -251,17 +258,15 @@ pub fn free_port(port: u16, pidfile: &Path, markers: &[String]) -> bool {
         return false;
     }
     #[cfg(not(windows))]
-    if Command::new("kill")
-        .args(["-TERM", &mine.to_string()])
-        .status()
+    if crate::process::command("kill")
+        .and_then(|mut cmd| cmd.args(["-TERM", &mine.to_string()]).status())
         .is_err()
     {
         return false;
     }
     #[cfg(windows)]
-    if Command::new("taskkill")
-        .args(["/PID", &mine.to_string(), "/F"])
-        .output()
+    if crate::process::command("taskkill")
+        .and_then(|mut cmd| cmd.args(["/PID", &mine.to_string(), "/F"]).output())
         .is_err()
     {
         return false;
@@ -280,14 +285,7 @@ pub fn pick_port(port: u16, pidfile: &Path, markers: &[String], tries: u16) -> O
         .find(|p| free_port(*p, pidfile, markers) && bindable(*p))
 }
 
-/// Decode once, retain the old discard-dot-segments behavior, and disallow Windows separators.
-pub fn path_parts(target: &str) -> Result<Vec<String>> {
-    let target = target.split(['?', '#']).next().unwrap_or("");
-    let target = if let Some((_, rest)) = target.split_once("://") {
-        rest.find('/').map(|i| &rest[i..]).unwrap_or("/")
-    } else {
-        target
-    };
+fn decode(target: &str) -> Result<String> {
     let mut bytes = Vec::with_capacity(target.len());
     let raw = target.as_bytes();
     let mut i = 0;
@@ -306,8 +304,38 @@ pub fn path_parts(target: &str) -> Result<Vec<String>> {
         bytes.push(raw[i]);
         i += 1;
     }
-    let decoded = String::from_utf8_lossy(&bytes);
-    if decoded.contains(['\\', '\0']) {
+    let decoded = String::from_utf8(bytes)?;
+    if decoded.chars().any(char::is_control) {
+        return Err(anyhow!("Invalid control character"));
+    }
+    Ok(decoded)
+}
+
+fn request_path(target: &str) -> Result<(&str, &str)> {
+    let (path, suffix) = target.split_at(target.find(['?', '#']).unwrap_or(target.len()));
+    decode(suffix)?;
+    let path = if let Some(rest) = path
+        .strip_prefix("http://")
+        .or_else(|| path.strip_prefix("https://"))
+    {
+        let (authority, path) = rest.split_at(rest.find('/').unwrap_or(rest.len()));
+        let host = decode(authority)?;
+        anyhow::ensure!(
+            !host.is_empty() && !host.contains(['/', '\\']),
+            "Invalid host"
+        );
+        if path.is_empty() { "/" } else { path }
+    } else {
+        path
+    };
+    Ok((path, suffix))
+}
+
+/// Decode once and retain the original discard-dot-segments behavior.
+pub fn path_parts(target: &str) -> Result<Vec<String>> {
+    let (path, _) = request_path(target)?;
+    let decoded = decode(path)?;
+    if !path.starts_with('/') || decoded.starts_with("//") || decoded.contains('\\') {
         return Err(anyhow!("Invalid local path"));
     }
     let parts: Vec<String> = decoded
@@ -319,6 +347,18 @@ pub fn path_parts(target: &str) -> Result<Vec<String>> {
         return Err(anyhow!("Invalid local path"));
     }
     Ok(parts)
+}
+
+fn encode_path(path: &str) -> String {
+    path.bytes()
+        .map(|b| {
+            if b.is_ascii_alphanumeric() || matches!(b, b'/' | b'_' | b'.' | b'-' | b'~') {
+                (b as char).to_string()
+            } else {
+                format!("%{b:02X}")
+            }
+        })
+        .collect()
 }
 
 #[derive(Debug)]
@@ -356,16 +396,22 @@ pub fn static_file(root: &Path, relative: &[String], target: &str) -> HttpRespon
         return HttpResponse::error(403, "Invalid local path");
     }
     if path.is_dir() {
-        let (url_path, suffix) = target
-            .find(['?', '#'])
-            .map(|i| target.split_at(i))
-            .unwrap_or((target, ""));
+        let Ok((url_path, suffix)) = request_path(target) else {
+            return HttpResponse::error(403, "Invalid local path");
+        };
+        let Ok(parts) = path_parts(target) else {
+            return HttpResponse::error(403, "Invalid local path");
+        };
         if !url_path.ends_with('/') {
+            let mut location = String::from("/");
+            for part in parts {
+                location.push_str(&encode_path(&part));
+                location.push('/');
+            }
+            location.push_str(suffix);
             let mut response = HttpResponse::bytes(Vec::new(), "text/html");
             response.status = 301;
-            response
-                .headers
-                .push(("Location".into(), format!("{url_path}/{suffix}")));
+            response.headers.push(("Location".into(), location));
             return response;
         }
         if path.join("index.html").is_file() {
@@ -434,17 +480,7 @@ fn directory_listing(path: &Path, url_path: &str) -> HttpResponse {
                 ""
             }
         );
-        let encoded: String = link
-            .as_bytes()
-            .iter()
-            .map(|b| {
-                if b.is_ascii_alphanumeric() || matches!(b, b'/' | b'_' | b'.' | b'-' | b'~') {
-                    (*b as char).to_string()
-                } else {
-                    format!("%{b:02X}")
-                }
-            })
-            .collect();
+        let encoded = encode_path(&link);
         lines.push(format!(
             "<li><a href=\"{encoded}\">{}</a></li>",
             escape(&display)
@@ -611,19 +647,17 @@ impl Config {
 }
 pub fn open_browser(url: &str) {
     #[cfg(target_os = "macos")]
-    let _ = Command::new("open")
-        .arg(url)
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .spawn();
+    let program = "/usr/bin/open";
     #[cfg(windows)]
-    let _ = Command::new("rundll32.exe")
-        .args(["url.dll,FileProtocolHandler", url])
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .spawn();
+    let program = "rundll32.exe";
     #[cfg(all(not(target_os = "macos"), not(windows)))]
-    let _ = Command::new("xdg-open")
+    let program = "xdg-open";
+    let Ok(mut cmd) = crate::process::command(program) else {
+        return;
+    };
+    #[cfg(windows)]
+    cmd.arg("url.dll,FileProtocolHandler");
+    let _ = cmd
         .arg(url)
         .stdout(Stdio::null())
         .stderr(Stdio::null())
@@ -855,6 +889,41 @@ mod tests {
             404
         );
         fs::remove_dir_all(dir).unwrap();
+    }
+    #[test]
+    fn redirect_uses_only_validated_local_segments() {
+        let dir = tempfile::tempdir().unwrap();
+        let relative = ["folder".to_owned()];
+        fs::create_dir(dir.path().join("folder")).unwrap();
+        for target in [
+            "//evil.example/folder",
+            "x://evil.example/folder",
+            "/\\evil.example/folder",
+            "/%2fevil.example/folder",
+            "/%5cevil.example/folder",
+            "/%09/evil.example",
+            "/%0d%0a/folder",
+            "\t//evil.example",
+            "http://a//evil.example",
+            "/folder?x=%0a",
+        ] {
+            assert!(path_parts(target).is_err(), "{target:?}");
+            let r = static_file(dir.path(), &relative, target);
+            assert_eq!(r.status, 403, "{target:?}");
+            assert!(r.headers.is_empty());
+        }
+        for target in [
+            "http://other.example/data/../한%20글?x=1",
+            "https://other.example/data/한%20글?x=1",
+            "/data/한%20글?x=1",
+        ] {
+            let r = static_file(dir.path(), &relative, target);
+            assert_eq!(r.status, 301);
+            assert_eq!(
+                r.headers,
+                [("Location".into(), "/data/%ED%95%9C%20%EA%B8%80/?x=1".into())]
+            );
+        }
     }
     #[test]
     fn directories_redirect_list_and_escape_names() {

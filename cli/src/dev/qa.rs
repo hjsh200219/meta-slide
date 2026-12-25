@@ -216,6 +216,68 @@ pub(super) fn thumbs(args: &[String]) -> Result<()> {
     }
     Ok(())
 }
+fn reject_link(path: &Path) -> Result<()> {
+    let meta = fs::symlink_metadata(path)?;
+    #[cfg(windows)]
+    let linked = {
+        use std::os::windows::fs::MetadataExt;
+        meta.file_attributes() & 0x400 != 0 // FILE_ATTRIBUTE_REPARSE_POINT
+    };
+    #[cfg(not(windows))]
+    let linked = meta.is_symlink();
+    anyhow::ensure!(
+        !linked,
+        "QA 폴더에 링크를 사용할 수 없습니다: {}",
+        path.display()
+    );
+    Ok(())
+}
+
+fn qa_root() -> Result<PathBuf> {
+    let configured = std::env::var_os("META_SLIDE_QA_DIR");
+    let mut builder = fs::DirBuilder::new();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::DirBuilderExt;
+        builder.mode(0o700);
+    }
+    if let Some(custom) = configured {
+        let root = crate::absolute(Path::new(&custom))?;
+        builder.recursive(true).create(&root)?;
+        reject_link(&root)?;
+        return Ok(root);
+    }
+    let mut root = meta_common::server::home()?;
+    anyhow::ensure!(root.is_absolute(), "홈 폴더의 절대 경로가 필요합니다");
+    fs::create_dir_all(&root)?;
+    for name in [".cache", "meta-slide", "qa"] {
+        root.push(name);
+        if let Err(e) = builder.create(&root)
+            && e.kind() != std::io::ErrorKind::AlreadyExists
+        {
+            return Err(e.into());
+        }
+        reject_link(&root)?;
+        anyhow::ensure!(root.is_dir(), "QA 폴더가 아닙니다: {}", root.display());
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(&root, fs::Permissions::from_mode(0o700))?;
+    }
+    Ok(root)
+}
+
+fn check_existing_tree(path: &Path) -> Result<()> {
+    reject_link(path)?;
+    if path.is_dir() {
+        for entry in fs::read_dir(path)? {
+            check_existing_tree(&entry?.path())?;
+        }
+    }
+    Ok(())
+}
+
 fn qa_row(slug: &str, root: &Path) -> Result<Value> {
     let dest = root.join(slug);
     let args = vec![
@@ -284,9 +346,17 @@ pub(super) fn templates(args: &[String]) -> Result<()> {
     } else {
         only.into_iter().map(str::to_owned).collect()
     };
-    let root = std::env::var_os("META_SLIDE_QA_DIR")
-        .map(PathBuf::from)
-        .unwrap_or(std::env::temp_dir().join("meta-slide-qa"));
+    let root = qa_root()?;
+    for slug in &slugs {
+        anyhow::ensure!(
+            Path::new(slug).file_name() == Some(slug.as_ref()),
+            "잘못된 템플릿 이름"
+        );
+        let dest = root.join(slug);
+        if dest.try_exists()? || dest.is_symlink() {
+            check_existing_tree(&dest)?;
+        }
+    }
     let out = crate::data().join("qa_templates.json");
     let mut res = if out.exists() {
         read_json(&out)?

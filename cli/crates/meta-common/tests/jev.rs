@@ -9,7 +9,10 @@ fn file_backend_roundtrip() {
     let location = store
         .save_secret("typesafe-jev", "JEV_API_KEY", value)
         .unwrap();
-    assert!(location.ends_with("typesafe-jev/key"));
+    assert_eq!(
+        std::path::Path::new(&location),
+        dir.path().join("typesafe-jev").join("key")
+    );
     store
         .save_secret("fish-audio", "FISH_AUDIO_API_KEY", "synthetic-fish-value")
         .unwrap();

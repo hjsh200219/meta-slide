@@ -50,7 +50,7 @@ Windows에서도 Git Bash에서 같은 명령을 사용한다. 첫 실행은 버
 
 ### Jev 키 — `"$S" setup`(`/meta-slide:setup`)
 
-- `pick`·`outline --jev` 는 Jev API 키가 있어야 한다. 키를 읽는 순서: 환경변수 `JEV_API_KEY` → `"$S" setup` 가 저장한 곳(macOS 키체인 서비스 `typesafe-jev` · Windows 자격 증명 관리자 `typesafe-jev/JEV_API_KEY` · 그 밖 `~/.config/typesafe-jev/key` 0600, Windows 에서 자격 증명 관리자를 못 쓰면 `%APPDATA%\typesafe-jev\key`) → `~/workspace/.env`. meta-motion 과 같은 저장소라 한 번 저장하면 둘 다 된다.
+- `pick`·`outline --jev` 는 Jev API 키가 있어야 한다. 키를 읽는 순서: 환경변수 `JEV_API_KEY` → `"$S" setup` 가 저장한 곳(macOS 키체인 서비스 `typesafe-jev` · Windows 자격 증명 관리자 `typesafe-jev/JEV_API_KEY` · 그 밖 `~/.config/typesafe-jev/key` 0600, Windows 에서 자격 증명 관리자를 못 쓰면 `%APPDATA%\typesafe-jev\key`) → 설치 폴더의 `skills/.env` → `~/workspace/.env`. 명령을 실행한 폴더에서는 키를 찾지 않는다. meta-motion 과 같은 저장소라 한 번 저장하면 둘 다 된다.
 - 키가 없다는 오류(`JEV_API_KEY 없음`)가 나면 `/meta-slide:setup` 을 안내하거나 실행한다. **키를 채팅으로 받지 않는다** — `"$S" setup` 가 터미널이면 화면에 안 찍히는 입력, 아니면 OS 입력 창으로 받고, Jev 에 작은 질문 1번으로 확인한 뒤에만 저장한다. SSH 로 붙어 있으면 입력 창이 원격 화면에 떠서 못 보므로 사용자가 SSH 터미널에서 `"$S" setup` 를 직접 실행한다.
 - 키 없이도 `--no-jev`(기본 템플릿·색·서체)로 덱을 만들 수 있다.
 

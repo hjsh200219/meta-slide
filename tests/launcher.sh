@@ -30,6 +30,7 @@ cat > tools/curl <<'CURL'
 #!/bin/bash
 set -eu
 echo "curl $*" >>"$LOG"
+[[ "$1" == -q && "$PWD" -ef "$SITE/../plugin dir" ]] || exit 92
 [[ "$*" == *"--proto =https"* && "$*" == *"--proto-redir =https"* ]] || exit 90
 args=()
 for arg in "$@"; do
@@ -75,7 +76,13 @@ run_launcher(){
     if [[ "$rc" != "$1" ]]; then cat err >&2; echo "기대 $1 실제 $rc" >&2; exit 1; fi
     if [[ "$rc" == 1 ]]; then [[ ! -s out ]]; else [[ $(cat out) == OK ]]; fi
 }
-run_launcher 0
+cat > curl <<'FAKE'
+#!/bin/bash
+echo 'caller curl' >> "$LOG"
+exit 99
+FAKE
+chmod +x curl
+PATH=".:$PWD::$PATH" run_launcher 0
 [[ $(wc -l <log) -eq 2 && $(grep -c 'v9.8.7' log) == 2 ]]
 STATUS=7 OFFLINE=1 run_launcher 7
 [[ $(wc -l <log) -eq 2 ]]

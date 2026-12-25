@@ -23,16 +23,14 @@ fn data() -> PathBuf {
 #[cfg(not(test))]
 fn data() -> PathBuf {
     // Cached binaries and locally built binaries share the plugin's on-disk assets.
-    env::var_os("META_SLIDE_ROOT")
-        .map(PathBuf::from)
-        .or_else(|| {
+    meta_common::process::plugin_root("META_SLIDE_ROOT")
+        .unwrap_or_else(|| {
             env::current_exe()
-                .ok()?
-                .ancestors()
-                .find(|p| p.join(".claude-plugin/plugin.json").is_file())
-                .map(Path::to_owned)
+                .expect("실행 파일 위치")
+                .parent()
+                .unwrap()
+                .to_owned()
         })
-        .unwrap_or_else(|| env::current_dir().unwrap_or_default())
         .join("skills/meta-slide/data")
 }
 fn read(path: &Path) -> Result<String> {

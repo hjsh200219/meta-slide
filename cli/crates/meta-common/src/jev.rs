@@ -17,9 +17,9 @@ pub const KEY_ACCOUNT: &str = "JEV_API_KEY";
 pub const USER_AGENT: &str = "jev-client/1.0 (+https://typesafe.ai)";
 
 pub fn home() -> PathBuf {
-    std::env::var_os(if cfg!(windows) { "USERPROFILE" } else { "HOME" })
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from("."))
+    std::env::home_dir()
+        .filter(|p| p.is_absolute())
+        .unwrap_or_default()
 }
 
 /// Configuration belongs to the caller so tests never need the user's keychain.
@@ -31,31 +31,19 @@ pub struct Store {
 }
 impl Default for Store {
     fn default() -> Self {
-        let root = std::env::var_os("META_PLUGIN_ROOT")
-            .map(PathBuf::from)
-            .or_else(|| {
-                std::env::current_exe().ok().and_then(|p| {
-                    p.ancestors()
-                        .find(|p| p.join(".claude-plugin/plugin.json").is_file())
-                        .map(Path::to_path_buf)
-                })
-            })
-            .or_else(|| {
-                std::env::current_dir().ok().and_then(|p| {
-                    p.ancestors()
-                        .find(|p| p.join(".claude-plugin/plugin.json").is_file())
-                        .map(Path::to_path_buf)
-                })
-            });
+        let root = crate::process::plugin_root("META_PLUGIN_ROOT");
         let mut env_files = Vec::new();
         if let Some(root) = root {
             env_files.push(root.join("skills/.env"));
         }
-        env_files.push(home().join("workspace/.env"));
+        if home().is_absolute() {
+            env_files.push(home().join("workspace/.env"));
+        }
         Self {
             key_dir: if cfg!(windows) {
                 std::env::var_os("APPDATA")
                     .map(PathBuf::from)
+                    .filter(|p| p.is_absolute())
                     .unwrap_or_else(|| home().join(".config"))
             } else {
                 home().join(".config")
@@ -76,13 +64,17 @@ impl Store {
     fn mac(&self) -> bool {
         self.system && cfg!(target_os = "macos") && Path::new("/usr/bin/security").exists()
     }
-    fn file(&self, service: &str) -> PathBuf {
-        self.key_dir.join(service).join("key")
+    fn file(&self, service: &str) -> Result<PathBuf> {
+        anyhow::ensure!(
+            self.key_dir.is_absolute(),
+            "키를 저장할 홈 폴더를 찾지 못했습니다"
+        );
+        Ok(self.key_dir.join(service).join("key"))
     }
     pub fn stored_secret(&self, service: &str, account: &str) -> Result<(Option<String>, String)> {
         if self.mac()
             && let Ok(out) = command_timeout(
-                Command::new("/usr/bin/security").args([
+                crate::process::command("/usr/bin/security")?.args([
                     "find-generic-password",
                     "-s",
                     service,
@@ -107,7 +99,7 @@ impl Store {
                 format!("Windows 자격 증명 관리자 {service}/{account}"),
             ));
         }
-        let file = self.file(service);
+        let file = self.file(service)?;
         if file.exists() {
             let value = fs::read_to_string(&file)?.trim().to_owned();
             if !value.is_empty() {
@@ -126,7 +118,7 @@ impl Store {
                 quote(&value)
             );
             if command_timeout(
-                Command::new("/usr/bin/security").arg("-i"),
+                crate::process::command("/usr/bin/security")?.arg("-i"),
                 Some(line.as_bytes()),
                 Duration::from_secs(30),
             )
@@ -139,7 +131,7 @@ impl Store {
         if self.system && win_write(&format!("{service}/{account}"), account, &value) {
             return Ok(format!("Windows 자격 증명 관리자 {service}/{account}"));
         }
-        let file = self.file(service);
+        let file = self.file(service)?;
         fs::create_dir_all(file.parent().unwrap())?;
         let mut options = fs::OpenOptions::new();
         options.write(true).create(true).truncate(true);
@@ -161,7 +153,7 @@ impl Store {
         let mut gone = vec![];
         if self.mac()
             && command_timeout(
-                Command::new("/usr/bin/security").args([
+                crate::process::command("/usr/bin/security")?.args([
                     "delete-generic-password",
                     "-s",
                     service,
@@ -178,7 +170,7 @@ impl Store {
         if self.system && win_delete(&format!("{service}/{account}")) {
             gone.push(format!("Windows 자격 증명 관리자 {service}/{account}"));
         }
-        let file = self.file(service);
+        let file = self.file(service)?;
         if file.exists() {
             fs::remove_file(&file)?;
             gone.push(file.display().to_string());
@@ -321,8 +313,7 @@ pub struct Answer {
     pub usage: Value,
 }
 pub fn ask(state: &Value, questions: &Value, timeout_s: u64) -> Result<Value> {
-    let plugin = std::env::var_os("META_PLUGIN_ROOT")
-        .map(PathBuf::from)
+    let plugin = crate::process::plugin_root("META_PLUGIN_ROOT")
         .and_then(|root| fs::read(root.join(".claude-plugin/plugin.json")).ok())
         .and_then(|bytes| serde_json::from_slice::<Value>(&bytes).ok())
         .and_then(|value| value["name"].as_str().map(str::to_owned));

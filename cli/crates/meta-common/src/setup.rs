@@ -2,7 +2,7 @@
 use crate::jev::{self, Store};
 use anyhow::{Result, bail};
 use serde_json::json;
-use std::{io::IsTerminal, process::Command, time::Duration};
+use std::{io::IsTerminal, time::Duration};
 
 struct Key {
     name: &'static str,
@@ -61,7 +61,7 @@ fn ask_value(label: &str, optional: bool, plugin: &str) -> Result<String> {
             "display dialog \"{msg}를 넣어 주세요. 이 PC 에만 저장됩니다.\" default answer \"\" with hidden answer with title \"meta-slide · meta-motion\" buttons {{\"취소\", \"확인\"}} default button \"확인\" cancel button \"취소\"\ntext returned of result"
         );
         jev::command_timeout(
-            Command::new("osascript").args(["-e", &script]),
+            crate::process::command("/usr/bin/osascript")?.args(["-e", &script]),
             None,
             Duration::from_secs(600),
         )?
@@ -70,7 +70,7 @@ fn ask_value(label: &str, optional: bool, plugin: &str) -> Result<String> {
             "[Console]::OutputEncoding=[Text.Encoding]::UTF8;$c=Get-Credential -UserName 'API_KEY' -Message '{msg}';if(-not $c){{exit 1}};[Console]::Out.Write($c.GetNetworkCredential().Password)"
         );
         jev::command_timeout(
-            Command::new("powershell.exe").args(["-NoProfile", "-Command", &script]),
+            crate::process::command("powershell.exe")?.args(["-NoProfile", "-Command", &script]),
             None,
             Duration::from_secs(600),
         )?
