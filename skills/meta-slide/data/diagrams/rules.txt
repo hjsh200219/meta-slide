@@ -1,0 +1,9 @@
+[장표 규약 — 원본 문서·예시보다 우선]
+- 그릇: <div class="ms-ig" data-ms-diagram="<계열>"> 안에 인라인 <svg>. viewBox 를 그릇 크기(px)와 같게(예 0 0 1680 620) 해서 SVG 숫자 = 화면 px 로 그린다.
+- 글자: 모든 정보성 글자 20px 이상, 주 라벨 28~32px, 수치 강조는 더 크게. 넘치면 글자를 줄이지 말고 항목을 줄이거나 장을 나눈다.
+- 서체: <text> 에 font-family 를 쓰지 않는다(덱 서체를 물려받는다). 원본 예시의 'Geist'·'Instrument Serif'·Mono 대문자 꼬리표는 옮기지 않는다.
+- 색: 글자·선·면은 currentColor(장 글자색 — 밝은·어두운 덱 모두 맞는다), 강조는 var(--ms-ig-1)(덱 주색) 한두 곳만. 흐린 면은 fill-opacity·stroke-opacity 로. hex 색을 쓰지 않는다(--ms-ig-2.. 는 덱마다 있거나 글자색과 같다).
+- 강조색 면 위 글자: 면의 fill-opacity 가 덱의 --ms-ig-on-from(meta-slide.css·meta-slide.json ig_on) 이상이면 fill="var(--ms-ig-on)", 미만이면 currentColor. 반투명 면은 바탕과 섞인 색으로 계산한 값이라 히트맵처럼 농도가 바뀌는 칸도 이 기준으로 칸마다 고른다(밝은 덱 파란 면 위 검은 글자·어두운 덱 주황 반투명 칸 위 검은 글자가 둘 다 묻혔다).
+- 한글 두 줄은 의미 단위에서 <tspan x=".." dy="1.2em"> 로 직접 끊는다. <title>·<desc> 는 넣어도 된다(검사에서 뺀다).
+- 수치 도식(폭포·기울기·트리맵)은 원본 문서의 data-* 선언 규칙을 지킨다 — shots 가 verify/ 스크립트로 합계·척도·면적을 대조한다.
+- 원본 예시(examples/)는 영문·hex 색 참고용이다. 붙여 넣지 말고 배치 문법만 따라 새로 그린다.

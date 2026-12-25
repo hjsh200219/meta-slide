@@ -1,0 +1,63 @@
+name: Test
+on:
+  pull_request:
+  push:
+    branches: [main, rust-port]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            target: aarch64-apple-darwin
+            min_macos: '11.0'
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+            min_macos: '10.15'
+          - os: windows-2022
+            target: x86_64-pc-windows-msvc
+          - os: ubuntu-22.04
+            target: x86_64-unknown-linux-gnu
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Set minimum macOS version
+        if: runner.os == 'macOS'
+        run: echo 'MACOSX_DEPLOYMENT_TARGET=${{ matrix.min_macos }}' >> "$GITHUB_ENV"
+      - name: Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component rustfmt,clippy --target ${{ matrix.target }}
+          rustup default stable
+      - name: Check
+        working-directory: cli
+        run: |
+          cargo fmt --all --check
+          cargo test --locked --workspace --target ${{ matrix.target }}
+          cargo clippy --locked --workspace --all-targets --target ${{ matrix.target }} -- -D warnings
+      - name: Test with an external Cargo target directory
+        if: runner.os == 'Linux'
+        working-directory: cli
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/meta-slide-target
+        run: cargo test --locked --workspace
+      - name: Launcher
+        if: runner.os == 'Linux'
+        run: bash tests/launcher.sh
+      - name: Build
+        working-directory: cli
+        run: cargo build --locked --release -p meta-slide --target ${{ matrix.target }}
+      - name: Check executable dependencies and deployment target
+        run: |
+          binary="cli/target/${{ matrix.target }}/release/meta-slide"
+          if [[ "${{ runner.os }}" == Windows ]]; then binary="$binary.exe"; fi
+          bash tests/check-platform.sh "${{ matrix.target }}" "$binary"
+      - name: Run templates, new, setup --check, shots and Windows Git Bash launcher
+        run: bash tests/smoke.sh "${{ matrix.target }}"

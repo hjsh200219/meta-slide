@@ -4,3 +4,5 @@ graphify-out/
 .omc/
 .DS_Store
 _workspace/
+
+/cli/target/

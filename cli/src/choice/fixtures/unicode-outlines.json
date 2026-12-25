@@ -1,0 +1,451 @@
+[
+  {
+    "text": "## 가나다 {한글_123}\n",
+    "meta": {},
+    "sections": [],
+    "slides": [
+      {
+        "n": 1,
+        "section": null,
+        "headline": "가나다",
+        "tag": "한글_123",
+        "body": [],
+        "notes": []
+      }
+    ],
+    "issues": [
+      {
+        "level": "warn",
+        "code": "no-title",
+        "msg": "머리말에 title 이 없습니다 — 표지 제목",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "no-intent",
+        "msg": "프리젠터 의도(presenter/intent)가 없습니다 — 「이 문서의 핵심이 무엇인가?」를 먼저 적는다(p75)",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "sentence-headline",
+        "msg": "헤드라인이 서술형(~다·~요)으로 끝납니다 — 명사형으로 끝낸다: ~개·~몰림·~필요·~감소(2026-12-08 사용자 지시)",
+        "slide": 1
+      },
+      {
+        "level": "warn",
+        "code": "no-summary",
+        "msg": "끝에 요약 장이 없습니다 — 마지막으로 요약하라(p82). ## 헤드라인 {summary}",
+        "slide": 1
+      }
+    ]
+  },
+  {
+    "text": "## 결합 {á}\n",
+    "meta": {},
+    "sections": [],
+    "slides": [
+      {
+        "n": 1,
+        "section": null,
+        "headline": "결합 {á}",
+        "tag": null,
+        "body": [],
+        "notes": []
+      }
+    ],
+    "issues": [
+      {
+        "level": "warn",
+        "code": "no-title",
+        "msg": "머리말에 title 이 없습니다 — 표지 제목",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "no-intent",
+        "msg": "프리젠터 의도(presenter/intent)가 없습니다 — 「이 문서의 핵심이 무엇인가?」를 먼저 적는다(p75)",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "no-summary",
+        "msg": "끝에 요약 장이 없습니다 — 마지막으로 요약하라(p82). ## 헤드라인 {summary}",
+        "slide": 1
+      }
+    ]
+  },
+  {
+    "text": "## 위첨자 {a²}\n",
+    "meta": {},
+    "sections": [],
+    "slides": [
+      {
+        "n": 1,
+        "section": null,
+        "headline": "위첨자",
+        "tag": "a²",
+        "body": [],
+        "notes": []
+      }
+    ],
+    "issues": [
+      {
+        "level": "warn",
+        "code": "no-title",
+        "msg": "머리말에 title 이 없습니다 — 표지 제목",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "no-intent",
+        "msg": "프리젠터 의도(presenter/intent)가 없습니다 — 「이 문서의 핵심이 무엇인가?」를 먼저 적는다(p75)",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "no-summary",
+        "msg": "끝에 요약 장이 없습니다 — 마지막으로 요약하라(p82). ## 헤드라인 {summary}",
+        "slide": 1
+      }
+    ]
+  },
+  {
+    "text": "## join {a‌}\n",
+    "meta": {},
+    "sections": [],
+    "slides": [
+      {
+        "n": 1,
+        "section": null,
+        "headline": "join {a‌}",
+        "tag": null,
+        "body": [],
+        "notes": []
+      }
+    ],
+    "issues": [
+      {
+        "level": "warn",
+        "code": "no-title",
+        "msg": "머리말에 title 이 없습니다 — 표지 제목",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "no-intent",
+        "msg": "프리젠터 의도(presenter/intent)가 없습니다 — 「이 문서의 핵심이 무엇인가?」를 먼저 적는다(p75)",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "no-summary",
+        "msg": "끝에 요약 장이 없습니다 — 마지막으로 요약하라(p82). ## 헤드라인 {summary}",
+        "slide": 1
+      }
+    ]
+  },
+  {
+    "text": "\u001c---\ntitle: t\u001f\n---\n## 1 {points}\u001f\n-\u001fa\n",
+    "meta": {
+      "title": "t"
+    },
+    "sections": [],
+    "slides": [
+      {
+        "n": 1,
+        "section": null,
+        "headline": "1",
+        "tag": "points",
+        "body": [
+          "-\u001fa"
+        ],
+        "notes": []
+      }
+    ],
+    "issues": [
+      {
+        "level": "warn",
+        "code": "no-intent",
+        "msg": "프리젠터 의도(presenter/intent)가 없습니다 — 「이 문서의 핵심이 무엇인가?」를 먼저 적는다(p75)",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "no-summary",
+        "msg": "끝에 요약 장이 없습니다 — 마지막으로 요약하라(p82). ## 헤드라인 {summary}",
+        "slide": 1
+      }
+    ]
+  },
+  {
+    "text": "## 첫 장\u000b## 둘째 장\f## 셋째 장\u001c## 넷째 장\u001d## 다섯째 장\u001e## 여섯째 장## 일곱째 장 ## 여덟째 장 ## 아홉째 장\n",
+    "meta": {},
+    "sections": [],
+    "slides": [
+      {
+        "n": 1,
+        "section": null,
+        "headline": "첫 장",
+        "tag": null,
+        "body": [],
+        "notes": []
+      },
+      {
+        "n": 2,
+        "section": null,
+        "headline": "둘째 장",
+        "tag": null,
+        "body": [],
+        "notes": []
+      },
+      {
+        "n": 3,
+        "section": null,
+        "headline": "셋째 장",
+        "tag": null,
+        "body": [],
+        "notes": []
+      },
+      {
+        "n": 4,
+        "section": null,
+        "headline": "넷째 장",
+        "tag": null,
+        "body": [],
+        "notes": []
+      },
+      {
+        "n": 5,
+        "section": null,
+        "headline": "다섯째 장",
+        "tag": null,
+        "body": [],
+        "notes": []
+      },
+      {
+        "n": 6,
+        "section": null,
+        "headline": "여섯째 장",
+        "tag": null,
+        "body": [],
+        "notes": []
+      },
+      {
+        "n": 7,
+        "section": null,
+        "headline": "일곱째 장",
+        "tag": null,
+        "body": [],
+        "notes": []
+      },
+      {
+        "n": 8,
+        "section": null,
+        "headline": "여덟째 장",
+        "tag": null,
+        "body": [],
+        "notes": []
+      },
+      {
+        "n": 9,
+        "section": null,
+        "headline": "아홉째 장",
+        "tag": null,
+        "body": [],
+        "notes": []
+      }
+    ],
+    "issues": [
+      {
+        "level": "warn",
+        "code": "no-title",
+        "msg": "머리말에 title 이 없습니다 — 표지 제목",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "no-intent",
+        "msg": "프리젠터 의도(presenter/intent)가 없습니다 — 「이 문서의 핵심이 무엇인가?」를 먼저 적는다(p75)",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "no-dividers",
+        "msg": "9장인데 간지(# 장 제목)가 0개 — 흐름을 크게 나누고 간지로 표시한다(p76)",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "no-summary",
+        "msg": "끝에 요약 장이 없습니다 — 마지막으로 요약하라(p82). ## 헤드라인 {summary}",
+        "slide": 9
+      }
+    ]
+  },
+  {
+    "text": "## 첫 장\r\n## 둘째 장\r## 셋째 장\n",
+    "meta": {},
+    "sections": [],
+    "slides": [
+      {
+        "n": 1,
+        "section": null,
+        "headline": "첫 장",
+        "tag": null,
+        "body": [],
+        "notes": []
+      },
+      {
+        "n": 2,
+        "section": null,
+        "headline": "둘째 장",
+        "tag": null,
+        "body": [],
+        "notes": []
+      },
+      {
+        "n": 3,
+        "section": null,
+        "headline": "셋째 장",
+        "tag": null,
+        "body": [],
+        "notes": []
+      }
+    ],
+    "issues": [
+      {
+        "level": "warn",
+        "code": "no-title",
+        "msg": "머리말에 title 이 없습니다 — 표지 제목",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "no-intent",
+        "msg": "프리젠터 의도(presenter/intent)가 없습니다 — 「이 문서의 핵심이 무엇인가?」를 먼저 적는다(p75)",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "no-summary",
+        "msg": "끝에 요약 장이 없습니다 — 마지막으로 요약하라(p82). ## 헤드라인 {summary}",
+        "slide": 3
+      }
+    ]
+  },
+  {
+    "text": "## 한글 가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가\n",
+    "meta": {},
+    "sections": [],
+    "slides": [
+      {
+        "n": 1,
+        "section": null,
+        "headline": "한글 가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가가",
+        "tag": null,
+        "body": [],
+        "notes": []
+      }
+    ],
+    "issues": [
+      {
+        "level": "warn",
+        "code": "no-title",
+        "msg": "머리말에 title 이 없습니다 — 표지 제목",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "no-intent",
+        "msg": "프리젠터 의도(presenter/intent)가 없습니다 — 「이 문서의 핵심이 무엇인가?」를 먼저 적는다(p75)",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "long-headline",
+        "msg": "헤드라인 44자(기준 42자) — 두 줄을 넘기면 핵심 줄만 크게, 세 줄이면 점층(p190~191)",
+        "slide": 1
+      },
+      {
+        "level": "warn",
+        "code": "no-summary",
+        "msg": "끝에 요약 장이 없습니다 — 마지막으로 요약하라(p82). ## 헤드라인 {summary}",
+        "slide": 1
+      }
+    ]
+  },
+  {
+    "text": "## 바다\n## 캐나다\n## 판다\n## 아이다\n## 줄었다!\n",
+    "meta": {},
+    "sections": [],
+    "slides": [
+      {
+        "n": 1,
+        "section": null,
+        "headline": "바다",
+        "tag": null,
+        "body": [],
+        "notes": []
+      },
+      {
+        "n": 2,
+        "section": null,
+        "headline": "캐나다",
+        "tag": null,
+        "body": [],
+        "notes": []
+      },
+      {
+        "n": 3,
+        "section": null,
+        "headline": "판다",
+        "tag": null,
+        "body": [],
+        "notes": []
+      },
+      {
+        "n": 4,
+        "section": null,
+        "headline": "아이다",
+        "tag": null,
+        "body": [],
+        "notes": []
+      },
+      {
+        "n": 5,
+        "section": null,
+        "headline": "줄었다!",
+        "tag": null,
+        "body": [],
+        "notes": []
+      }
+    ],
+    "issues": [
+      {
+        "level": "warn",
+        "code": "no-title",
+        "msg": "머리말에 title 이 없습니다 — 표지 제목",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "no-intent",
+        "msg": "프리젠터 의도(presenter/intent)가 없습니다 — 「이 문서의 핵심이 무엇인가?」를 먼저 적는다(p75)",
+        "slide": null
+      },
+      {
+        "level": "warn",
+        "code": "sentence-headline",
+        "msg": "헤드라인이 서술형(~다·~요)으로 끝납니다 — 명사형으로 끝낸다: ~개·~몰림·~필요·~감소(2026-12-08 사용자 지시)",
+        "slide": 5
+      },
+      {
+        "level": "warn",
+        "code": "no-summary",
+        "msg": "끝에 요약 장이 없습니다 — 마지막으로 요약하라(p82). ## 헤드라인 {summary}",
+        "slide": 5
+      }
+    ]
+  }
+]

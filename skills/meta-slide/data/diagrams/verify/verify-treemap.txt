@@ -1,0 +1,33 @@
+Verify the two invariants a treemap can silently break.
+
+A treemap's whole claim is that **area is the encoding**. Both ways of breaking
+that claim render perfectly - nothing errors, nothing disappears, and neither
+`lint-skin.py` (colors, fonts, a11y) nor `verify-geometry.py` (label masks vs
+later-painted nodes) reads a cell against the number printed inside it.
+
+1. AREA FIDELITY - a cell's share of the drawn area must match the share its
+   own label claims. This is checked as **relative** error, not percentage
+   points: a 0.13pp slip is noise on a 59% cell and a quarter of a 0.5% cell,
+   so an absolute threshold passes exactly the cell most likely to be wrong.
+   The failure is real - the smallest cell absorbs the whole 4px-grid residue,
+   because 4px is a third of a sliver and a rounding error on a giant.
+
+2. LABEL AND MARKER FIT - a label or information marker must stay inside the
+   cell it names. Cells have no clip path, so overflow bleeds into a neighbour
+   or off the viewBox and reads as belonging to the wrong thing. A cell too
+   small for its annotation is not a nudge-the-coordinates problem: drop the
+   annotation (the cell keeps its honest area) or merge the tail into a named
+   "Other".
+
+Text extent is estimated from font metrics rather than measured in a browser,
+deliberately: every other gate here is pure Python and runs in CI with no
+browser. The Latin advances below are calibrated against Chromium renderings of
+the shipped Geist / Geist Mono faces and rounded UP. Unicode wide/full-width
+characters use a conservative 1em advance, so both estimates report overflow
+slightly before real overflow, never after.
+
+Usage:
+    meta-slide dev verify-treemap --all
+    meta-slide dev verify-treemap skills/diagram-design/assets/example-treemap.html
+
+Exit: 0 clean, 1 findings, 2 usage.

@@ -1,0 +1,40 @@
+[package]
+name = "meta-slide"
+version = "0.6.0"
+edition = "2024"
+publish = false
+
+[workspace]
+members = ["crates/meta-common"]
+default-members = [".", "crates/meta-common"]
+resolver = "3"
+
+[dependencies]
+meta-common = { path = "crates/meta-common" }
+anyhow = "1"
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+serde = "1"
+regex = "1"
+fancy-regex = "0.16"
+indexmap = "2"
+sha2 = "0.10"
+sha1 = "0.10"
+chrono = "0.4"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg"] }
+base64 = "0.22"
+tempfile = "3"
+tungstenite = { version = "0.28", default-features = false, features = ["handshake"] }
+url = "2"
+csv = "1"
+num-bigint = "0.4"
+num-rational = "0.4"
+num-traits = "0.2"
+html-escape = "0.2"
+unicode-general-category = "1"
+unicode-width = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

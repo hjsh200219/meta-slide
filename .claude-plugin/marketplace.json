@@ -6,6 +6,7 @@
     {
       "name": "meta-slide",
       "source": "./",
+      "version": "0.6.0",
       "description": "원칙 점검 + Jev 가 템플릿·인포그래픽·색·서체를 고르는 슬라이드 제작"
     }
   ]

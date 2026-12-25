@@ -1,7 +1,7 @@
 ---
 description: Jev(TypeSafe) API 키를 이 PC 에 저장한다(macOS 키체인 · Windows 자격 증명 관리자 · 그 밖 0600 파일) — meta-motion 과 같은 저장소라 한 번이면 둘 다 된다. 키는 채팅으로 받지 않는다
 argument-hint: "[--check|--force|--forget]"
-allowed-tools: Bash(python3:*), Bash(python:*)
+allowed-tools: Bash("${CLAUDE_PLUGIN_ROOT}/bin/meta-slide" setup:*)
 ---
 
 # meta-slide 키 등록
@@ -11,7 +11,7 @@ allowed-tools: Bash(python3:*), Bash(python:*)
 사전 점검 없이 아래 명령 하나를 바로 실행한다(인자를 받았으면 그대로 붙인다). Bash `timeout` 은 **600000** — 사람이 입력하는 동안 끊기지 않게.
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/skills/meta-slide/setup.py" $ARGUMENTS || python "${CLAUDE_PLUGIN_ROOT}/skills/meta-slide/setup.py" $ARGUMENTS
+"${CLAUDE_PLUGIN_ROOT}/bin/meta-slide" setup $ARGUMENTS
 ```
 
 실행 직전에 한 줄만 말한다:

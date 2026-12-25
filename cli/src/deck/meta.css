@@ -1,0 +1,11 @@
+/* meta-slide — 한글 서체·줄바꿈·자간 (principles.md: 자간·굴림/바탕 금지·단어 중간 줄바꿈 금지) */
+:root { --ms-title: '%(title)s'; --ms-body: '%(body)s'; %(igvars)s }
+.ms-ig { box-sizing: border-box; }
+/* deck-stage 는 :host 에 시스템 서체를 걸어 장들이 body 서체를 못 물려받는다 — 바깥에서 덮는다 */
+deck-stage { font-family: %(deck)s; }
+.ms-ig[data-ms-diagram] svg { font-family: %(deck)s; }  /* 직접 그린 도식 — 템플릿이 body 에 서체를 안 두면 SVG 글자가 Times(한글 대체 서체)로 그려진다 */
+body, body * { word-break: keep-all; overflow-wrap: break-word; line-break: strict; }
+.ms-ig foreignObject * { word-break: keep-all !important; }  /* AntV 가 글 칸에 break-all 을 박아 단어 중간에서 끊는다 */
+button, input, select, textarea { font-family: inherit; }  /* 양식 요소는 서체를 물려받지 않는다(브라우저 기본 서체 → 한글이 시스템 서체로) */
+th { text-align: center !important; }  /* 표 머리칸(열 제목)은 가운데 — 2026-12-08 사용자 지시. 템플릿의 클래스 선택자(.tb th 등)보다 이기도록 !important */
+body *:not(code):not(pre):not(kbd):not(samp) { letter-spacing: -0.05em !important; }  /* 자간 95%% — 2026-12-08 사용자 지시(모든 덱 기본값). 템플릿 클래스·SVG 글자 모두 */

@@ -1,0 +1,43 @@
+Verify the invariants a waterfall chart can silently break.
+
+A waterfall's whole claim is that **the running total is conserved**: a start
+total, a sequence of signed bridges, and an end total that reconciles. Every
+way of breaking that claim renders perfectly — nothing errors, nothing
+disappears, and neither `lint-skin.py` (colors, fonts, a11y) nor
+`verify-geometry.py` (label masks vs later-painted nodes) reads a bar against
+the arithmetic it participates in.
+
+Each bar declares its role and value (`data-role`, `data-value`, `data-name`)
+and each connector declares the running total it transports (`data-carry`).
+The checker recomputes the walk from the declarations and holds the drawing to
+it:
+
+1. CONSERVATION — start + every signed delta must equal each subtotal and the
+   end total, exactly. Declared values are data, so there is no tolerance.
+2. SHARED SCALE AND BRIDGE GEOMETRY — the scale is fitted from the start
+   anchor (baseline at its bottom, px-per-unit from its height over its
+   value). Every total and subtotal must anchor at that baseline, and every
+   bridge must span exactly the running totals before and after it, within
+   GEOMETRY_TOLERANCE for integer-pixel rounding. Data coordinates round to
+   the nearest pixel; they never snap to the 4px layout grid.
+3. CARRIES — each gap between adjacent bars must be crossed by exactly one
+   horizontal connector drawn at the running total it declares, spanning the
+   full gap. A missing carry breaks the walk; a carry at the wrong level
+   reconnects it to a different total.
+4. PRINTED VALUES — every bar prints its declared value, and a delta prints
+   it with an explicit sign. Geometry the reader cannot check against a
+   number is taken on trust.
+5. SIGN TREATMENT — increases share one fill and decreases another, and the
+   two differ, so direction survives greyscale and colour-vision deficiency.
+   At most one bar may take the accent focal treatment, which replaces its
+   sign fill (the signed label and geometry still carry the direction).
+
+Degenerate data fails closed with a named finding: a start total of zero or
+less has no scale to fit, and a zero delta is invisible ink that still
+occupies a column.
+
+Usage:
+    meta-slide dev verify-waterfall --all
+    meta-slide dev verify-waterfall skills/diagram-design/assets/example-waterfall.html
+
+Exit: 0 clean, 1 findings, 2 usage.

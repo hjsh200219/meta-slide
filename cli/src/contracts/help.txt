@@ -1,0 +1,24 @@
+meta-slide — 내용에 맞는 슬라이드 템플릿·한글 서체를 Jev 가 고르고, 원칙대로 덱을 만들고 점검한다.
+
+  meta-slide [--local] [--port 8766] [--no-open]       # 인자 없이 = 로컬 갤러리(템플릿·인포그래픽·색·서체)
+                                                           #   --local: SSH 로 붙은 내 PC 브라우저에서 열 주소(Tailscale)
+  meta-slide templates [--json]                      # 템플릿 목록(인터넷 MIT 230종)
+  meta-slide layouts <템플릿>                         # 그 템플릿의 장(슬라이드)별 레이아웃 종류
+  meta-slide synopsis [전략|원고.md|-] [--synopsis id] [--skeleton 개요.md] [--no-jev] [--json]
+                                                           # 시놉시스 전략 50종 — 원고에 맞는 장 구성 전략을 Jev 가 고른다
+  meta-slide pick <브리프|개요.md|-> [--n 3] [--scheme light|dark] [--template id] [--exclude a,b]
+                          [--title-font id] [--body-font id] [--series 이름] [--no-jev] [--json]
+  meta-slide new <덱폴더> --template <id> [--color id|template] [--title-font id] [--body-font id] [--brand '#hex'] [--force]
+  meta-slide outline <개요.md> [--template id] [--synopsis id] [--jev] [--json]   # 원칙 점검 + 헤드라인만 읽기 + 장별 레이아웃 대응
+  meta-slide shots <덱.html> [--out 폴더] [--pdf] [--json]        # 장마다 캡처 + 넘침·대체 서체·자간 검사 + 한 장 모음
+  meta-slide record <덱폴더> [--series 이름] [--title 제목]        # 이력(비슷한 자료는 같은 템플릿)
+  meta-slide ig [계열|인포그래픽]                     # AntV 인포그래픽 목록·문법 예시
+  meta-slide diagram [계열]                          # AntV 에 없는 계열(벤·폭포·기울기·레이더·트리맵 …) — 직접 그릴 규약·배치 문법
+  meta-slide history
+  meta-slide fonts
+
+원칙 정본은 data/principles.md. Jev 로는 브리프·개요 글만 나간다(api.typesafe.ai). --no-jev 는 키가 없거나 사용자가 Jev 없이 하라고 할 때만.
+
+  meta-slide colors [--scheme light|dark] [--mood blue|ink|deep|black|soft|vivid|mid]
+  meta-slide setup [--check|--force|--forget]
+  meta-slide dev <build_colors|build_diagrams|build_index|build_infographics|build_thumbs|qa_infographics|qa_templates|verify-waterfall|verify-slopegraph|verify-treemap> [...]

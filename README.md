@@ -3,7 +3,7 @@
 발표 자료를 사내 「전략적 Presentation 기법」 원칙대로 만드는 Claude Code 플러그인입니다. 개요(시놉)만 쓰면 Jev 가 내용에 맞는 **템플릿 → 인포그래픽 여부 → 인포그래픽 → 색 체계 → 한글 서체**를 고르고, 덱을 만든 뒤 장마다 캡처해 자동 검사합니다.
 
 ```bash
-python3 skills/meta-slide/slide.py      # 인자 없이 → 템플릿·인포그래픽·색·서체 갤러리를 로컬 브라우저로 연다
+bin/meta-slide      # 인자 없이 → 템플릿·인포그래픽·색·서체 갤러리를 로컬 브라우저로 연다
 ```
 
 > 공개 repo입니다(2026-11-10 공개 전환). 원칙 요약(`data/principles.md`)은 사내 「전략적 Presentation 기법」 Keynote를 요약한 것입니다.
@@ -22,6 +22,14 @@ python3 skills/meta-slide/slide.py      # 인자 없이 → 템플릿·인포그
 
 ## 설치
 
+릴리스 실행 파일의 최소 환경은 다음과 같습니다.
+
+- macOS는 Apple Silicon(arm64) 11.0 이상, Intel(x64) 10.15 이상입니다.
+- Windows x64는 VC++ 런타임을 정적으로 연결합니다. 별도의 Visual C++ 재배포 패키지를 설치할 필요가 없습니다. 실행기는 Git Bash에서 사용합니다.
+- Linux x64는 Ubuntu 22.04에서 빌드하며 glibc 2.35 이상이 필요합니다.
+
+캡처를 쓰려면 해당 운영체제에서 실행할 수 있는 Chrome, Edge 또는 Chromium이 있어야 합니다.
+
 ```bash
 claude plugin marketplace add hjsh200219/meta-slide
 claude plugin install meta-slide@meta-slide
@@ -29,23 +37,34 @@ claude plugin install meta-slide@meta-slide
 
 | 필요한 것 | 어디에 | 없으면 |
 |---|---|---|
-| Python 3.9 이상(표준 라이브러리) | 전부 | 동작 안 함 |
+| Bash 3.2 이상, curl, tar, shasum 또는 sha256sum | 첫 실행과 새 버전 설치 | Windows에서는 Git Bash와 unzip을 사용합니다 |
 | git(공개 repo라 GitHub 로그인·협업자 권한 불필요) | 설치 | `git ls-remote https://github.com/hjsh200219/meta-slide.git` 로 확인 |
 | Jev(TypeSafe) API 키 | `pick`·`outline --jev`(Jev 가 고르기) | `--no-jev` 로 기본값만 — [키 저장](#처음-한-번--jev-키-저장) |
-| Playwright(python) + Chromium · Pillow | `shots`(캡처·검사·PDF)·QA 스크립트 | `python3 -m pip install --user playwright pillow` → `python3 -m playwright install chromium` |
+| Chrome, Edge 또는 Chromium | `shots`와 화면 QA | 브라우저를 설치하거나 `META_SLIDE_BROWSER`에 실행 파일 경로를 지정하세요 |
+| Rust stable과 빌드 도구 | 릴리스를 내려받을 수 없을 때만 | [rustup](https://rustup.rs)으로 설치하세요 |
 | Tailscale | `--local`(SSH 로 붙은 내 PC 에서 갤러리 보기) | `--local` 만 안 됨 |
 
 - 업데이트: `claude plugin update meta-slide@meta-slide` → 떠 있는 세션은 `/reload-plugins`
 - 덱은 웹 서체 CSS 를 인터넷에서 불러옵니다(fonts.googleapis.com · cdn.jsdelivr.net).
+
+### 0.5.x에서 업데이트하기
+
+1. `claude plugin update meta-slide@meta-slide`를 실행하고 Claude Code에서 `/reload-plugins`를 입력합니다.
+2. 직접 실행하는 명령과 자동화의 시작 부분을 `bin/meta-slide`로 바꿉니다. 기존 덱, 갤러리 캐시, 이력과 Jev 키를 그대로 씁니다. `bin/meta-slide setup --check`로 키 위치를 확인할 수 있습니다.
+3. 캡처에는 설치된 Chrome, Edge 또는 Chromium을 씁니다. 매번 임시 프로필을 만들고 닫습니다. 기존 Python 가상 환경과 Playwright, Pillow는 더 이상 필요하지 않습니다.
+
+`plugin.json`의 버전과 플랫폼이 같은 실행 파일이 캐시에 있으면 오프라인에서도 시작합니다. 기본 위치는 `~/.cache/meta-slide/bin/`입니다. `XDG_CACHE_HOME`을 지정하면 그 아래에 저장합니다. 첫 실행에는 GitHub의 해당 버전 릴리스와 SHA256SUMS를 HTTPS로 받아 대조합니다. 검증에 실패하면 실행을 중단합니다. 다운로드가 불가능하면 Cargo로 빌드합니다. 웹 서체와 Jev에는 별도로 인터넷이 필요합니다.
+
+실행 파일만 다른 위치로 옮겼다면 `META_SLIDE_ROOT`에 `skills/meta-slide/data`가 들어 있는 플러그인 루트 경로를 지정하세요. `bin/meta-slide`로 실행하면 이 경로가 자동으로 설정됩니다.
 
 ## 처음 한 번 — Jev 키 저장
 
 Claude Code 에서 `/meta-slide:setup`, 또는 터미널에서:
 
 ```bash
-python3 skills/meta-slide/setup.py            # 키 입력(화면에 안 보임) → Jev 1회 확인 → 저장
-python3 skills/meta-slide/setup.py --check    # 어디서 읽는지만(값은 안 찍음)
-python3 skills/meta-slide/setup.py --force    # 새 키로 바꾸기 · --forget 지우기
+bin/meta-slide setup            # 키 입력(화면에 안 보임) → Jev 1회 확인 → 저장
+bin/meta-slide setup --check    # 어디서 읽는지만(값은 안 찍음)
+bin/meta-slide setup --force    # 새 키로 바꾸기 · --forget 지우기
 ```
 
 - 저장 위치: macOS 키체인(서비스 `typesafe-jev`) · Windows 자격 증명 관리자(`typesafe-jev/JEV_API_KEY`) · 그 밖 `~/.config/typesafe-jev/key`(0600).
@@ -58,7 +77,7 @@ python3 skills/meta-slide/setup.py --force    # 새 키로 바꾸기 · --forget
 
 | 하고 싶은 일 | 이렇게 |
 |---|---|
-| 템플릿·인포그래픽 둘러보기 | `python3 skills/meta-slide/slide.py` (또는 `/meta-slide` 를 인자 없이) |
+| 템플릿·인포그래픽 둘러보기 | `bin/meta-slide` (또는 `/meta-slide` 를 인자 없이) |
 | 원고(스크립트)에서 시작 | 「이 원고로 슬라이드 만들어줘」 — Jev 가 시놉시스 전략(50종) 고르기 → 그 장 구성대로 개요 → 아래 순서 |
 | 발표 자료 만들기 | 「신사업 보고 슬라이드 만들어줘」 — 개요 점검 → 다섯 가지 고르기 → 덱 → 캡처 검사 |
 | SSH 로 붙어 있는데 내 PC 에서 보기 | `/meta-slide --local` |
@@ -87,11 +106,11 @@ python3 skills/meta-slide/setup.py --force    # 새 키로 바꾸기 · --forget
 
 ## 명령 모음
 
-`S=skills/meta-slide/slide.py` 기준입니다. 전체 사용법은 `python3 $S help`.
+플러그인 폴더에서 `bin/meta-slide` 뒤에 아래 명령을 붙입니다. 전체 사용법은 `bin/meta-slide help`로 확인합니다.
 
 | 명령 | 하는 일 |
 |---|---|
-| `python3 $S [--local]` | 로컬 갤러리 |
+| `bin/meta-slide [--local]` | 로컬 갤러리 |
 | `synopsis` · `synopsis <전략>` | 시놉시스 전략 목록 · 그 전략의 장 구성·규칙·같은 주제 예시 |
 | `synopsis 원고.md [--skeleton 개요.md]` | ⓪ Jev 가 원고에 맞는 전략을 고르고(후보 3) 장 구성을 보여 준다 · 빈 개요를 만든다 |
 | `outline 개요.md` | 원칙 점검(간지·한 장 한 메시지·글 양·요약) + 헤드라인만 읽기 |
@@ -106,14 +125,14 @@ python3 skills/meta-slide/setup.py --force    # 새 키로 바꾸기 · --forget
 
 ## Windows 에서 쓰기
 
-- 명령은 같고 `python3` 대신 `python`(또는 `py`)을 씁니다. 예: `python skills\meta-slide\slide.py`.
+- Git Bash에서 플러그인 폴더로 이동한 뒤 `bin/meta-slide`를 실행합니다.
 - 키는 Windows 자격 증명 관리자에 저장합니다(SSH 로 붙은 세션처럼 자격 증명 관리자를 못 쓰면 `%APPDATA%\typesafe-jev\key`).
-- 경로·한글 파일 이름·콘솔 출력(UTF-8)·`file://` 주소는 OS 에 맞춰 처리합니다. Windows 11 · Python 3.12 에서 시험 22건이 통과했습니다(2026-10-21).
+- 경로·한글 파일 이름·콘솔 출력(UTF-8)·`file://` 주소는 OS 에 맞춰 처리합니다.
 - `--local` 은 Windows 용 Tailscale(`C:\Program Files\Tailscale\tailscale.exe`)이 있으면 같게 동작합니다.
 
 ## 외부 전송
 
-- Jev(api.typesafe.ai)로 나가는 것: `synopsis` 의 원고(6천 자 — 앞 3/4 + 끝 1/4), `pick`·`outline --jev` 의 개요 글, `build_index.py` 의 템플릿 예시 글, `setup.py` 의 키 확인용 짧은 문장. 원칙 문서 원문은 보내지 않습니다. 개요에 사내 수치가 있어도 Jev 를 씁니다(같은 내용이 Claude 로도 가므로). `--no-jev` 는 키가 없을 때나 Jev 없이 하라고 할 때만.
+- Jev(api.typesafe.ai)로 나가는 것: `synopsis` 의 원고(6천 자 — 앞 3/4 + 끝 1/4), `pick`·`outline --jev` 의 개요 글, `bin/meta-slide dev build_index` 의 템플릿 예시 글, `bin/meta-slide setup` 의 키 확인용 짧은 문장. 원칙 문서 원문은 보내지 않습니다. 개요에 사내 수치가 있어도 Jev 를 씁니다(같은 내용이 Claude 로도 가므로). `--no-jev` 는 키가 없을 때나 Jev 없이 하라고 할 때만.
 - 인포그래픽은 로컬에서 렌더합니다. AntV 기본 동작(아이콘을 weavefox.cn 검색 API 로, 서체를 antgroup CDN 에서)은 `meta-slide-ig.js` 가 막습니다.
 - 덱·갤러리는 웹 서체 CSS(fonts.googleapis.com · cdn.jsdelivr.net)를 불러옵니다.
 
@@ -136,13 +155,18 @@ python3 skills/meta-slide/setup.py --force    # 새 키로 바꾸기 · --forget
 
 ## 시험·자료 다시 만들기
 
+[명령별 이식 표와 차등 시험 기록](docs/rust-port.md)에서 이전 판과의 비교 방법과 결과를 확인할 수 있습니다. 아래 자료 생성 명령은 플러그인 폴더의 자료를 갱신합니다.
+
+직접 빌드할 때는 `cli` 폴더로 이동한 뒤 `cargo build --release --locked`를 실행하세요. 그래야 Cargo가 `cli/.cargo/config.toml`의 Windows 정적 연결 설정을 읽습니다.
+
 ```bash
-python3 skills/meta-slide/test_slide.py      # 결정론 부분 29건(Jev·네트워크 없음)
-python3 skills/meta-slide/qa_templates.py    # 템플릿 전부를 한글 견본 글로 캡처·검사 → data/qa_templates.json
-python3 skills/meta-slide/qa_infographics.py # 인포그래픽 전부 한글 렌더 검사
-python3 skills/meta-slide/build_diagrams.py <diagram-design 저장소>  # 직접 그린 도식 참조(data/diagrams/)
-python3 skills/meta-slide/build_thumbs.py    # 갤러리 표지 썸네일(data/thumbs/)
+cargo test --manifest-path cli/Cargo.toml --workspace
+bash tests/launcher.sh
+bin/meta-slide dev qa_templates    # 템플릿 전부를 한글 견본 글로 캡처·검사 → data/qa_templates.json
+bin/meta-slide dev qa_infographics # 인포그래픽 전부 한글 렌더 검사
+bin/meta-slide dev build_diagrams <diagram-design 저장소>  # 직접 그린 도식 참조(data/diagrams/)
+bin/meta-slide dev build_thumbs    # 갤러리 표지 썸네일(data/thumbs/)
 ```
 
-- `qa_templates.py` 는 예시 글을 한글 견본으로 바꾼 뒤, 장마다 한글이 시스템 서체로 그려졌는지와 글이 장 밖으로 넘치거나 잘렸는지 봅니다. 2026-10-21 전수: 당시 231종 2255장, 대체 서체 0 · 넘침 0(그중 사내 템플릿 1종 14장은 10-22 뺐습니다).
-- 템플릿을 넣거나 고친 뒤에는 그 템플릿만 다시 돌립니다: `build_index.py <id>` → `qa_templates.py <id>` → `build_thumbs.py <id>`.
+- `bin/meta-slide dev qa_templates` 는 예시 글을 한글 견본으로 바꾼 뒤, 장마다 한글이 시스템 서체로 그려졌는지와 글이 장 밖으로 넘치거나 잘렸는지 봅니다. 2026-10-21 전수: 당시 231종 2255장, 대체 서체 0 · 넘침 0(그중 사내 템플릿 1종 14장은 10-22 뺐습니다).
+- 템플릿을 넣거나 고친 뒤에는 그 템플릿만 다시 돌립니다: `bin/meta-slide dev build_index <id>` → `bin/meta-slide dev qa_templates <id>` → `bin/meta-slide dev build_thumbs <id>`.

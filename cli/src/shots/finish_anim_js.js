@@ -1,0 +1,1 @@
+() => { for (const a of document.getAnimations()) { try { a.finish(); } catch (e) {} } return true; }
