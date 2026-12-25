@@ -597,6 +597,18 @@ fn win_delete(_: &str) -> bool {
 fn wide(value: &str) -> Vec<u16> {
     value.encode_utf16().chain(Some(0)).collect()
 }
+#[cfg(any(windows, test))]
+fn decode_credential(bytes: &[u8]) -> Option<String> {
+    let units: Vec<_> = bytes
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .copied()
+        .map(u16::from_le_bytes)
+        .collect();
+    let value = String::from_utf16_lossy(&units).trim().to_owned();
+    (!value.is_empty()).then_some(value)
+}
 #[cfg(windows)]
 fn win_read(target: &str) -> Option<String> {
     use windows_sys::Win32::Security::Credentials::*;
@@ -612,13 +624,9 @@ fn win_read(target: &str) -> Option<String> {
             return None;
         }
         let bytes = std::slice::from_raw_parts(c.CredentialBlob, c.CredentialBlobSize as usize);
-        let utf16: Vec<u16> = bytes
-            .chunks_exact(2)
-            .map(|x| u16::from_le_bytes([x[0], x[1]]))
-            .collect();
-        let value = String::from_utf16_lossy(&utf16).trim().to_owned();
+        let value = decode_credential(bytes);
         CredFree(credential.cast());
-        if value.is_empty() { None } else { Some(value) }
+        value
     }
 }
 #[cfg(windows)]
@@ -645,6 +653,24 @@ fn win_delete(target: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn windows_credential_uses_complete_little_endian_pairs() {
+        let mut bytes: Vec<_> = "  시험-123  "
+            .encode_utf16()
+            .flat_map(u16::to_le_bytes)
+            .collect();
+        assert_eq!(
+            super::decode_credential(&bytes).as_deref(),
+            Some("시험-123")
+        );
+        bytes.push(1);
+        assert_eq!(
+            super::decode_credential(&bytes).as_deref(),
+            Some("시험-123")
+        );
+        assert_eq!(super::decode_credential(&[32, 0]), None);
+        assert_eq!(super::decode_credential(&[]), None);
+    }
     #[test]
     fn setup_guidance_uses_configured_plugin() {
         assert!(
