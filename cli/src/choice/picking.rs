@@ -75,20 +75,72 @@ fn font_options(fonts: &Value, role: &str, tpl: &Value) -> Value {
             .collect(),
     )
 }
-pub(super) fn color_options(tpl: &Value) -> Result<Value> {
-    let cs = crate::deck::colors()?;
-    Ok(Value::Object(
-        object(&cs)
+// Keep explicit IDs intact. Compare every role, in order, so swapping foreground
+// and background or changing just the accent remains a distinct choice.
+#[derive(Default)]
+struct PaletteSet(Vec<Vec<[u8; 3]>>);
+
+impl PaletteSet {
+    fn insert(&mut self, colors: &[&str]) -> bool {
+        let rgb: Vec<_> = colors
             .iter()
-            .filter(|(_, c)| {
-                (!(tpl["scheme"] == "light" || tpl["scheme"] == "dark")
-                    || c["scheme"] == tpl["scheme"])
-                    && crate::deck::contrast(strv(&c["fg"]), strv(&c["bg"])) >= 7.0
-                    && crate::deck::contrast(strv(&c["primary"]), strv(&c["bg"])) >= 3.0
-            })
-            .map(|(k, c)| (k.clone(), c.clone()))
-            .collect(),
-    ))
+            .map(|color| [1, 3, 5].map(|p| u8::from_str_radix(&color[p..p + 2], 16).unwrap()))
+            .collect();
+        if self.0.iter().any(|prev| {
+            prev.len() == rgb.len()
+                && prev
+                    .iter()
+                    .flatten()
+                    .zip(rgb.iter().flatten())
+                    .all(|(a, b)| a.abs_diff(*b) <= 12)
+        }) {
+            return false;
+        }
+        self.0.push(rgb);
+        true
+    }
+}
+
+#[test]
+fn palette_order_and_near_duplicates() {
+    let mut set = PaletteSet::default();
+    assert!(set.insert(&["#001122", "#FFFFFF"]));
+    assert!(!set.insert(&["#001122", "#FFFFFF"]));
+    assert!(!set.insert(&["#0C1122", "#F3FFFF"]));
+    assert!(set.insert(&["#FFFFFF", "#001122"]));
+    assert!(set.insert(&["#001122", "#FFFFFF", "#FF5500"]));
+}
+pub(super) fn color_options(tpl: &Value) -> Result<Value> {
+    use crate::deck::contrast;
+    let cs = crate::deck::colors()?;
+    let mut candidates: Vec<_> = object(&cs).iter().collect();
+    candidates.sort_by_key(|(_, c)| !truth(&c["pick"]));
+    let mut seen = PaletteSet::default();
+    let mut out = json!({});
+    for (id, c) in candidates {
+        let bg = strv(&c["bg"]);
+        if ((tpl["scheme"] == "light" || tpl["scheme"] == "dark") && c["scheme"] != tpl["scheme"])
+            || contrast(strv(&c["fg"]), bg) < 7.
+            || contrast(strv(&c["primary"]), bg) < 3.
+            || contrast(strv(&c["accent"]), bg) < 3.
+        {
+            continue;
+        }
+        let roles = if let Some(colors) = c["colors"].as_array() {
+            if contrast(strv(&c["secondary"]), bg) < 3. {
+                continue;
+            }
+            colors.iter().map(strv).collect::<Vec<_>>()
+        } else {
+            ["bg", "fg", "primary", "secondary", "accent"]
+                .map(|r| strv(&c[r]))
+                .to_vec()
+        };
+        if seen.insert(&roles) {
+            out[id] = c.clone();
+        }
+    }
+    Ok(out)
 }
 fn color_desc(c: &Value) -> String {
     cut(
@@ -481,7 +533,7 @@ pub(super) fn pick_result(
                             mood = j.choice_of(&ans, "mood").0;
                         }
                         if let Some(cc) =
-                            cc.filter(|cc| cc == "template" || object(&colors).contains_key(cc))
+                            cc.filter(|cc| object(&q["color"]["criteria"]).contains_key(cc))
                         {
                             r["color"] = json!(cc);
                             r["color_how"] = json!("jev");

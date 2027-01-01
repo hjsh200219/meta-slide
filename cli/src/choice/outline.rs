@@ -81,6 +81,8 @@ pub fn check_outline(
     let sentence = Regex::new(r#"[가-힣](다|요|까|죠)[.!?…]*[」』"'”’)]*$"#).unwrap();
     let exceptions = Regex::new(r"(바다|캐나다|판다|아이다)[.!?]*$").unwrap();
     let bullet = Regex::new(r"^([-*•]|\d+[.)])[\s\x1c-\x1f]").unwrap();
+    let relative = Regex::new(r"작년|올해|지난해|금년").unwrap();
+    let year = Regex::new(r"(19|20)[0-9]{2}").unwrap();
     for s in slides {
         let h = strv(&s["headline"]);
         let n = s["n"].clone();
@@ -110,6 +112,15 @@ pub fn check_outline(
             );
         }
         let body = array(&s["body"]);
+        let has_relative = |line: &str| relative.is_match(line) && !year.is_match(line);
+        if s["tag"] != "quote"
+            && (has_relative(h) || body.iter().any(|b| has_relative(strv(b))))
+            && std::iter::once(h)
+                .chain(body.iter().map(strv))
+                .any(|line| line.chars().any(|c| c.is_ascii_digit()))
+        {
+            add("warn","relative-period","수치 비교에는 작년·올해 대신 실제 연도와 분기를 적으세요. 진행 중인 기간은 집계 기준일과 실적·추정 여부를 표시하세요.".into(),n.clone());
+        }
         let bullets = body.iter().filter(|b| bullet.is_match(strv(b))).count();
         if bullets > uint(&knobs["max_bullets"]) {
             add(

@@ -287,7 +287,7 @@ fn second_question_failure_keeps_mood() {
 }
 #[test]
 fn keep_or_system_still_suggests_three_mixes() {
-    for first in ["template", "financial-dashboard"] {
+    for first in ["template", "fintech-crypto"] {
         let (r, fake) = fake_pick(first, false);
         assert_eq!(r["color"], first);
         assert_eq!(r["color_how"], "jev");
@@ -469,7 +469,13 @@ fn same_gate_for_auto_pick() {
             .values()
             .filter(|c| truth(&c["mood"]))
             .collect::<Vec<_>>();
-        assert!(mixes.len() > 100, "{scheme}: {}", mixes.len());
+        let (expected_mixes, expected_systems) = if scheme == "light" {
+            (52, 96)
+        } else {
+            (213, 20)
+        };
+        assert_eq!(mixes.len(), expected_mixes, "{scheme}");
+        assert_eq!(object(&options).len() - mixes.len(), expected_systems);
         assert!(mixes.iter().all(|c| c["scheme"] == scheme
             && crate::deck::contrast(strv(&c["fg"]), strv(&c["bg"])) >= 7.0));
     }
@@ -484,5 +490,53 @@ fn python_confidence_rounding() {
             "{}",
             c["value"]
         );
+    }
+}
+
+#[test]
+fn review_report_periods() {
+    for (label, warning) in [
+        ("작년 4분기 12건, 올해 4분기 18건", true),
+        ("2025.4Q 12건, 2026.4Q 18건 (12월 23일 기준)", false),
+        ("올해의 목표", false),
+    ] {
+        let (m, s, l) = parse_outline(&format!("## 실적 비교\n- {label}\n"));
+        assert_eq!(
+            codes(&check_outline(&m, &s, &l, None)).contains(&"relative-period"),
+            warning
+        );
+    }
+}
+#[test]
+fn review_palette() {
+    let all = crate::deck::colors().unwrap();
+    assert!(object(&all).contains_key("mix-blue-003"));
+    let opts = picking::color_options(&json!({})).unwrap();
+    assert!(!object(&opts).contains_key("mix-blue-003"));
+    assert_eq!(
+        object(&opts).values().filter(|c| truth(&c["pick"])).count(),
+        31
+    );
+    let mut seen = std::collections::HashSet::new();
+    for (id, c) in object(&opts) {
+        assert!(
+            seen.insert(["bg", "fg", "primary", "secondary", "accent"].map(|r| strv(&c[r]))),
+            "{id}"
+        );
+        assert!(
+            crate::deck::contrast(strv(&c["bg"]), strv(&c["accent"])) >= 3.,
+            "{id}"
+        );
+    }
+}
+
+#[test]
+fn automatic_color_must_have_been_offered() {
+    for excluded in ["financial-dashboard", "mix-blue-003"] {
+        let (result, fake) = fake_pick(excluded, false);
+        let questions = fake.asked.lock().unwrap();
+        assert!(!object(&questions[0]["color"]["criteria"]).contains_key(excluded));
+        assert_ne!(result["color"], excluded);
+        assert!(strv(&result["color"]).starts_with("mix-deep-"));
     }
 }
